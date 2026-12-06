@@ -616,6 +616,26 @@ def format_results_markdown(
         format_results_table(results),
     ]
 
+    # Closing precision and recall: oracle uses gold promises, end to end uses predicted ones.
+    sections.append("## Closing")
+    close_rows = []
+    for r in results:
+        for mode, key in (("oracle", "closing_oracle"), ("end to end", "closing_e2e")):
+            c = r.get(key, {})
+            close_rows.append(
+                [
+                    r["backend"],
+                    mode,
+                    f"{c.get('precision', 0.0):.3f}",
+                    f"{c.get('recall', 0.0):.3f}",
+                    f"{c.get('f1', 0.0):.3f}",
+                    str(c.get("tp", 0)),
+                    str(c.get("fp", 0)),
+                    str(c.get("fn", 0)),
+                ]
+            )
+    sections.append(_md_table(["Backend", "Mode", "P", "R", "F1", "TP", "FP", "FN"], close_rows))
+
     # Paired differences
     sections.append("## Paired differences")
     if paired_differences:
