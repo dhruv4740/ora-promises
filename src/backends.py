@@ -75,13 +75,6 @@ class GeminiBackend(Backend):
         self.api_key = os.environ.get("GEMINI_API_KEY", "")
         self._client = None
 
-
-class GeminiNoRedactBackend(GeminiBackend):
-    """Same model with the privacy step off, only to measure what redaction costs."""
-
-    name = "gemini_noredact"
-    redact = False
-
     def is_available(self) -> bool:
         if not self.api_key:
             return False
@@ -142,3 +135,10 @@ class GeminiNoRedactBackend(GeminiBackend):
             getattr(usage, "thoughts_token_count", 0) or 0
         )
         return text, input_tokens, output_tokens, elapsed
+
+
+class GeminiNoRedactBackend(GeminiBackend):
+    """Same model with the privacy step off, only to measure what redaction costs."""
+
+    name = "gemini_noredact"
+    redact = False
