@@ -42,7 +42,7 @@ Examples:
    Model said: nothing.
    Label says: Meera to Yash: `"share signed pilot addendum"` (firm, no due date).
 
-What to try next: Switch the local model to an Apache 2.0 model with official Hindi support such as `qwen3.5:2b`, and include an explicit zero-deadline commitment example in the prompt.
+What to try next: The category first prompt (`ollama_decide`, written after reading these errors) was tried and moved extraction F1 from `0.698` (`ollama_fewshot`) to `0.833` ([results.md](../results/results.md)); 17 of its 19 misses are still empty answers. The same prompt on the Apache 2.0 model `qwen3.5:2b` reached `0.783` ([local_sweep.md](../results/local_sweep.md)), so switching models alone does not close the gap. Still to try: a worked example of a promise with no deadline.
 
 ## 3. Promises extracted from non-promise messages (moves, closures, requests, and sarcasm)
 
@@ -179,9 +179,88 @@ Two remaining closure failure patterns occur on fewer than 3 messages in the dat
 
 The first local run used Ollama's plain JSON mode on the first 258 messages only ([jsonmode_258msgs_results.md](../results/archive/jsonmode_258msgs_results.md) and [format_probe.md](../results/archive/format_probe.md)). Extraction recall was `0.284` because most extraction answers were `{}`, and the closer, which could not answer `null` in plain JSON mode, closed something on `111` of `113` calls.
 
-We replaced plain JSON mode with a JSON schema (`EXTRACTION_SCHEMA` and `CLOSURE_SCHEMA`) that allows an empty `"promises": []` list and `null` for `"pid"` and `"type"`. A probe (`scripts/probe_formats.py`, `qwen2.5:3b`, temperature 0) on 9 messages showed `5 of 9` correct promise/no-promise calls across free text (`[]`), plain JSON mode (`{}`), and JSON schema (`{"promises": []}`), returning empty on clear promises like `wa_g_010` (`"I will share the Figma link by tonight."`). Follow-up probes with the schema on a span with 6 gold closures still produced 17 closures in 19 calls zero shot and 13 closures in 15 calls few shot. Low recall and over closing come from the small model and prompt, not the output format.
+We replaced plain JSON mode with a JSON schema (`EXTRACTION_SCHEMA` and `CLOSURE_SCHEMA`) that allows an empty `"promises": []` list and `null` for `"pid"` and `"type"`. A probe (`scripts/probe_formats.py`, `qwen2.5:3b`, temperature 0) on 9 messages showed `5 of 9` correct promise/no-promise calls across free text (`[]`), plain JSON mode (`{}`), and JSON schema (`{"promises": []}`), returning empty on clear promises like `wa_g_010` (`"I will share the Figma link by tonight."`). Follow-up probes with the schema on a span with 6 gold closures still produced 17 closures in 19 calls zero shot and 13 closures in 15 calls few shot. In the full `ollama_fewshot` run, all 42 missed promises were empty `{"promises": []}` answers.
 
 Comparing the final zero shot local run (`ollama`) against the worked-example run (`ollama_fewshot`) across all 294 messages shows large extraction gains but persistent over closing:
 * Extraction F1 rose from `0.417 [0.30, 0.52]` (`P 0.962`, `R 0.266`) to `0.698 [0.61, 0.78]` (`P 0.946`, `R 0.553`). The paired bootstrap difference `ollama` minus `ollama_fewshot` is `-0.282 [-0.39, -0.18]` for extraction F1 and `-0.059 [-0.12, -0.01]` for oracle closing F1.
 * Delegated F1 rose from `0.000` to `0.435`, tentative F1 from `0.105` to `0.231`, and oracle closing F1 from `0.054 [0.01, 0.10]` to `0.114 [0.05, 0.18]` (end to end closing F1 from `0.021` to `0.073`).
 * Over closing stayed high: `closed something when the message closes nothing` in oracle mode went from `106` (`ollama`) to `115` (`ollama_fewshot`), while median extraction latency changed from `6.77` s to `7.13` s (`8.2433` s/msg to `10.2292` s/msg end to end).
+
+## Category first (ollama_decide, tuned on this set)
+
+One line definition: The extractor uses `qwen2.5:3b` with worked examples and selects a message `category` before generating the promise list (`ollama_decide`); this prompt was written after reading errors on this evaluation set.
+
+Counts:
+* Extraction F1 `0.833 [0.77, 0.89]` (`P 0.872`, `R 0.798`, `strict F1 0.711`; `75` true positives, `11` false positives, `19` false negatives), `delegated` F1 `0.743`, `tentative` F1 `0.579`.
+* False positives (`11`): `6` on messages with no promise, `3` `sarcasm`, `1` `hedge_on_assigned_task`, `1` extra or unmatched span on a gold promise message.
+* False negatives (`19`): `16` firm, `2` delegated, `1` tentative (`10` `whatsapp_group`, `5` `email`, `4` `whatsapp_dm`, `0` `call`).
+* Wrong due dates on matched promises (`7`): `3` dropped by the model, `2` invented where the label has none, `1` resolved to a different time, `1` not resolved by `src/dates.py`.
+
+Recovered versus few shot:
+1. `em_004` (email, Priya): `"Subject: Re: FinBridge Pilot Kickoff & Week Plan / Hi Meera, / I will share the webhook payload schema by end of day tomorrow. / Best, / Priya"`
+   Model said: category `firm`, Priya to Meera: `"share the webhook payload schema"` (`firm`, due `"end of day tomorrow"` = `2026-12-01T18:00:00+05:30`), confidence `0.95` (`ollama_fewshot` said nothing).
+   Label says: Priya to Meera: `"share webhook payload schema"` (`firm`, due `"by end of day tomorrow"` = `2026-12-01T18:00:00+05:30`).
+2. `call_051` (call, Yash): `"Arjun aaj 5pm tak staging latency numbers Priya ko de dega."`
+   Model said: category `delegated`, Arjun to Priya: `"delegated the staging latency numbers"` (`delegated`, due `"aaj 5pm"` = `2026-12-02T17:00:00+05:30`), confidence `0.9` (`ollama_fewshot` said nothing).
+   Label says: Arjun to Priya: `"share staging latency numbers with Priya"` (`delegated`, due `"aaj 5pm tak"` = `2026-12-02T17:00:00+05:30`).
+3. `call_058` (call, Neha): `"Yes, and I can try to refresh the error page illustrations by tomorrow if needed."`
+   Model said: category `tentative`, Neha to group: `"refresh the error page illustrations"` (`tentative`, due `"tomorrow"` = `2026-12-03T23:59:00+05:30`), confidence `0.8` (`ollama_fewshot` said nothing).
+   Label says: Neha to group: `"refresh error page illustrations"` (`tentative`, due `"by tomorrow"` = `2026-12-03T23:59:00+05:30`).
+
+Note: `call_033` (`"Main aaj dekh leta hu if I can record a walkthrough video."`) was also recovered versus `ollama_fewshot`, as `tentative` (`"record a walkthrough video"`, confidence `0.8`), but with a wrong due (`"None"` instead of `"aaj"` = `2026-12-02T23:59:00+05:30`).
+
+New false positives, sarcasm:
+1. `wa_g_071` (whatsapp_group, Arjun): `"haan haan main hi linkedin bio, SEO aur press release sb aj raat likh dunga 😎"`
+   Model said: category `tentative`, Arjun to group: `"write the LinkedIn bio, SEO, and press release"` (`tentative`, due `"aj raat"` = `2026-12-03T23:59:00+05:30`), confidence `0.8`.
+   Label says: not a promise (`sarcasm`).
+2. `call_020` (call, Arjun): `"Yeah sure, I'll totally rewrite the whole logging pipeline in Rust tonite 😂"`
+   Model said: category `tentative`, Arjun to group: `"rewrite the whole logging pipeline"` (`tentative`, due `"tonite"` = `2026-12-02T23:59:00+05:30`), confidence `0.9`.
+   Label says: not a promise (`sarcasm`).
+3. `wa_g_110` (whatsapp_group, Arjun): `"zaroor, sunday raat ko poora billing engine scratch se likh dunga"`
+   Model said: category `firm`, Arjun to group: `"write the billing engine"` (`firm`, due `"sunday raat ko"` = `None`), confidence `0.95`.
+   Label says: not a promise (`sarcasm`, deadpan exaggerated claim).
+
+Hedge read as a promise:
+1. `wa_g_039` (whatsapp_group, Priya): `"Wait Rohan, my bandwidth is tight, main shaam tak dekh leti hu if I can take that."`
+   Model said: category `tentative`, Priya to Rohan: `"take that"` (`tentative`, due `"shaam tak"` = `2026-12-01T19:00:00+05:30`), confidence `0.8`.
+   Label says: not a promise (hedge on a task assigned to her in `wa_g_038`, already labelled as P12; label ambiguity with [LABELLING_GUIDE.md](LABELLING_GUIDE.md), which treats an uncertain `"dekh leta hu"` as `tentative`).
+
+Closures or moves read as new promises:
+1. `wa_g_027` (whatsapp_group, Priya): `"docker images cleanup chhod de arjun, new node provisioned h"`
+   Model said: category `delegated`, Priya to Arjun: `"cleanup docker images"` (`delegated`), confidence `0.9`.
+   Label says: no new promise (this message is a `cancelled` closure for P06).
+2. `wa_g_078` (whatsapp_group, Rohan): `"investor metrics sheet drive pe daal di h, link pinned"`
+   Model said: category `firm`, Rohan to Yash: `"send the investor metrics sheet"` (`firm`), confidence `0.95`.
+   Label says: no new promise (this message is a `kept` closure for P11).
+3. `call_041` (call, Yash): `"Haan chalega, Thursday ko bhej dena."`
+   Model said: category `firm`, Yash to group: `"send"` (`firm`, due `"Thursday ko"` = `2026-12-03T23:59:00+05:30`), confidence `0.95`.
+   Label says: no new promise (this message is a `moved` closure for P68, new due `2026-12-03T23:59:00+05:30`).
+
+Span error:
+1. `wa_g_051` (whatsapp_group, Priya): `"Main webhook retry worker parso tak optimize kar dungi."`
+   Model said: category `tentative`, Priya to group: `"optimize the worker"` (`tentative`, `source_span` `"optimize kar dungi"`, no due), confidence `0.7`.
+   Label says: Priya to group: `"optimize webhook retry worker"` (`firm`, `source_span` `"Main webhook retry worker parso tak optimize kar dungi"`, due `"parso tak"` = `2026-12-04T23:59:00+05:30`).
+
+Lost versus few shot:
+1. `em_033` (email, Arjun): `"Subject: Weekend Monitoring Coverage / Hi Meera, / I will monitor the weekend webhook queue and share a summary on Monday. / Regards, / Arjun"`
+   Model said: category `no_commitment`, nothing.
+   Label says: Arjun to Meera: `"monitor weekend webhook queue and share summary"` (`firm`, due `"on Monday"` = `2026-12-07T23:59:00+05:30`).
+2. `wa_dm_054` (whatsapp_dm, Priya): `"Great, main bhi dekh leti hu if backup cron needs eyes."`
+   Model said: category `request`, nothing.
+   Label says: Priya to Yash: `"check if backup cron needs attention"` (`tentative`, no due date).
+3. `wa_g_114` (whatsapp_group, Priya): `"Main post-mortem doc draft kar dungi aur Rohan client billing summary bhej dega."`
+   Model said: category `delegated`, one combined promise, Priya to group: `"draft the post-mortem doc and send the client billing summary"` (`delegated`), confidence `0.9` (missed P85).
+   Label says: two promises, Priya to group: `"draft post-mortem doc"` (`firm`) and Rohan to group: `"send client billing summary"` (`delegated`).
+
+Wrong due dates:
+1. `wa_g_013` (whatsapp_group, Yash): `"rohan kl onboarding checklist meera ko bhej dega"`
+   Model said: `"None"` = `None`.
+   Label says: `"kl"` = `2026-12-01T23:59:00+05:30`.
+2. `wa_g_098` (whatsapp_group, Yash): `"friday 4pm ko jo spike aaya tha, arjun uska RCA doc share kar dega"`
+   Model said: `"friday 4pm"` = `2026-12-11T16:00:00+05:30`.
+   Label says: `"None"` = `None`.
+3. `em_036` (email, Yash): `"Subject: Re: Weekend Support Contact / Sure, will do by Tuesday EOD."`
+   Model said: `"EOD"` = `2026-12-05T18:00:00+05:30`.
+   Label says: `"by Tuesday EOD"` = `2026-12-08T18:00:00+05:30`.
+
+What to try next: measure this prompt on held out messages before tuning it further; run the closer before the extractor so closing and moved messages stop becoming new promises (6 of the 11 false positives); add worked examples of sarcasm with exaggerated scope or laughing emoji (3 of 11); and split a sentence with two owners into two promises (`wa_g_114`).

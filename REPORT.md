@@ -24,7 +24,7 @@
 | gemini | 0.759 | 0.774 | 0.766 [0.66, 0.85] | 0.765 | 0.736 | 0.750 |
 | gemini_noredact | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT |
 
-Local rows run `qwen2.5:3b` (Q4_K_M) on a laptop CPU (16 GB RAM, no GPU); `gemini` rows run `gemini-3.5-flash-lite`. Median latency is per extraction call; pipeline time adds closing. Cost uses the paid list price; the actual runs were free. More detail: [results.md](results/results.md).
+Local rows run `qwen2.5:3b` (3.09B parameters, Q4_K_M) on a laptop CPU (16 GB RAM, no GPU); `gemini` rows run `gemini-3.5-flash-lite`. Median latency is per extraction call; pipeline time adds closing. Cost uses the paid list price; the actual runs were free. More detail: [results.md](results/results.md).
 
 Paired bootstrap differences: `gemini` minus `ollama_fewshot` is +0.187 [+0.09, +0.28] on extraction F1 and +0.652 [+0.54, +0.75] on oracle closing F1. The local model fails at closing by over closing: in oracle mode the zero shot model closed a promise on 131 of the 133 messages it checked, so 44 of the 53 real closures found their promise already closed; Gemini closed on 54 of 280 and lost 3 that way ([early_closures.md](results/early_closures.md)). In oracle mode Gemini found 17 of the 20 closures made in a different app from the promise and 23 of the 31 in the same source; moves are its weakest type (6 of 10), and all 6 found moves got the right new deadline ([closing_breakdown.md](results/closing_breakdown.md)).
 
@@ -40,11 +40,10 @@ A local keyword gate ([gate.py](src/gate.py)) sends 131 / 294 messages for cloud
 
 ## 4. Errors
 
-[ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) has 3 real examples per type (counts from `scripts/error_details.py`). **Over closing:** 115 oracle (65 end to end) false closures for `ollama_fewshot`, 12 (11) for `gemini`. **Missed promises:** 42 for `ollama_fewshot` (32 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm). **Promises found where there are none:** 20 for `gemini`, mostly deadline moves and closures read as new promises, plus 1 sarcasm and 1 hedge. `ollama_fewshot` also closed the wrong promise 14 times in oracle mode.
-
+[ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) has 3 real examples per type (counts from `scripts/error_details.py`). **Over closing:** 115 oracle (65 end to end) false closures for `ollama_fewshot`, 12 (11) for `gemini`. **Missed promises:** 42 for `ollama_fewshot` (32 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm). **Promises found where there are none:** 20 for `gemini`, mostly deadline moves and closures read as new promises, plus 1 sarcasm and 1 hedge.
 ## 5. Limitations
 
-Synthetic data, one annotator, no agreement score. Gemini drafted the data and labels and is also the hosted model under test, so its recall (0.979) is likely inflated. Hard case subsets are small. The closer returns one closure per message, so it misses the second one in `wa_g_107` and `wa_dm_072`. `qwen2.5:3b` is under the Qwen Research License (research and evaluation only), so it cannot ship as is.
+Synthetic data, one annotator, no agreement score. Gemini drafted the data and labels and is also the hosted model under test, so its recall (0.979) is likely inflated. Hard case subsets are small. The closer returns one closure per message, so it misses the second one in `wa_g_107` and `wa_dm_072`. `qwen2.5:3b` is under the Qwen Research License (research and evaluation only), so it cannot ship as is; the Apache 2.0 `qwen3.5:2b` reaches extraction F1 0.783 ([local_sweep.md](results/local_sweep.md)).
 
 ## 6. With 4 more weeks
 
