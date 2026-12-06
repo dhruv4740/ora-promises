@@ -18,7 +18,8 @@ def test_same_day_terms():
     assert resolve_due("tonite", MON_MORNING) == "2026-11-30T23:59:00+05:30"
     assert resolve_due("aaj raat", MON_MORNING) == "2026-11-30T23:59:00+05:30"
     assert resolve_due("aj raat", MON_MORNING) == "2026-11-30T23:59:00+05:30"
-    assert resolve_due("shaam tak", TUE_MORNING) == "2026-12-01T23:59:00+05:30"
+    assert resolve_due("shaam tak", TUE_MORNING) == "2026-12-01T19:00:00+05:30"
+    assert resolve_due("aaj shaam tak", TUE_MORNING) == "2026-12-01T19:00:00+05:30"
 
 
 def test_kal_and_parso():
@@ -26,10 +27,11 @@ def test_kal_and_parso():
     assert resolve_due("kl", TUE_MORNING) == "2026-12-02T23:59:00+05:30"
     assert resolve_due("tmrw", MON_MORNING) == "2026-12-01T23:59:00+05:30"
     assert resolve_due("tomorrow", MON_MORNING) == "2026-12-01T23:59:00+05:30"
-    assert resolve_due("kal subah", MON_MORNING) == "2026-12-01T23:59:00+05:30"
-    assert resolve_due("kl subah", MON_MORNING) == "2026-12-01T23:59:00+05:30"
-    assert resolve_due("subah", WED_EVENING) == "2026-12-03T23:59:00+05:30"
-    assert resolve_due("subah tak", WED_EVENING) == "2026-12-03T23:59:00+05:30"
+    assert resolve_due("kal subah", MON_MORNING) == "2026-12-01T12:00:00+05:30"
+    assert resolve_due("kl subah", MON_MORNING) == "2026-12-01T12:00:00+05:30"
+    assert resolve_due("subah", WED_EVENING) == "2026-12-03T12:00:00+05:30"
+    assert resolve_due("subah tak", WED_EVENING) == "2026-12-03T12:00:00+05:30"
+    assert resolve_due("subah tak", MON_MORNING) == "2026-11-30T12:00:00+05:30"
     assert resolve_due("parso", WED_CALL) == "2026-12-04T23:59:00+05:30"
     assert resolve_due("parso tak", WED_CALL) == "2026-12-04T23:59:00+05:30"
     assert resolve_due("day after tomorrow", MON_MORNING) == "2026-12-02T23:59:00+05:30"
@@ -37,9 +39,9 @@ def test_kal_and_parso():
 
 def test_devanagari_terms():
     assert resolve_due("कल", TUE_MORNING) == "2026-12-02T23:59:00+05:30"
-    assert resolve_due("कल सुबह तक", TUE_MORNING) == "2026-12-02T23:59:00+05:30"
+    assert resolve_due("कल सुबह तक", TUE_MORNING) == "2026-12-02T12:00:00+05:30"
     assert resolve_due("आज", MON_MORNING) == "2026-11-30T23:59:00+05:30"
-    assert resolve_due("आज शाम तक", MON_MORNING) == "2026-11-30T23:59:00+05:30"
+    assert resolve_due("आज शाम तक", MON_MORNING) == "2026-11-30T19:00:00+05:30"
     assert resolve_due("परसों", MON_MORNING) == "2026-12-02T23:59:00+05:30"
 
 

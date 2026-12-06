@@ -27,9 +27,11 @@ Example: "I will send the pitch deck tonight." / "kl subah tk bhej dunga" (Owner
 
 ## 5. Due Time Rules (IST +05:30)
 Resolve from the message timestamp. If an explicit clock time is attached (`"kl 4pm"`, `"kal 11am"`), use that date with that time. Otherwise:
-* **aaj / aj / today / aaj raat / aj raat / tonight / tonite / shaam tak / आज / आज रात**: Same calendar day at 23:59.
-* **kal / kl / tmrw / tomorrow / kal subah / kl subah / कल / कल सुबह**: Next calendar day at 23:59.
-* **subah (alone)**: Next calendar day at 23:59 if sent from 10:00 onward, else same calendar day at 23:59.
+* **aaj / aj / today / aaj raat / aj raat / tonight / tonite / आज / आज रात**: Same calendar day at 23:59.
+* **kal / kl / tmrw / tomorrow / कल**: Next calendar day at 23:59.
+* **kal subah / kl subah / कल सुबह / कल सुबह तक**: Next calendar day at 12:00.
+* **subah / subah tak / सुबह**: Next calendar day at 12:00 if sent from 10:00 onward, else same calendar day at 12:00.
+* **shaam / shaam tak / aaj shaam tak / आज शाम तक / शाम**: Same calendar day at 19:00 (or stated day at 19:00, e.g. `"kal shaam"`).
 * **parso / day after tomorrow / परसों**: Two calendar days after message date at 23:59.
 * **EOD / EOD tak / EOD tk / end of day**: Same calendar day at 18:00 (or stated day at 18:00, e.g. `"tomorrow EOD"`).
 * **EOW**: Friday of the current week at 18:00 (or same day at 18:00 if sent on Saturday).
