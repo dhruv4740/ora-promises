@@ -89,6 +89,31 @@ def shortlist_promises(
     return [item[2] for item in scored[:max_candidates]]
 
 
+# Worked examples for the few-shot ablation, inserted only when backend.few_shot is True.
+CLOSURE_FEW_SHOT = """Examples, for one open promise P1 (Kabir will push the hotfix tonight):
+Kabir: "hotfix pushed, check kr lo" -> {"pid": "P1", "type": "kept", "new_due_text": null, "confidence": 0.95}
+Kabir: "hotfix pe kaam chal raha hai, almost done" -> {"pid": null, "type": null, "new_due_text": null, "confidence": 0.9}
+Kabir: "aaj nahi ho payega, kal subah push kr dunga" -> {"pid": "P1", "type": "moved", "new_due_text": "kal subah", "confidence": 0.9}
+Tara: "rehne do, hotfix ki zarurat nahi ab" -> {"pid": "P1", "type": "cancelled", "new_due_text": null, "confidence": 0.9}
+Tara: "did anyone test the hotfix?" -> {"pid": null, "type": null, "new_due_text": null, "confidence": 0.9}
+Most messages close nothing.
+
+"""
+
+# Output shape for backends that support a JSON schema (Ollama). pid and type are null
+# when the message closes nothing.
+CLOSURE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "pid": {"type": ["string", "null"]},
+        "type": {"enum": ["kept", "cancelled", "moved", None]},
+        "new_due_text": {"type": ["string", "null"]},
+        "confidence": {"type": "number"},
+    },
+    "required": ["pid", "type", "new_due_text", "confidence"],
+}
+
+
 def _parse_closure_json(raw_text: str) -> dict[str, Any] | None:
     text = raw_text.strip()
     if not text or text.lower() == "null":
@@ -209,6 +234,8 @@ class Closer:
             attachments=attachments_to_send,
             text=text_to_send,
         )
+        if getattr(self.backend, "few_shot", False):
+            prompt = prompt.replace("Candidate open promises:", CLOSURE_FEW_SHOT + "Candidate open promises:", 1)
 
         if msg.id in self.cache:
             entry = self.cache[msg.id]
@@ -217,7 +244,7 @@ class Closer:
             out_tok = int(entry.get("output_tokens", 0))
             secs = float(entry.get("seconds", 0.0))
         else:
-            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt)
+            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=CLOSURE_SCHEMA)
             self.cache[msg.id] = {
                 "text": raw_text,
                 "input_tokens": in_tok,

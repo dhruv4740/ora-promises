@@ -720,6 +720,7 @@ def format_results_markdown(
             [
                 f"{privacy_cascade['gate_hits_on_gold_msgs']} / {privacy_cascade['gold_promise_msgs']} ({privacy_cascade['gate_recall']:.3f})",
                 f"{privacy_cascade['flagged_messages']} / {privacy_cascade['total_messages']} ({privacy_cascade['cloud_share']:.3f})",
+                f"{privacy_cascade['exposed_messages']} / {privacy_cascade['total_messages']} ({privacy_cascade['exposed_share']:.3f})",
                 f"{privacy_cascade['precision']:.3f}",
                 f"{privacy_cascade['recall']:.3f}",
                 f"{privacy_cascade['f1']:.3f}",
@@ -728,7 +729,7 @@ def format_results_markdown(
         ]
         sections.append(
             _md_table(
-                ["Gate Recall (Gold Msgs)", "Cloud Share", "Cascade P", "Cascade R", "Cascade F1", "Cost/1k ($)"],
+                ["Gate Recall (Gold Msgs)", "Flagged (sent for extraction)", "Exposed (incl. 6 msg context)", "Cascade P", "Cascade R", "Cascade F1", "Cost/1k ($)"],
                 casc_rows,
             )
         )

@@ -69,6 +69,18 @@ def simulate_privacy_cascade(
     gate_recall = gate_hits / len(gold_msg_ids) if gold_msg_ids else 0.0
     cloud_share = len(flagged_ids) / len(messages) if messages else 0.0
 
+    # A flagged message is sent with up to 6 earlier messages of its thread as context,
+    # so those leave the device too. Count every message that is sent at least once.
+    exposed_ids: set[str] = set()
+    earlier_by_thread: dict[str, list[str]] = {}
+    for m in sorted(messages, key=lambda x: (x.ts, x.id)):
+        earlier = earlier_by_thread.setdefault(m.thread, [])
+        if m.id in flagged_ids:
+            exposed_ids.add(m.id)
+            exposed_ids.update(earlier[-6:])
+        earlier.append(m.id)
+    exposed_share = len(exposed_ids) / len(messages) if messages else 0.0
+
     cascade_preds = [p for p in gemini_pred_promises if p.msg_id in flagged_ids]
     matched, fps, fns = match_promises(cascade_preds, gold_promises)
     p, r, f1 = _prf(len(matched), len(fps), len(fns))
@@ -89,6 +101,8 @@ def simulate_privacy_cascade(
         "total_messages": len(messages),
         "flagged_messages": len(flagged_ids),
         "cloud_share": round(cloud_share, 4),
+        "exposed_messages": len(exposed_ids),
+        "exposed_share": round(exposed_share, 4),
         "gate_hits_on_gold_msgs": gate_hits,
         "gold_promise_msgs": len(gold_msg_ids),
         "gate_recall": round(gate_recall, 4),
