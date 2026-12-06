@@ -103,15 +103,17 @@ class GeminiBackend(Backend):
         gap = time.monotonic() - getattr(self, "_last_call", 0.0)
         if gap < wait:
             time.sleep(wait - gap)
-        for attempt in range(4):
+        for attempt in range(6):
             try:
                 self._last_call = time.monotonic()
                 return client.models.generate_content(model=self.model, contents=prompt, config=config)
             except Exception as exc:
                 text = str(exc)
-                if "429" not in text or "PerDay" in text or attempt == 3:
+                # 429 = rate limit, 500/503 = server busy: both are worth a retry.
+                retryable = ("429" in text and "PerDay" not in text) or "503" in text or "500" in text
+                if not retryable or attempt == 5:
                     raise
-                time.sleep(30 * (attempt + 1))
+                time.sleep(20 * (attempt + 1))
 
     def complete(self, prompt: str) -> tuple[str, int, int, float]:
         from google.genai import types
