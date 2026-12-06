@@ -486,6 +486,8 @@ def evaluate_run(
         "tp": oracle_eval["tp"],
         "fp": oracle_eval["fp"],
         "fn": oracle_eval["fn"],
+        # Messages the closer asked the model about (non-empty shortlist).
+        "checked": len(closer_oracle_stats or {}),
     }
     if oracle_ci is not None:
         oracle_dict["ci_95"] = oracle_ci
@@ -502,6 +504,7 @@ def evaluate_run(
             "tp": e2e_eval["tp"],
             "fp": e2e_eval["fp"],
             "fn": e2e_eval["fn"],
+            "checked": len(closer_e2e_stats or {}),
         },
         "latency": {
             "median_s": median_s,
@@ -617,6 +620,7 @@ def format_results_markdown(
     ]
 
     # Closing precision and recall: oracle uses gold promises, end to end uses predicted ones.
+    # Checked = messages the closer asked the model about; Closed = closures it predicted.
     sections.append("## Closing")
     close_rows = []
     for r in results:
@@ -632,9 +636,16 @@ def format_results_markdown(
                     str(c.get("tp", 0)),
                     str(c.get("fp", 0)),
                     str(c.get("fn", 0)),
+                    str(c.get("checked", 0)),
+                    str(c.get("tp", 0) + c.get("fp", 0)),
                 ]
             )
-    sections.append(_md_table(["Backend", "Mode", "P", "R", "F1", "TP", "FP", "FN"], close_rows))
+    sections.append(
+        _md_table(
+            ["Backend", "Mode", "P", "R", "F1", "TP", "FP", "FN", "Checked", "Closed"],
+            close_rows,
+        )
+    )
 
     # Paired differences
     sections.append("## Paired differences")
