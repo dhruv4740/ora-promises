@@ -1,4 +1,4 @@
-"""One-command evaluation runner: python run_eval.py [--backends ollama,gemini,gemini_noredact] [--limit N] [--no-cache]."""
+"""One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,gemini,gemini_noredact] [--limit N] [--no-cache]."""
 
 import argparse
 import json
@@ -262,7 +262,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run promise extraction and closure evaluation.")
     parser.add_argument(
         "--backends",
-        default="ollama,gemini,gemini_noredact",
+        default="ollama,ollama_fewshot,gemini,gemini_noredact",
         help="Comma-separated backends to run (default: ollama,gemini,gemini_noredact)",
     )
     parser.add_argument(
