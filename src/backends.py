@@ -48,11 +48,26 @@ class OllamaBackend(Backend):
         model: str | None = None,
         base_url: str = "http://localhost:11434",
         name: str | None = None,
+        think: bool = False,
     ):
         self.model = model or os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
         self.base_url = base_url.rstrip("/")
         if name is not None:
             self.name = name
+        self.think = think
+        self._thinking: bool | None = None
+
+    def _supports_thinking(self) -> bool:
+        if self._thinking is None:
+            try:
+                resp = requests.post(
+                    f"{self.base_url}/api/show", json={"model": self.model}, timeout=10
+                )
+                resp.raise_for_status()
+                self._thinking = "thinking" in resp.json().get("capabilities", [])
+            except (requests.RequestException, ValueError, AttributeError, TypeError):
+                self._thinking = False
+        return self._thinking
 
     def is_available(self) -> bool:
         try:
@@ -73,9 +88,12 @@ class OllamaBackend(Backend):
             "format": json_schema or "json",
             "options": {"temperature": 0},
         }
+        # Models with a thinking capability get think set explicitly (off unless the ollama_think spec), other models get the exact payload measured before.
+        if self._supports_thinking():
+            payload["think"] = self.think
         start = time.perf_counter()
         try:
-            resp = requests.post(url, json=payload, timeout=120)
+            resp = requests.post(url, json=payload, timeout=600 if self.think else 120)
             resp.raise_for_status()
         except requests.RequestException as exc:
             raise BackendUnavailableError(f"Ollama request failed: {exc}") from exc
