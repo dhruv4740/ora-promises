@@ -2,6 +2,7 @@
 
 import re
 import statistics
+import unicodedata
 from datetime import datetime
 from typing import Any
 
@@ -30,8 +31,12 @@ CONFIDENCE_THRESHOLDS = (0.5, 0.7, 0.9)
 
 
 def tokenize(text: str) -> set[str]:
-    """Lowercase alphanumeric word tokens."""
-    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
+    """Lowercase word tokens: Latin letters, digits and Devanagari (NFC, dandas split words).
+
+    Until 7 Dec this was ASCII only, so a Devanagari span could match only through its action.
+    """
+    norm = unicodedata.normalize("NFC", (text or "").lower())
+    return set(re.findall(r"[a-z0-9ऀ-ॣ०-ॿ]+", norm))
 
 
 def token_jaccard(a: str, b: str) -> float:

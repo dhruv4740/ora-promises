@@ -240,6 +240,15 @@ def test_ollama_think_payload(monkeypatch):
     assert sent[-1]["options"]["num_ctx"] == 8192
 
 
+def test_token_jaccard_devanagari():
+    from src.evaluate import token_jaccard
+
+    span = "कल सुबह तक सारा डेक डेटा चेक कर लूँगा"
+    assert token_jaccard(span, span + "।") == 1.0
+    assert token_jaccard(span, "कल सुबह तक डेटा चेक कर लूँगा") > 0.5
+    assert token_jaccard("I will send the deck", "i will SEND the deck!") == 1.0
+
+
 def test_local_sweep_subset_ids(tmp_path):
     import importlib.util
     from pathlib import Path
