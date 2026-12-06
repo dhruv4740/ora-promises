@@ -322,6 +322,165 @@
       }
     },
     {
+      "backend": "ollama_decide",
+      "num_messages": 294,
+      "extraction": {
+        "precision": 0.8721,
+        "recall": 0.7979,
+        "f1": 0.8333,
+        "strict_f1": 0.7111,
+        "tp": 75,
+        "fp": 11,
+        "fn": 19,
+        "owner_accuracy": 0.8533,
+        "counterparty_accuracy": 0.6267,
+        "due_accuracy": 0.9067,
+        "kind_accuracy": 0.8,
+        "subsets": {
+          "tentative": {
+            "precision": 0.4231,
+            "recall": 0.9167,
+            "f1": 0.5789
+          },
+          "delegated": {
+            "precision": 0.7222,
+            "recall": 0.7647,
+            "f1": 0.7429
+          },
+          "cancelled_related": {
+            "extraction_recall": 0.9,
+            "oracle_closure_f1": 0.08,
+            "f1": 0.08
+          }
+        },
+        "confidence_thresholds": {
+          "0.5": {
+            "threshold": 0.5,
+            "precision": 0.8721,
+            "recall": 0.7979,
+            "f1": 0.8333,
+            "predicted_count": 86
+          },
+          "0.7": {
+            "threshold": 0.7,
+            "precision": 0.8721,
+            "recall": 0.7979,
+            "f1": 0.8333,
+            "predicted_count": 86
+          },
+          "0.9": {
+            "threshold": 0.9,
+            "precision": 0.8689,
+            "recall": 0.5638,
+            "f1": 0.6839,
+            "predicted_count": 61
+          }
+        },
+        "ci_95": {
+          "low": 0.7676,
+          "high": 0.8877,
+          "mean": 0.8335
+        },
+        "per_source": {
+          "whatsapp_group": {
+            "precision": 0.7941,
+            "recall": 0.7297,
+            "f1": 0.7606,
+            "tp": 27,
+            "fp": 7,
+            "fn": 10
+          },
+          "whatsapp_dm": {
+            "precision": 0.9545,
+            "recall": 0.84,
+            "f1": 0.8936,
+            "tp": 21,
+            "fp": 1,
+            "fn": 4
+          },
+          "email": {
+            "precision": 1.0,
+            "recall": 0.7368,
+            "f1": 0.8485,
+            "tp": 14,
+            "fp": 0,
+            "fn": 5
+          },
+          "call": {
+            "precision": 0.8125,
+            "recall": 1.0,
+            "f1": 0.8966,
+            "tp": 13,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "hard_negatives": {
+          "hedge_on_assigned_task": {
+            "total": 1,
+            "false_alarms": 1
+          },
+          "past_update": {
+            "total": 1,
+            "false_alarms": 0
+          },
+          "refusal": {
+            "total": 2,
+            "false_alarms": 0
+          },
+          "request_or_question": {
+            "total": 13,
+            "false_alarms": 0
+          },
+          "sarcasm": {
+            "total": 13,
+            "false_alarms": 3
+          },
+          "someone_should": {
+            "total": 10,
+            "false_alarms": 0
+          }
+        }
+      },
+      "closing_oracle": {
+        "precision": 0.0786,
+        "recall": 0.2075,
+        "f1": 0.114,
+        "tp": 11,
+        "fp": 129,
+        "fn": 42,
+        "checked": 168,
+        "ci_95": {
+          "low": 0.0529,
+          "high": 0.1751,
+          "mean": 0.1122
+        }
+      },
+      "closing_e2e": {
+        "precision": 0.0656,
+        "recall": 0.1509,
+        "f1": 0.0914,
+        "tp": 8,
+        "fp": 114,
+        "fn": 45,
+        "checked": 138
+      },
+      "latency": {
+        "median_s": 9.6559,
+        "p90_s": 16.106,
+        "total_extract_s": 3303.71,
+        "closer_e2e_median_s": 7.7945,
+        "closer_e2e_calls": 138,
+        "total_closer_e2e_s": 1099.36,
+        "pipeline_s_per_msg": 14.9764
+      },
+      "cost": {
+        "input_tokens": 468449,
+        "output_tokens": 17512,
+        "usd_per_1000_msgs": 0.0
+      }
+    },
+    {
       "backend": "gemini",
       "num_messages": 294,
       "extraction": {
@@ -498,6 +657,21 @@
       }
     },
     {
+      "pair": "gemini - ollama_decide",
+      "backend_a": "gemini",
+      "backend_b": "ollama_decide",
+      "extraction_f1": {
+        "mean_diff": 0.0508,
+        "low": -0.0186,
+        "high": 0.1222
+      },
+      "closing_oracle_f1": {
+        "mean_diff": 0.6525,
+        "low": 0.5412,
+        "high": 0.7513
+      }
+    },
+    {
       "pair": "gemini - ollama_fewshot",
       "backend_a": "gemini",
       "backend_b": "ollama_fewshot",
@@ -513,6 +687,21 @@
       }
     },
     {
+      "pair": "ollama - ollama_decide",
+      "backend_a": "ollama",
+      "backend_b": "ollama_decide",
+      "extraction_f1": {
+        "mean_diff": -0.418,
+        "low": -0.5344,
+        "high": -0.3113
+      },
+      "closing_oracle_f1": {
+        "mean_diff": -0.0586,
+        "low": -0.1167,
+        "high": -0.0056
+      }
+    },
+    {
       "pair": "ollama - ollama_fewshot",
       "backend_a": "ollama",
       "backend_b": "ollama_fewshot",
@@ -525,6 +714,21 @@
         "mean_diff": -0.0586,
         "low": -0.1167,
         "high": -0.0056
+      }
+    },
+    {
+      "pair": "ollama_decide - ollama_fewshot",
+      "backend_a": "ollama_decide",
+      "backend_b": "ollama_fewshot",
+      "extraction_f1": {
+        "mean_diff": 0.1362,
+        "low": 0.0568,
+        "high": 0.2194
+      },
+      "closing_oracle_f1": {
+        "mean_diff": 0.0,
+        "low": 0.0,
+        "high": 0.0
       }
     }
   ],

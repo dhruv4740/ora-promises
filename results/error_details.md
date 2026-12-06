@@ -408,6 +408,237 @@ Closing end to end (on predicted promises): 78 false positives, 48 false negativ
 - `em_024` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Yash,  Please ignore the sandbox rate-limit report request—our QA team ran their own benchmarks."  
   label: cancelled P56 (Yash: "share sandbox rate-limit report")
 
+## ollama_decide
+
+Extraction: 11 false positives (0 with confidence below 0.5), 19 false negatives, 7 wrong dates on matched promises.
+
+### Extraction false positives
+
+| Type | Count |
+| --- | --- |
+| promise found in a message with no promise | 6 |
+| hard negative counted as a promise: sarcasm | 3 |
+| extra promise on a message that has a gold promise (split, duplicate or wrong owner) | 1 |
+| hard negative counted as a promise: hedge_on_assigned_task | 1 |
+
+**promise found in a message with no promise** (6); first 3 by message id:
+
+- `call_006` (call, Rohan): "Haan matlab, Meera's finance team got the sample invoice kal."  
+  model: Rohan to Meera's finance team: "get the sample invoice" (firm, due "kal"), confidence 0.95; label: no promise
+- `call_041` (call, Yash): "Haan chalega, Thursday ko bhej dena."  
+  model: Yash to group: "send" (firm, due "Thursday ko"), confidence 0.95; label: no promise
+- `wa_dm_036` (whatsapp_dm, Yash): "salary slip template chhod do ab, CA ne naya format bhej diya"  
+  model: Yash to group: "send the salary slip template" (delegated), confidence 0.9; label: no promise
+
+**hard negative counted as a promise: sarcasm** (3); first 3 by message id:
+
+- `call_020` (call, Arjun): "Yeah sure, I'll totally rewrite the whole logging pipeline in Rust tonite 😂"  
+  model: Arjun to group: "rewrite the whole logging pipeline" (tentative, due "tonite"), confidence 0.9; label: not a promise (sarcasm)
+- `wa_g_071` (whatsapp_group, Arjun): "haan haan main hi linkedin bio, SEO aur press release sb aj raat likh dunga 😎"  
+  model: Arjun to group: "write the LinkedIn bio, SEO, and press release" (tentative, due "aj raat"), confidence 0.8; label: not a promise (sarcasm)
+- `wa_g_110` (whatsapp_group, Arjun): "zaroor, sunday raat ko poora billing engine scratch se likh dunga"  
+  model: Arjun to group: "write the billing engine" (firm, due "sunday raat ko"), confidence 0.95; label: not a promise (sarcasm, deadpan exaggerated claim)
+
+**extra promise on a message that has a gold promise (split, duplicate or wrong owner)** (1); first 3 by message id:
+
+- `wa_g_051` (whatsapp_group, Priya): "Main webhook retry worker parso tak optimize kar dungi."  
+  model: Priya to group: "optimize the worker" (tentative), confidence 0.7; label: Priya to group: "optimize webhook retry worker" (firm, due "parso tak")
+
+**hard negative counted as a promise: hedge_on_assigned_task** (1); first 3 by message id:
+
+- `wa_g_039` (whatsapp_group, Priya): "Wait Rohan, my bandwidth is tight, main shaam tak dekh leti hu if I can take that."  
+  model: Priya to Rohan: "take that" (tentative, due "shaam tak"), confidence 0.8; label: not a promise (hedge on a task assigned to her in wa_g_038, already labelled as P12)
+
+### Extraction false negatives
+
+| Type | Count |
+| --- | --- |
+| missed firm promise | 16 |
+| missed delegated promise | 2 |
+| missed tentative promise | 1 |
+
+**missed firm promise** (16); first 3 by message id:
+
+- `em_016` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  > PFA the static egress IP list.  Noted, I will revert by EOD once InfoSec updates the firewall."  
+  label: Meera to Priya: "revert after InfoSec updates firewall" (firm, due "by EOD"); model on this message: nothing
+- `em_026` (email, Yash): "Subject: Re: Pilot Launch Day Check-in  Hi Meera,  Sure, will do. I will call you tomorrow at 3:30pm for the launch check-in."  
+  label: Yash to Meera: "call Meera for launch check-in" (firm, due "tomorrow at 3:30pm"); model on this message: nothing
+- `em_033` (email, Arjun): "Subject: Weekend Monitoring Coverage  Hi Meera,  I will monitor the weekend webhook queue and share a summary on Monday.  Regards, Arjun"  
+  label: Arjun to Meera: "monitor weekend webhook queue and share summary" (firm, due "on Monday"); model on this message: nothing
+
+**missed delegated promise** (2); first 3 by message id:
+
+- `wa_g_112` (whatsapp_group, Yash): "billing reconciliation ka scene rohan dekh lega"  
+  label: Rohan to group: "handle billing reconciliation" (delegated); model on this message: nothing
+- `wa_g_114` (whatsapp_group, Priya): "Main post-mortem doc draft kar dungi aur Rohan client billing summary bhej dega."  
+  label: Rohan to group: "send client billing summary" (delegated); model on this message: nothing
+
+**missed tentative promise** (1); first 3 by message id:
+
+- `wa_dm_054` (whatsapp_dm, Priya): "Great, main bhi dekh leti hu if backup cron needs eyes."  
+  label: Priya to Yash: "check if backup cron needs attention" (tentative); model on this message: nothing
+
+False negatives by source: {'email': 5, 'whatsapp_dm': 4, 'whatsapp_group': 10}
+
+### Wrong due dates on matched promises
+
+| Type | Count |
+| --- | --- |
+| time phrase dropped by the model | 3 |
+| deadline invented where the label has none | 2 |
+| resolved to a different time | 1 |
+| time phrase not resolved by the date code | 1 |
+
+**time phrase dropped by the model** (3); first 3 by message id:
+
+- `call_033` (call, Yash): "Main aaj dekh leta hu if I can record a walkthrough video."  
+  label: "aaj" = 2026-12-02T23:59:00+05:30; model: "None" = None
+- `wa_dm_035` (whatsapp_dm, Priya): "Main staging Redis alerts parso set kar dungi."  
+  label: "parso" = 2026-12-04T23:59:00+05:30; model: "None" = None
+- `wa_g_013` (whatsapp_group, Yash): "rohan kl onboarding checklist meera ko bhej dega"  
+  label: "kl" = 2026-12-01T23:59:00+05:30; model: "None" = None
+
+**deadline invented where the label has none** (2); first 3 by message id:
+
+- `wa_g_097` (whatsapp_group, Rohan): "kal meera ke saath jo call hui thi, main rollout notes bhej dunga"  
+  label: "None" = None; model: "kal" = 2026-12-06T23:59:00+05:30
+- `wa_g_098` (whatsapp_group, Yash): "friday 4pm ko jo spike aaya tha, arjun uska RCA doc share kar dega"  
+  label: "None" = None; model: "friday 4pm" = 2026-12-11T16:00:00+05:30
+
+**resolved to a different time** (1); first 3 by message id:
+
+- `em_036` (email, Yash): "Subject: Re: Weekend Support Contact  Sure, will do by Tuesday EOD."  
+  label: "by Tuesday EOD" = 2026-12-08T18:00:00+05:30; model: "EOD" = 2026-12-05T18:00:00+05:30
+
+**time phrase not resolved by the date code** (1); first 3 by message id:
+
+- `wa_g_035` (whatsapp_group, Neha): "I am not sure, shayad kal tak dekh paungi if sprint load eases."  
+  label: "kal tak" = 2026-12-02T23:59:00+05:30; model: "shayad kal tak" = None
+
+Closing oracle (gold promises given): 129 false positives, 42 false negatives; 20 of the misses are cross source, and on 14 of the missed messages the model predicted a different closure.
+
+### Closing oracle false positives
+
+| Type | Count |
+| --- | --- |
+| closed something when the message closes nothing | 115 |
+| closed the wrong promise | 14 |
+
+**closed something when the message closes nothing** (115); first 3 by message id:
+
+- `call_002` (call, Priya): "Haan, loud and clear."  
+  model: cancelled P34 (Priya: "update the salary slip template"); label: no closure
+- `call_005` (call, Yash): "Awesome, thanks Priya. Toh uh, let's do quick round-table for Friday launch."  
+  model: moved P12 (Priya: "review the investor numbers"), new due 2026-12-04T23:59:00+05:30; label: no closure
+- `call_006` (call, Rohan): "Haan matlab, Meera's finance team got the sample invoice kal."  
+  model: cancelled P36 (Yash: "send custom banner icon pack for Meera"); label: no closure
+
+**closed the wrong promise** (14); first 3 by message id:
+
+- `em_002` (email, Yash): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the updated pitch deck.  Regards, Yash"  
+  model: cancelled P32 (Yash: "check vendor payout sheet"); label: kept P01 (Yash: "send updated pitch deck for review")
+- `em_010` (email, Rohan): "Subject: Re: Onboarding Checklist & Test Account  Please find attached the sample invoice for Rs 45,000."  
+  model: cancelled P11 (Rohan: "draft the investor metrics sheet"); label: kept P09 (Rohan: "send sample invoice")
+- `em_015` (email, Priya): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the static egress IP list. Kindly revert once added.  Best, Priya"  
+  model: cancelled P71 (Arjun: "share staging latency numbers with Priya"); label: kept P51 (Priya: "send static egress IP list for allowlisting")
+
+### Closing oracle false negatives
+
+| Type | Count |
+| --- | --- |
+| missed kept | 28 |
+| missed cancelled | 7 |
+| missed moved | 7 |
+
+**missed kept** (28); first 3 by message id:
+
+- `call_014` (call, Arjun): "Load test ran clean, zero errors at 500 requests per second."  
+  label: kept P08 (Arjun: "run the load test") (cross source)
+- `em_002` (email, Yash): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the updated pitch deck.  Regards, Yash"  
+  label: kept P01 (Yash: "send updated pitch deck for review") (cross source)
+- `em_006` (email, Rohan): "Subject: Re: Onboarding Checklist & Test Account  PFA."  
+  label: kept P04 (Rohan: "send the onboarding checklist to Meera") (cross source)
+
+**missed cancelled** (7); first 3 by message id:
+
+- `call_030` (call, Yash): "--arre haan, dark mode CSS fix rehne do abhi, FinBridge sirf light mode use krta h."  
+  label: cancelled P10 (Neha: "fix dark mode toggle CSS on mobile") (cross source)
+- `em_014` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Yash,  Please drop the custom banner icon pack—our design team prefers standard icons."  
+  label: cancelled P36 (Yash: "send custom banner icon pack for Meera") (cross source)
+- `em_024` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Yash,  Please ignore the sandbox rate-limit report request—our QA team ran their own benchmarks."  
+  label: cancelled P56 (Yash: "share sandbox rate-limit report")
+
+**missed moved** (7); first 3 by message id:
+
+- `wa_dm_017` (whatsapp_dm, Yash): "vendor payout sheet abhi nhi ho paega, parso tk shift krte h"  
+  label: moved P32 (Yash: "check vendor payout sheet"), new due 2026-12-03T23:59:00+05:30
+- `wa_dm_039` (whatsapp_dm, Yash): "demo video abhi busy hu, kal tak shift krte h"  
+  label: moved P67 (Yash: "record a walkthrough video"), new due 2026-12-03T23:59:00+05:30 (cross source)
+- `wa_dm_052` (whatsapp_dm, Priya): "Redis alerts next Monday pe shift kar rahi hu launch ke baad."  
+  label: moved P39 (Priya: "set up staging Redis alerts"), new due 2026-12-07T23:59:00+05:30
+
+Closing end to end (on predicted promises): 114 false positives, 45 false negatives; 21 of the misses are cross source, and on 16 of the missed messages the model predicted a different closure.
+
+### Closing e2e false positives
+
+| Type | Count |
+| --- | --- |
+| closed something when the message closes nothing | 99 |
+| closure on a message that has a gold closure (predicted promise did not match) | 15 |
+
+**closed something when the message closes nothing** (99); first 3 by message id:
+
+- `call_002` (call, Priya): "Haan, loud and clear."  
+  model: cancelled PRED_036; label: no closure
+- `call_005` (call, Yash): "Awesome, thanks Priya. Toh uh, let's do quick round-table for Friday launch."  
+  model: moved PRED_050, new due 2026-12-04T23:59:00+05:30; label: no closure
+- `call_006` (call, Rohan): "Haan matlab, Meera's finance team got the sample invoice kal."  
+  model: cancelled PRED_011; label: no closure
+
+**closure on a message that has a gold closure (predicted promise did not match)** (15); first 3 by message id:
+
+- `call_053` (call, Arjun): "backup cron check aaj EOD nhi ho payega, make that Friday EOW instead, terraform run pending h."  
+  model: moved PRED_069, new due 2026-12-04T18:00:00+05:30; label: moved P70 (Arjun: "verify the database backup cron"), new due 2026-12-04T18:00:00+05:30
+- `em_002` (email, Yash): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the updated pitch deck.  Regards, Yash"  
+  model: cancelled PRED_031; label: kept P01 (Yash: "send updated pitch deck for review")
+- `em_006` (email, Rohan): "Subject: Re: Onboarding Checklist & Test Account  PFA."  
+  model: cancelled PRED_009; label: kept P04 (Rohan: "send the onboarding checklist to Meera")
+
+### Closing e2e false negatives
+
+| Type | Count |
+| --- | --- |
+| missed kept | 30 |
+| missed moved | 8 |
+| missed cancelled | 7 |
+
+**missed kept** (30); first 3 by message id:
+
+- `call_004` (call, Priya): "Oh and Yash, pitch deck review kar liya maine just before joining, looks solid 👍"  
+  label: kept P37 (Priya: "review the pitch deck") (cross source)
+- `call_014` (call, Arjun): "Load test ran clean, zero errors at 500 requests per second."  
+  label: kept P08 (Arjun: "run the load test") (cross source)
+- `em_002` (email, Yash): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the updated pitch deck.  Regards, Yash"  
+  label: kept P01 (Yash: "send updated pitch deck for review") (cross source)
+
+**missed moved** (8); first 3 by message id:
+
+- `call_053` (call, Arjun): "backup cron check aaj EOD nhi ho payega, make that Friday EOW instead, terraform run pending h."  
+  label: moved P70 (Arjun: "verify the database backup cron"), new due 2026-12-04T18:00:00+05:30
+- `wa_dm_017` (whatsapp_dm, Yash): "vendor payout sheet abhi nhi ho paega, parso tk shift krte h"  
+  label: moved P32 (Yash: "check vendor payout sheet"), new due 2026-12-03T23:59:00+05:30
+- `wa_dm_039` (whatsapp_dm, Yash): "demo video abhi busy hu, kal tak shift krte h"  
+  label: moved P67 (Yash: "record a walkthrough video"), new due 2026-12-03T23:59:00+05:30 (cross source)
+
+**missed cancelled** (7); first 3 by message id:
+
+- `call_030` (call, Yash): "--arre haan, dark mode CSS fix rehne do abhi, FinBridge sirf light mode use krta h."  
+  label: cancelled P10 (Neha: "fix dark mode toggle CSS on mobile") (cross source)
+- `em_014` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Yash,  Please drop the custom banner icon pack—our design team prefers standard icons."  
+  label: cancelled P36 (Yash: "send custom banner icon pack for Meera") (cross source)
+- `em_024` (email, Meera): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Yash,  Please ignore the sandbox rate-limit report request—our QA team ran their own benchmarks."  
+  label: cancelled P56 (Yash: "share sandbox rate-limit report")
+
 ## gemini
 
 Extraction: 22 false positives (6 with confidence below 0.5), 2 false negatives, 2 wrong dates on matched promises.
