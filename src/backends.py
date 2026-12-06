@@ -23,6 +23,8 @@ class Backend(ABC):
     few_shot: bool = False
     # Ask for the message's category before the promise list (ollama_decide specs).
     decide: bool = False
+    # Ask what the new message does before naming a promise to close (ollama_decide_close spec).
+    close_decide: bool = False
 
     @abstractmethod
     def is_available(self) -> bool:

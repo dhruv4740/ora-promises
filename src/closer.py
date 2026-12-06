@@ -113,6 +113,51 @@ CLOSURE_SCHEMA: dict[str, Any] = {
     "required": ["pid", "type", "new_due_text", "confidence"],
 }
 
+CLOSURE_RETURN = 'Return ONLY a JSON object with keys "pid", "type", "new_due_text", "confidence" if this message closes or moves one candidate, or null if it closes none.'
+
+# The few-shot local closer closed something on almost every message it checked. This variant
+# asks for the message category before the pid, so a promise is named only for kept, cancelled
+# or moved. Built by replacing text, so the other prompts stay byte identical.
+CLOSE_DECIDE_RETURN = """Answer with a JSON object. First set "category" for the new message:
+"kept", "cancelled" or "moved" if it closes or moves one candidate as defined above; otherwise "in_progress", "question", "new_promise" or "other".
+Then "pid": the candidate it closes or moves, or null when the category is not kept, cancelled or moved. Then "new_due_text" (the new time phrase for moved, else null) and "confidence"."""
+
+CLOSE_DECIDE_EXAMPLES = """Examples, for one open promise P1 (Kabir will push the hotfix tonight):
+Kabir: "hotfix pushed, check kr lo" -> {"category": "kept", "pid": "P1", "new_due_text": null, "confidence": 0.95}
+Kabir: "hotfix pe kaam chal raha hai, almost done" -> {"category": "in_progress", "pid": null, "new_due_text": null, "confidence": 0.9}
+Kabir: "aaj nahi ho payega, kal subah push kr dunga" -> {"category": "moved", "pid": "P1", "new_due_text": "kal subah", "confidence": 0.9}
+Tara: "rehne do, hotfix ki zarurat nahi ab" -> {"category": "cancelled", "pid": "P1", "new_due_text": null, "confidence": 0.9}
+Tara: "did anyone test the hotfix?" -> {"category": "question", "pid": null, "new_due_text": null, "confidence": 0.9}
+Kabir: "release notes bhi kal tak bhej dunga" -> {"category": "new_promise", "pid": null, "new_due_text": null, "confidence": 0.9}
+Most messages close nothing.
+
+"""
+
+CLOSE_DECIDE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "category": {"type": "string", "enum": ["kept", "cancelled", "moved", "in_progress", "question", "new_promise", "other"]},
+        "pid": {"type": ["string", "null"]},
+        "new_due_text": {"type": ["string", "null"]},
+        "confidence": {"type": "number"},
+    },
+    "required": ["category", "pid", "new_due_text", "confidence"],
+}
+
+
+def _parse_close_decide(raw_text: str) -> dict[str, Any] | None:
+    """Parse the category-first closer reply; None unless it is kept, cancelled or moved with a pid."""
+    try:
+        parsed = json.loads(raw_text.strip() or "{}")
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    pid = parsed.get("pid")
+    if parsed.get("category") not in {"kept", "cancelled", "moved"} or not isinstance(pid, str) or not pid:
+        return None
+    return {**parsed, "type": parsed["category"]}
+
 
 def _parse_closure_json(raw_text: str) -> dict[str, Any] | None:
     text = raw_text.strip()
@@ -234,8 +279,12 @@ class Closer:
             attachments=attachments_to_send,
             text=text_to_send,
         )
+        close_decide = getattr(self.backend, "close_decide", False)
         if getattr(self.backend, "few_shot", False):
-            prompt = prompt.replace("Candidate open promises:", CLOSURE_FEW_SHOT + "Candidate open promises:", 1)
+            examples = CLOSE_DECIDE_EXAMPLES if close_decide else CLOSURE_FEW_SHOT
+            prompt = prompt.replace("Candidate open promises:", examples + "Candidate open promises:", 1)
+        if close_decide:
+            prompt = prompt.replace(CLOSURE_RETURN, CLOSE_DECIDE_RETURN, 1)
 
         if msg.id in self.cache:
             entry = self.cache[msg.id]
@@ -244,7 +293,7 @@ class Closer:
             out_tok = int(entry.get("output_tokens", 0))
             secs = float(entry.get("seconds", 0.0))
         else:
-            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=CLOSURE_SCHEMA)
+            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=CLOSE_DECIDE_SCHEMA if close_decide else CLOSURE_SCHEMA)
             self.cache[msg.id] = {
                 "text": raw_text,
                 "input_tokens": in_tok,
@@ -260,7 +309,7 @@ class Closer:
             "seconds": secs,
         }
 
-        parsed = _parse_closure_json(raw_text)
+        parsed = _parse_close_decide(raw_text) if close_decide else _parse_closure_json(raw_text)
         if not parsed:
             return None
         if mapping:

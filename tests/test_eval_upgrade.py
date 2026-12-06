@@ -335,3 +335,73 @@ def test_decide_retries_once_when_category_is_promise_but_list_is_empty():
     assert (cache["t1"]["input_tokens"], cache["t1"]["output_tokens"], cache["t1"]["seconds"]) == (20, 10, 2.0)
     no_retry = _FakeBackend(['{"category": "request", "promises": []}'])
     assert LLMExtractor(no_retry).extract(_decide_msg(), []) == [] and len(no_retry.calls) == 1
+
+
+def test_make_backend_ollama_decide_close():
+    b = make_backend("ollama_decide_close")
+    assert b.name == "ollama_decide_close"
+    assert b.few_shot and b.decide and b.close_decide
+    assert make_backend("ollama_decide").close_decide is False
+
+
+def test_closure_return_is_last_instruction_once():
+    from src.closer import CLOSURE_PROMPT, CLOSURE_RETURN
+
+    assert CLOSURE_PROMPT.count(CLOSURE_RETURN) == 1
+
+
+def _close_setup(close_decide, replies):
+    from src.schema import Promise
+
+    backend = _FakeBackend(replies)
+    backend.decide = False
+    backend.close_decide = close_decide
+    promise = Promise(
+        pid="P1", msg_id="m0", owner="Kabir", counterparty="Tara", action="send the deck",
+        due=None, due_text=None, source_span="deck bhej dunga",
+    )
+    msg = _decide_msg()
+    msg.id = "c1"
+    msg.text = "deck bhej diya"
+    return backend, promise, msg
+
+
+def test_close_decide_prompt_only_swaps_examples_and_return_block():
+    from src.closer import (
+        CLOSE_DECIDE_EXAMPLES, CLOSE_DECIDE_RETURN, CLOSE_DECIDE_SCHEMA, CLOSURE_FEW_SHOT,
+        CLOSURE_RETURN, CLOSURE_SCHEMA, Closer,
+    )
+
+    base_b, p, msg = _close_setup(False, ["null"])
+    dec_b, _, _ = _close_setup(True, ["{}"])
+    Closer(base_b)._check_message(msg, [p])
+    Closer(dec_b)._check_message(msg, [p])
+    base, base_schema = base_b.calls[0]
+    dec, dec_schema = dec_b.calls[0]
+    assert CLOSE_DECIDE_EXAMPLES in dec and CLOSE_DECIDE_RETURN in dec
+    assert dec.replace(CLOSE_DECIDE_EXAMPLES, CLOSURE_FEW_SHOT).replace(CLOSE_DECIDE_RETURN, CLOSURE_RETURN) == base
+    assert base_schema is CLOSURE_SCHEMA and dec_schema is CLOSE_DECIDE_SCHEMA
+
+
+def test_parse_close_decide():
+    from src.closer import _parse_close_decide
+
+    got = _parse_close_decide('{"category": "kept", "pid": "P1", "new_due_text": null, "confidence": 0.9}')
+    assert got["type"] == "kept" and got["pid"] == "P1"
+    assert _parse_close_decide('{"category": "in_progress", "pid": "P1", "new_due_text": null, "confidence": 0.9}') is None
+    assert _parse_close_decide('{"category": "moved", "pid": null, "new_due_text": null, "confidence": 0.9}') is None
+    assert _parse_close_decide("not json") is None
+
+
+def test_close_decide_closer_end_to_end():
+    from src.closer import Closer
+
+    backend, p, msg = _close_setup(
+        True, ['{"category": "question", "pid": "P1", "new_due_text": null, "confidence": 0.9}']
+    )
+    assert Closer(backend)._check_message(msg, [p]) is None
+    backend, p, msg = _close_setup(
+        True, ['{"category": "moved", "pid": "P1", "new_due_text": "kal", "confidence": 0.9}']
+    )
+    got = Closer(backend)._check_message(msg, [p])
+    assert got is not None and got.pid == "P1" and got.type == "moved"
