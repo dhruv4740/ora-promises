@@ -110,7 +110,8 @@ class GeminiBackend(Backend):
             except Exception as exc:
                 text = str(exc)
                 # 429 = rate limit, 500/503 = server busy: both are worth a retry.
-                retryable = ("429" in text and "PerDay" not in text) or "503" in text or "500" in text
+                daily = "perday" in text.lower() or "per day" in text.lower()
+                retryable = ("429" in text and not daily) or "503" in text or "500" in text
                 if not retryable or attempt == 5:
                     raise
                 time.sleep(20 * (attempt + 1))
