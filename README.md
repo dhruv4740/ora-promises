@@ -1,75 +1,72 @@
-# Ora Promises: Promise Extraction and Cross-Source Closure
+# Ora Promises: Promise Extraction and Cross Source Closure
 
-## What It Does
-This repository extracts commitments from workplace conversations across WhatsApp group chats, WhatsApp direct messages, emails, and call transcripts. It resolves relative deadlines in IST (+05:30), tracks open promises across all sources, and detects when a later message keeps, cancels, or moves a promise.
+This repository extracts commitments from English, Romanized Hinglish, and Devanagari workplace messages across WhatsApp group chats, WhatsApp direct messages, emails, and a standup call transcript, resolves relative deadlines in IST (+05:30), and tracks when later messages keep, cancel, or move open promises across channels.
 
-## Quick Start
+## How to Run
+
 1. Install Python dependencies:
    ```powershell
    pip install -r requirements.txt
    ```
-2. For local inference with Ollama:
-   ```powershell
-   ollama pull qwen2.5:3b
-   ```
-3. For hosted inference with Gemini:
-   ```powershell
-   set GEMINI_API_KEY=your_api_key_here
-   ```
-4. Run the full evaluation:
+2. Print the results table from committed cached outputs (runs in a few seconds with no model or API key needed):
    ```powershell
    python run_eval.py
    ```
-   Optional flags: `--backends ollama,gemini`, `--limit N`, `--no-cache`.
-5. Run unit tests:
+3. For live runs (PowerShell shown; use `export` in bash):
    ```powershell
-   pytest
+   ollama pull qwen2.5:3b
+   $env:GEMINI_API_KEY = "your_api_key_here"
+   python run_eval.py --no-cache
+   ```
+   Optional flags: `--backends ollama,ollama_fewshot,gemini,gemini_noredact`, `--limit N`, `--no-cache`. Optional settings: `GEMINI_API_KEYS` (comma separated keys, the next one is used when a key hits the free tier daily cap), `GEMINI_MIN_INTERVAL` (seconds between Gemini calls, default 6), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `OLLAMA_MODEL` (default `qwen2.5:3b`). Without `--no-cache`, only calls missing from `results/cache_<backend>.json` are made.
+4. Run unit tests:
+   ```powershell
+   python -m pytest
    ```
 
-## Pipeline
-```text
-messages.jsonl (WhatsApp, Email, Call)
-   |
-   +--> [redact.py] (if hosted backend)
-   |
-   +--> [LLMExtractor] (shared prompt + up to 6 prior thread turns)
-   |       |
-   |       +--> [dates.py] resolve_due(due_text, msg.ts) -> IST ISO time
-   |
-   +--> [Closer] (time-ordered across all sources)
-   |       |
-   |       +--> shortlist <= 5 open promises (owner, attachment, keywords)
-   |       +--> ask backend: kept | cancelled | moved | null
-   |
-   +--> [evaluate.py] -> console table, results/results.md, results/errors_<backend>.json
-```
+## Repo Layout
 
-## Design Choices
-* **Deterministic date resolution in code**: Models output the raw `due_text` phrase and `src/dates.py` converts it using the message timestamp. This keeps relative phrases such as `kal`, `parso`, `by EOD`, and `next Monday` consistent and unit testable.
-* **Single extractor interface**: Both backends sit behind `Extractor` in `src/extractors/base.py` and `Backend` in `src/backends.py`. Comparing a local 3B model and a hosted model uses the exact same prompt and parser.
-* **Shortlisting in the closer**: Sending all open promises on every message wastes tokens and confuses small models. Filtering to at most 5 candidates by sender, attachment tokens, and keyword overlap keeps prompt length bounded and lets us skip calls when no candidate matches.
-* **Oracle and end-to-end closing**: Evaluating the closer on gold promises separately from predicted promises isolates closing errors from upstream extraction errors.
+* [run_eval.py](run_eval.py): Evaluation entry point generating [results.md](results/results.md) and [metrics.json](results/metrics.json).
+* [REPORT.md](REPORT.md): Two page summary report.
+* `src/`: Pipeline modules ([backends.py](src/backends.py), [schema.py](src/schema.py), [extractors/base.py](src/extractors/base.py), [extractors/llm.py](src/extractors/llm.py), [dates.py](src/dates.py), [closer.py](src/closer.py), [gate.py](src/gate.py), [redact.py](src/redact.py), [evaluate.py](src/evaluate.py), [stats.py](src/stats.py)).
+* `data/`: [messages.jsonl](data/messages.jsonl) (294 messages) and [labels.json](data/labels.json) (94 gold promises, 53 closures, 40 hard negatives).
+* `docs/`: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md), [WRITEUP_BRIEF.md](docs/WRITEUP_BRIEF.md), and `docs/research/` ([hinglish_chat_research.md](docs/research/hinglish_chat_research.md), [licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md), [local_model_choice.md](docs/research/local_model_choice.md)).
+* `scripts/`: [validate_data.py](scripts/validate_data.py), [error_details.py](scripts/error_details.py), [probe_formats.py](scripts/probe_formats.py).
+* `results/`: Committed evaluation tables, metrics, error reports, caches, predictions, and `results/archive/`.
+* `tests/`: Unit test suite (including `tests/test_dates.py`).
 
-## Privacy Step and Its Cost
-Before sending text to a hosted backend (`GeminiBackend`), `src/redact.py` replaces email addresses, phone numbers, and monetary amounts with reversible placeholders such as `[EMAIL_1]`, `[PHONE_1]`, and `[AMOUNT_1]`. After parsing the model JSON output, placeholders are restored locally before evaluation. The step adds negligible local regex latency and zero extra API tokens, while preventing raw client contact details and invoice figures from leaving the device.
+## Main Results
 
-## Results
-Run `python run_eval.py` to populate `results/results.md`. Placeholder table below:
+Evaluated on 294 messages and 94 gold promises ([results.md](results/results.md)).
 
-| Backend | Ext P | Ext R | Ext F1 | Owner Acc | Due Acc | Tent F1 | Deleg F1 | Cancel F1 | Close Oracle F1 | Close E2E F1 | Med Lat (s) | p90 Lat (s) | Cost/1k ($) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ollama (qwen2.5:3b) | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | $0.0000 |
-| gemini (gemini-2.5-flash) | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| Backend | Ext P | Ext R | Ext F1 | Strict F1 | Owner Acc | Counterparty Acc | Due Acc | Kind Acc | Tent F1 | Deleg F1 | Cancel F1 | Close Oracle F1 | Close E2E F1 | Med Lat (s) | p90 Lat (s) | Cost/1k ($) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ollama | 0.962 | 0.266 | 0.417 [0.30, 0.52] | 0.400 | 0.960 | 0.720 | 0.880 | 0.560 | 0.105 | 0.000 | 0.062 | 0.054 [0.01, 0.10] | 0.021 | 6.77 | 8.69 | $0.0000 |
+| ollama_fewshot | 0.927 | 0.543 | 0.685 [0.59, 0.77] | 0.631 | 0.922 | 0.529 | 0.980 | 0.686 | 0.231 | 0.435 | 0.080 | 0.114 [0.05, 0.18] | 0.059 | 7.13 | 12.63 | $0.0000 |
+| gemini | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.885 | 1.000 | 0.848 | 0.978 | 0.826 | 0.750 | 0.381 | 0.800 | 0.766 [0.66, 0.85] | 0.750 | 0.72 | 1.56 | $0.4883 |
+| gemini_noredact | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT |
+
+`gemini_pseudo` (participant names masked) was not run. See [REPORT.md](REPORT.md), [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), and [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md) for full details.
 
 ## Known Gaps
-* The dataset is synthetic, written with AI assistance, and then reviewed manually rather than collected from real chats.
-* All annotations come from a single annotator without an inter-annotator agreement pass.
-* Dataset size is small (172 messages, 48 gold promises, 31 closures), so subset scores like `moved` and `cancelled` reflect only a handful of examples.
-* Shortlisting relies on lexical keyword and sender overlap, so a closure phrased with zero overlapping words and a different sender could miss the shortlist.
-* `dates.py` covers the documented English and Hinglish rules and returns `None` for vague deadlines such as "sometime next month".
-* Placeholder metrics remain in `results/results.md` until `run_eval.py` is executed in an environment with Ollama or a Gemini API key.
+
+* Circularity: the hosted model under test (Gemini) also drafted the dataset messages and labels, so its recall (0.979) and F1 (0.885) are likely inflated.
+* The privacy cascade gates extraction only (flagging 131 / 294 messages, exposing 292 / 294 with up to 6 context turns, cascade F1 0.929, extraction cost $0.1766 per 1,000 messages), not the closer (`closer_e2e_calls` is 280 for `gemini`, 95 for `ollama_fewshot`, 45 for `ollama`).
+* The dataset is synthetic, written with Gemini from a research based specification, with labels drafted with Gemini, reviewed by Claude, and checked by `scripts/validate_data.py` (0 problems), by a single annotator with no inter annotator agreement pass.
+* Hard case subsets are small: 17 no due date, 12 `tentative`, 17 `delegated`, 10 `cancelled`, 10 `moved`, 10 `someone_should`, 13 `sarcasm`, 13 `request_or_question`, 2 `refusal`, 1 `past_update`, and 1 `hedge_on_assigned_task`.
+* Quantitative percentages in [hinglish_chat_research.md](docs/research/hinglish_chat_research.md) are synthetic design targets, not measured empirical benchmarks.
+* Reported API cost uses the paid list price ($0.30 input, $2.50 output per million tokens for `gemini-3.5-flash-lite`, checked 6 Dec 2026), while the actual evaluation ran on the free tier and cost $0.
+* Local latency was measured on one 16 GB RAM laptop CPU with no GPU.
+* The closer returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107`, `wa_dm_072`).
+* `qwen2.5:3b` is licensed under the Qwen Research License (research and evaluation use only, not commercial shipping).
+* Shortlist recall is 49 / 53 (0.924), missing 4 closures (`call_041`, `wa_dm_051`, `wa_g_073`, `wa_g_084`) where the closing message uses different words and often a different speaker from the original promise.
+* `src/dates.py` returns `None` when trailing modifiers remain on an otherwise valid phrase (such as `"in 1 hour right after this call"` and `"kal 3pm se pehle"`), and `src/evaluate.py` `tokenize()` keeps only `[a-z0-9]+`, so Devanagari `source_span` matching depends on English `action` overlap.
+* `gemini_noredact` metrics are pending (`TODO_NOREDACT`), and `gemini_pseudo` was not run.
 
 ## Credits
-* `google-genai` for the Gemini API client
-* `requests` for the local Ollama HTTP client
-* `pytest` for unit and dataset integrity testing
+
+* Ollama and `qwen2.5:3b` (Qwen team, Qwen Research License)
+* Google Gemini API and `google-genai`
+* `requests` and `pytest`
+* The research used to write the dataset spec is listed with links in [hinglish_chat_research.md](docs/research/hinglish_chat_research.md). No outside dataset is included; every message here is synthetic.
+* AI tools (allowed by the brief): Gemini through the Antigravity CLI drafted the messages, the labels, much of the code and these documents; Claude Code planned the work, reviewed the labels, edited the code and checked the documents against the result files.
