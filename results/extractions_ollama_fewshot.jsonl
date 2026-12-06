@@ -1,0 +1,294 @@
+{"msg_id": "wa_g_001", "promises": []}
+{"msg_id": "wa_g_002", "promises": []}
+{"msg_id": "wa_g_003", "promises": []}
+{"msg_id": "wa_g_004", "promises": []}
+{"msg_id": "wa_g_005", "promises": []}
+{"msg_id": "wa_g_006", "promises": [{"owner": "Yash", "counterparty": "group", "action": "send the updated pitch deck", "due": "2026-11-30T23:59:00+05:30", "due_text": "tonight", "source_span": "updated pitch deck tonite bhej dunga tjhe review ke liye", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_007", "promises": []}
+{"msg_id": "wa_g_008", "promises": []}
+{"msg_id": "wa_g_009", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "fix the oauth redirect bug", "due": "2026-11-30T18:00:00+05:30", "due_text": "EOD", "source_span": "sure, ill fix the oauth redirect bug by EOD", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_010", "promises": [{"owner": "Neha", "counterparty": "group", "action": "share the Figma link", "due": "2026-11-30T23:59:00+05:30", "due_text": "tonight", "source_span": "I will share the Figma link by tonight.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_011", "promises": []}
+{"msg_id": "wa_g_012", "promises": []}
+{"msg_id": "wa_g_013", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "share the onboarding checklist", "due": "2026-12-01T23:59:00+05:30", "due_text": "kl", "source_span": "rohan kl onboarding checklist meera ko bhej dega", "kind": "delegated", "confidence": 0.95}]}
+{"msg_id": "wa_g_014", "promises": []}
+{"msg_id": "wa_g_015", "promises": []}
+{"msg_id": "wa_g_016", "promises": []}
+{"msg_id": "wa_g_017", "promises": [{"owner": "Rohan", "counterparty": "Neha", "action": "update the pricing slide", "due": "2026-11-30T17:00:00+05:30", "due_text": "aj 5pm tak", "source_span": "main neha se bolta hu pricing slide update kr degi aj 5pm tak", "kind": "delegated", "confidence": 0.95}]}
+{"msg_id": "wa_g_018", "promises": []}
+{"msg_id": "wa_g_019", "promises": []}
+{"msg_id": "wa_g_020", "promises": []}
+{"msg_id": "wa_g_021", "promises": []}
+{"msg_id": "wa_g_022", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "send the playbook edit", "due": "2026-12-01T12:00:00+05:30", "due_text": "kal 12pm", "source_span": "kal 12pm tak bhejunga", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_023", "promises": []}
+{"msg_id": "wa_g_024", "promises": []}
+{"msg_id": "wa_g_025", "promises": []}
+{"msg_id": "wa_g_026", "promises": []}
+{"msg_id": "wa_g_027", "promises": []}
+{"msg_id": "wa_g_028", "promises": []}
+{"msg_id": "wa_g_029", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "run load test", "due": "2026-12-01T11:35:00+05:30", "due_text": "in 2 hrs", "source_span": "ill try running load test in 2 hrs if it stays up", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "wa_g_030", "promises": []}
+{"msg_id": "wa_g_031", "promises": []}
+{"msg_id": "wa_g_032", "promises": [{"owner": "Rohan", "counterparty": "Yash", "action": "send the sample invoice", "due": "2026-12-02T11:00:00+05:30", "due_text": "kl 11am tk", "source_span": "kl 11am tk sample invoice bhej deta hu", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_033", "promises": []}
+{"msg_id": "wa_g_034", "promises": []}
+{"msg_id": "wa_g_035", "promises": []}
+{"msg_id": "wa_g_036", "promises": []}
+{"msg_id": "wa_g_037", "promises": []}
+{"msg_id": "wa_g_038", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "draft the investor metrics sheet", "due": "2026-12-04T23:59:00+05:30", "due_text": "friday tk", "source_span": "main friday tk investor metrics sheet draft kr dunga", "kind": "firm", "confidence": 0.95}, {"owner": "Priya", "counterparty": "group", "action": "review the numbers", "due": "2026-12-04T18:00:00+05:30", "due_text": "EOW tak", "source_span": "aur priya EOW tak numbers review kr legi", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_039", "promises": []}
+{"msg_id": "wa_g_040", "promises": []}
+{"msg_id": "wa_g_041", "promises": []}
+{"msg_id": "wa_g_042", "promises": []}
+{"msg_id": "wa_g_043", "promises": []}
+{"msg_id": "wa_g_044", "promises": []}
+{"msg_id": "wa_g_045", "promises": []}
+{"msg_id": "wa_g_046", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "check the data", "due": "2026-12-02T12:00:00+05:30", "due_text": "कल सुबह तक", "source_span": "कल सुबह तक सारा डेक डेटा चेक कर लूँगा", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "wa_g_047", "promises": []}
+{"msg_id": "wa_g_048", "promises": []}
+{"msg_id": "wa_g_049", "promises": []}
+{"msg_id": "wa_g_050", "promises": []}
+{"msg_id": "wa_g_051", "promises": []}
+{"msg_id": "wa_g_052", "promises": []}
+{"msg_id": "wa_g_053", "promises": [{"owner": "Rohan", "counterparty": "Meera", "action": "send the brand logo assets", "due": "2026-12-03T16:00:00+05:30", "due_text": "thursday 4pm", "source_span": "rohan thursday 4pm tak brand kit bhej dega meera ko", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_054", "promises": []}
+{"msg_id": "wa_g_055", "promises": []}
+{"msg_id": "wa_g_056", "promises": []}
+{"msg_id": "wa_g_057", "promises": []}
+{"msg_id": "wa_g_058", "promises": []}
+{"msg_id": "wa_g_059", "promises": []}
+{"msg_id": "wa_g_060", "promises": []}
+{"msg_id": "wa_g_061", "promises": []}
+{"msg_id": "wa_g_062", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "export logs", "due": "2026-12-03T19:00:00+05:30", "due_text": "आज शाम तक", "source_span": "पक्का, आज शाम तक लॉग्स एक्सपोर्ट कर दूँगा", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_063", "promises": []}
+{"msg_id": "wa_g_064", "promises": []}
+{"msg_id": "wa_g_065", "promises": []}
+{"msg_id": "wa_g_066", "promises": []}
+{"msg_id": "wa_g_067", "promises": []}
+{"msg_id": "wa_g_068", "promises": []}
+{"msg_id": "wa_g_069", "promises": []}
+{"msg_id": "wa_g_070", "promises": []}
+{"msg_id": "wa_g_071", "promises": []}
+{"msg_id": "wa_g_072", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "fix the analytics dashboard", "due": "2026-12-03T19:00:00+05:30", "due_text": "aaj shaam tak", "source_span": "woh aaj shaam tak analytics dashboard fix kr dega", "kind": "tentative", "confidence": 0.85}]}
+{"msg_id": "wa_g_073", "promises": []}
+{"msg_id": "wa_g_074", "promises": []}
+{"msg_id": "wa_g_075", "promises": [{"owner": "Priya", "counterparty": "group", "action": "conduct staging smoke test", "due": "2026-12-03T23:59:00+05:30", "due_text": "aaj raat", "source_span": "Main staging smoke test aaj raat kr dungi [edited]", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_076", "promises": []}
+{"msg_id": "wa_g_077", "promises": [{"owner": "Priya", "counterparty": "Meera", "action": "send live status update", "due": "2026-12-04T11:20:00+05:30", "due_text": "in 2 hours", "source_span": "I'll send live status update to Meera in 2 hours.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_078", "promises": []}
+{"msg_id": "wa_g_079", "promises": []}
+{"msg_id": "wa_g_080", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "patch webhook timeout", "due": "2026-12-04T11:12:00+05:30", "due_text": "30 mins", "source_span": "ill patch webhook timeout in 30 mins", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "wa_g_081", "promises": []}
+{"msg_id": "wa_g_082", "promises": []}
+{"msg_id": "wa_g_083", "promises": []}
+{"msg_id": "wa_g_084", "promises": []}
+{"msg_id": "wa_g_085", "promises": []}
+{"msg_id": "wa_g_086", "promises": []}
+{"msg_id": "wa_g_087", "promises": []}
+{"msg_id": "wa_g_088", "promises": []}
+{"msg_id": "wa_g_089", "promises": []}
+{"msg_id": "wa_g_090", "promises": []}
+{"msg_id": "wa_g_091", "promises": []}
+{"msg_id": "wa_g_092", "promises": []}
+{"msg_id": "wa_g_093", "promises": []}
+{"msg_id": "wa_g_094", "promises": []}
+{"msg_id": "wa_g_095", "promises": []}
+{"msg_id": "wa_g_096", "promises": []}
+{"msg_id": "wa_dm_001", "promises": []}
+{"msg_id": "wa_dm_002", "promises": []}
+{"msg_id": "wa_dm_003", "promises": []}
+{"msg_id": "wa_dm_004", "promises": []}
+{"msg_id": "wa_dm_005", "promises": [{"owner": "Priya", "counterparty": "Yash", "action": "finish the security section", "due": "2026-11-30T18:00:00+05:30", "due_text": "EOD", "source_span": "Haan, main security section aaj EOD tak bhar dungi.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_006", "promises": []}
+{"msg_id": "wa_dm_007", "promises": []}
+{"msg_id": "wa_dm_008", "promises": [{"owner": "Priya", "counterparty": "Yash", "action": "test the billing flow", "due": "2026-12-01T15:00:00+05:30", "due_text": "kal 3pm", "source_span": "Sure, main billing flow kal 3pm se pehle test kar lungi.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_009", "promises": []}
+{"msg_id": "wa_dm_010", "promises": [{"owner": "Priya", "counterparty": "Arjun", "action": "run the database migration", "due": "2026-11-30T23:59:00+05:30", "due_text": "aaj raat", "source_span": "Haan, Arjun aaj raat database migration run kar dega.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_011", "promises": []}
+{"msg_id": "wa_dm_012", "promises": []}
+{"msg_id": "wa_dm_013", "promises": []}
+{"msg_id": "wa_dm_014", "promises": []}
+{"msg_id": "wa_dm_015", "promises": []}
+{"msg_id": "wa_dm_016", "promises": []}
+{"msg_id": "wa_dm_017", "promises": []}
+{"msg_id": "wa_dm_018", "promises": []}
+{"msg_id": "wa_dm_019", "promises": []}
+{"msg_id": "wa_dm_020", "promises": []}
+{"msg_id": "wa_dm_021", "promises": [{"owner": "Priya", "counterparty": "Meera", "action": "send the API docs link", "due": "2026-12-01T18:00:00+05:30", "due_text": "EOD", "source_span": "Aur API docs link main Meera ko aaj EOD tak bhej dungi.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_022", "promises": []}
+{"msg_id": "wa_dm_023", "promises": []}
+{"msg_id": "wa_dm_024", "promises": [{"owner": "Yash", "counterparty": "group", "action": "send the compliance mail", "due": "2026-12-01T22:00:00+05:30", "due_text": "aaj raat 10pm", "source_span": "thik h, main bhi aaj raat 10pm tk compliance mail bhej deta hu", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_025", "promises": [{"owner": "Yash", "counterparty": "Priya", "action": "send the custom banner icon pack", "due": "2026-12-02T23:59:00+05:30", "due_text": "kl", "source_span": "kl bhej dunga", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_026", "promises": []}
+{"msg_id": "wa_dm_027", "promises": []}
+{"msg_id": "wa_dm_028", "promises": []}
+{"msg_id": "wa_dm_029", "promises": []}
+{"msg_id": "wa_dm_030", "promises": []}
+{"msg_id": "wa_dm_031", "promises": []}
+{"msg_id": "wa_dm_032", "promises": []}
+{"msg_id": "wa_dm_033", "promises": []}
+{"msg_id": "wa_dm_034", "promises": [{"owner": "Priya", "counterparty": "Yash", "action": "verify the contract PDF", "due": "2026-12-02T23:59:00+05:30", "due_text": "aaj raat", "source_span": "Main contract PDF aaj raat verify kar lungi.", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "wa_dm_035", "promises": []}
+{"msg_id": "wa_dm_036", "promises": []}
+{"msg_id": "wa_dm_037", "promises": []}
+{"msg_id": "wa_dm_038", "promises": []}
+{"msg_id": "wa_dm_039", "promises": []}
+{"msg_id": "wa_dm_040", "promises": []}
+{"msg_id": "wa_dm_041", "promises": []}
+{"msg_id": "wa_dm_042", "promises": []}
+{"msg_id": "wa_dm_043", "promises": []}
+{"msg_id": "wa_dm_044", "promises": []}
+{"msg_id": "wa_dm_045", "promises": []}
+{"msg_id": "wa_dm_046", "promises": []}
+{"msg_id": "wa_dm_047", "promises": []}
+{"msg_id": "wa_dm_048", "promises": []}
+{"msg_id": "wa_dm_049", "promises": [{"owner": "Priya", "counterparty": "group", "action": "send the QA signoff", "due": "2026-12-04T14:00:00+05:30", "due_text": "Friday 2pm", "source_span": "I'll send the QA signoff by Friday 2pm", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_dm_050", "promises": []}
+{"msg_id": "wa_dm_051", "promises": []}
+{"msg_id": "wa_dm_052", "promises": []}
+{"msg_id": "wa_dm_053", "promises": [{"owner": "Yash", "counterparty": "Rohan", "action": "dry-run the onboarding script", "due": "2026-12-04T12:00:00+05:30", "due_text": "kl subah", "source_span": "kl subah rohan ke saath onboarding script dry-run krunga", "kind": "delegated", "confidence": 0.95}]}
+{"msg_id": "wa_dm_054", "promises": [{"owner": "Priya", "counterparty": "group", "action": "review the backup cron", "due": null, "due_text": null, "source_span": "Great, main bhi dekh leti hu if backup cron needs eyes.", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "wa_dm_055", "promises": []}
+{"msg_id": "wa_dm_056", "promises": []}
+{"msg_id": "wa_dm_057", "promises": []}
+{"msg_id": "wa_dm_058", "promises": []}
+{"msg_id": "wa_dm_059", "promises": []}
+{"msg_id": "wa_dm_060", "promises": []}
+{"msg_id": "wa_dm_061", "promises": []}
+{"msg_id": "wa_dm_062", "promises": []}
+{"msg_id": "wa_dm_063", "promises": []}
+{"msg_id": "wa_dm_064", "promises": []}
+{"msg_id": "wa_dm_065", "promises": [{"owner": "Yash", "counterparty": "arjun", "action": "verify the billing alerts", "due": "2026-12-07T23:59:00+05:30", "due_text": "monday ko", "source_span": "arjun ko bol dunga monday ko billing alerts verify kr lega", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "wa_dm_066", "promises": []}
+{"msg_id": "em_001", "promises": []}
+{"msg_id": "em_002", "promises": []}
+{"msg_id": "em_003", "promises": []}
+{"msg_id": "em_004", "promises": []}
+{"msg_id": "em_005", "promises": [{"owner": "Meera", "counterparty": "group", "action": "send the onboarding checklist and a sample invoice", "due": null, "due_text": null, "source_span": "Please do the needful", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "em_006", "promises": []}
+{"msg_id": "em_007", "promises": []}
+{"msg_id": "em_008", "promises": []}
+{"msg_id": "em_009", "promises": []}
+{"msg_id": "em_010", "promises": []}
+{"msg_id": "em_011", "promises": []}
+{"msg_id": "em_012", "promises": []}
+{"msg_id": "em_013", "promises": [{"owner": "Meera", "counterparty": "group", "action": "confirm bank whitelisting", "due": "2026-12-04T23:59:00+05:30", "due_text": "Friday", "source_span": "I will confirm bank whitelisting by Friday.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_014", "promises": []}
+{"msg_id": "em_015", "promises": []}
+{"msg_id": "em_016", "promises": []}
+{"msg_id": "em_017", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "share the encrypted production credentials", "due": "2026-12-03T18:00:00+05:30", "due_text": "Thursday 6pm", "source_span": "Arjun will share the encrypted production credentials via PGP by Thursday 6pm", "kind": "delegated", "confidence": 0.95}]}
+{"msg_id": "em_018", "promises": [{"owner": "Meera", "counterparty": "group", "action": "send the DevOps engineer's public PGP key", "due": "2026-12-02T23:59:00+05:30", "due_text": "tonight", "source_span": "I will send our DevOps engineer's public PGP key tonight", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_019", "promises": []}
+{"msg_id": "em_020", "promises": []}
+{"msg_id": "em_021", "promises": []}
+{"msg_id": "em_022", "promises": []}
+{"msg_id": "em_023", "promises": []}
+{"msg_id": "em_024", "promises": []}
+{"msg_id": "em_025", "promises": []}
+{"msg_id": "em_026", "promises": []}
+{"msg_id": "em_027", "promises": []}
+{"msg_id": "em_028", "promises": []}
+{"msg_id": "em_029", "promises": [{"owner": "Yash", "counterparty": "Meera, Priya", "action": "send the weekly uptime report", "due": "2026-12-07T23:59:00+05:30", "due_text": "next Monday", "source_span": "I will send the weekly uptime report next Monday.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_030", "promises": []}
+{"msg_id": "em_031", "promises": [{"owner": "Yash", "counterparty": "group", "action": "ship the weekly CSV export", "due": "2026-12-09T23:59:00+05:30", "due_text": "next Wednesday", "source_span": "I will try to ship the weekly CSV export by next Wednesday", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "em_032", "promises": [{"owner": "Meera", "counterparty": "Yash", "action": "share a detailed pilot feedback summary", "due": "2026-12-07T23:59:00+05:30", "due_text": "next Monday", "source_span": "I will share a detailed pilot feedback summary next Monday.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_033", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "share a summary", "due": "2026-12-07T23:59:00+05:30", "due_text": "Monday", "source_span": "I will monitor the weekend webhook queue and share a summary on Monday.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_034", "promises": []}
+{"msg_id": "em_035", "promises": []}
+{"msg_id": "em_036", "promises": []}
+{"msg_id": "call_001", "promises": []}
+{"msg_id": "call_002", "promises": []}
+{"msg_id": "call_003", "promises": []}
+{"msg_id": "call_004", "promises": []}
+{"msg_id": "call_005", "promises": []}
+{"msg_id": "call_006", "promises": []}
+{"msg_id": "call_007", "promises": []}
+{"msg_id": "call_008", "promises": []}
+{"msg_id": "call_009", "promises": []}
+{"msg_id": "call_010", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "inform", "due": null, "due_text": null, "source_span": "baad me dekhte h kaun lega. Arjun, tu bata.", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "call_011", "promises": []}
+{"msg_id": "call_012", "promises": []}
+{"msg_id": "call_013", "promises": []}
+{"msg_id": "call_014", "promises": []}
+{"msg_id": "call_015", "promises": []}
+{"msg_id": "call_016", "promises": []}
+{"msg_id": "call_017", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "update the Sentry alert threshold", "due": "2026-12-02T11:01:58+05:30", "due_text": "1 hour", "source_span": "I'll update the Sentry alert threshold in 1 hour right after this call.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_018", "promises": []}
+{"msg_id": "call_019", "promises": []}
+{"msg_id": "call_020", "promises": []}
+{"msg_id": "call_021", "promises": []}
+{"msg_id": "call_022", "promises": [{"owner": "Priya", "counterparty": "group", "action": "push the unit tests", "due": "2026-12-03T23:59:00+05:30", "due_text": "kal tak", "source_span": "kal tak push kar dungi", "kind": "tentative", "confidence": 0.9}]}
+{"msg_id": "call_023", "promises": []}
+{"msg_id": "call_024", "promises": []}
+{"msg_id": "call_025", "promises": []}
+{"msg_id": "call_026", "promises": [{"owner": "Neha", "counterparty": "group", "action": "design the launch blog banner", "due": "2026-12-03T15:00:00+05:30", "due_text": "Thursday 3pm", "source_span": "Acha, Neha will design the launch blog banner by Thursday 3pm as well.", "kind": "delegated", "confidence": 0.95}]}
+{"msg_id": "call_027", "promises": []}
+{"msg_id": "call_028", "promises": []}
+{"msg_id": "call_029", "promises": []}
+{"msg_id": "call_030", "promises": []}
+{"msg_id": "call_031", "promises": []}
+{"msg_id": "call_032", "promises": []}
+{"msg_id": "call_033", "promises": []}
+{"msg_id": "call_034", "promises": []}
+{"msg_id": "call_035", "promises": []}
+{"msg_id": "call_036", "promises": []}
+{"msg_id": "call_037", "promises": []}
+{"msg_id": "call_038", "promises": [{"owner": "Rohan", "counterparty": "Meera", "action": "send the updated NDA PDF", "due": "2026-12-02T18:00:00+05:30", "due_text": "EOD tak", "source_span": "main aaj EOD tak updated NDA PDF Meera ko bhej dunga", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_039", "promises": []}
+{"msg_id": "call_040", "promises": []}
+{"msg_id": "call_041", "promises": []}
+{"msg_id": "call_042", "promises": []}
+{"msg_id": "call_043", "promises": []}
+{"msg_id": "call_044", "promises": []}
+{"msg_id": "call_045", "promises": [{"owner": "Neha", "counterparty": "group", "action": "polish the empty state copy", "due": "2026-12-02T23:59:00+05:30", "due_text": "tonight", "source_span": "I will polish the empty state copy on the dashboard tonight.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_046", "promises": []}
+{"msg_id": "call_047", "promises": []}
+{"msg_id": "call_048", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "verify the database backup cron", "due": "2026-12-02T18:00:00+05:30", "due_text": "today EOD", "source_span": "I'll verify the database backup cron by today EOD.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_049", "promises": []}
+{"msg_id": "call_050", "promises": []}
+{"msg_id": "call_051", "promises": []}
+{"msg_id": "call_052", "promises": []}
+{"msg_id": "call_053", "promises": []}
+{"msg_id": "call_054", "promises": []}
+{"msg_id": "call_055", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "set up the Zoom bridge", "due": "2026-12-03T18:00:00+05:30", "due_text": "Thursday EOD", "source_span": "main Thursday EOD tak launch day Zoom bridge set up kar deta hu.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_056", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "make the client welcome kit ready", "due": "2026-12-04T18:00:00+05:30", "due_text": "Friday EOD", "source_span": "Main Friday EOD tak client welcome kit ready kar dunga.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_057", "promises": [{"owner": "Neha", "counterparty": "group", "action": "finalize onboarding tooltips", "due": "2026-12-03T16:00:00+05:30", "due_text": "kal 4pm", "source_span": "Neha kal 4pm tak onboarding tooltips finalize kar degi.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "call_058", "promises": []}
+{"msg_id": "call_059", "promises": []}
+{"msg_id": "call_060", "promises": []}
+{"msg_id": "wa_g_097", "promises": [{"owner": "Rohan", "counterparty": "group", "action": "send the rollout notes", "due": "2026-12-06T23:59:00+05:30", "due_text": "kal", "source_span": "kal meera ke saath jo call hui thi, main rollout notes bhej dunga", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_098", "promises": []}
+{"msg_id": "wa_g_099", "promises": []}
+{"msg_id": "wa_g_100", "promises": []}
+{"msg_id": "wa_g_101", "promises": []}
+{"msg_id": "wa_g_102", "promises": []}
+{"msg_id": "wa_g_103", "promises": []}
+{"msg_id": "wa_g_104", "promises": []}
+{"msg_id": "wa_g_105", "promises": []}
+{"msg_id": "wa_g_106", "promises": [{"owner": "Arjun", "counterparty": "group", "action": "push the prod config", "due": "2026-12-07T19:00:00+05:30", "due_text": "kal shaam tak", "source_span": "agar Meera sign-off de toh main kal shaam tak prod config push kr dunga", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "wa_g_107", "promises": []}
+{"msg_id": "wa_g_108", "promises": []}
+{"msg_id": "wa_g_109", "promises": []}
+{"msg_id": "wa_g_110", "promises": []}
+{"msg_id": "wa_g_111", "promises": []}
+{"msg_id": "wa_g_112", "promises": []}
+{"msg_id": "wa_g_113", "promises": []}
+{"msg_id": "wa_g_114", "promises": [{"owner": "Priya", "counterparty": "group", "action": "draft the post-mortem doc", "due": null, "due_text": null, "source_span": "Main post-mortem doc draft kar dungi", "kind": "tentative", "confidence": 0.8}, {"owner": "Rohan", "counterparty": "group", "action": "send the client billing summary", "due": null, "due_text": null, "source_span": "Rohan client billing summary bhej dega", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "wa_dm_067", "promises": []}
+{"msg_id": "wa_dm_068", "promises": []}
+{"msg_id": "wa_dm_069", "promises": [{"owner": "Yash", "counterparty": "arjun", "action": "archive the webhook logs", "due": null, "due_text": null, "source_span": "woh webhook logs archive kr dega", "kind": "delegated", "confidence": 0.9}]}
+{"msg_id": "wa_dm_070", "promises": []}
+{"msg_id": "wa_dm_071", "promises": []}
+{"msg_id": "wa_dm_072", "promises": []}
+{"msg_id": "wa_dm_073", "promises": []}
+{"msg_id": "wa_dm_074", "promises": []}
+{"msg_id": "wa_dm_075", "promises": []}
+{"msg_id": "wa_dm_076", "promises": []}
+{"msg_id": "wa_dm_077", "promises": []}
+{"msg_id": "wa_dm_078", "promises": [{"owner": "Neha", "counterparty": "group", "action": "refresh the help center screenshots", "due": null, "due_text": null, "source_span": "Neha ko bol diya hai, woh help center screenshots refresh kar degi.", "kind": "tentative", "confidence": 0.8}]}
+{"msg_id": "em_037", "promises": []}
+{"msg_id": "em_038", "promises": [{"owner": "Yash", "counterparty": "Meera", "action": "enable live webhook retries", "due": "2026-12-07T18:00:00+05:30", "due_text": "tomorrow EOD", "source_span": "I will enable the live webhook retries by tomorrow EOD.", "kind": "firm", "confidence": 0.95}]}
+{"msg_id": "em_039", "promises": []}
+{"msg_id": "em_040", "promises": []}
+{"msg_id": "em_041", "promises": []}
+{"msg_id": "em_042", "promises": [{"owner": "Yash", "counterparty": "Meera", "action": "send the post-launch ROI summary", "due": "2026-12-08T18:00:00+05:30", "due_text": "tomorrow EOD", "source_span": "I will send the post-launch ROI summary by tomorrow EOD", "kind": "firm", "confidence": 0.95}, {"owner": "Arjun", "counterparty": "Meera", "action": "share the production audit logs", "due": "2026-12-09T23:59:00+05:30", "due_text": "Wednesday", "source_span": "Arjun will share the production audit logs by Wednesday", "kind": "firm", "confidence": 0.95}]}
