@@ -508,6 +508,8 @@ def evaluate_run(
             "p90_s": p90_s,
             "total_extract_s": total_extract_s,
             "closer_e2e_median_s": closer_e2e_median_s,
+            # Each end to end closer call also sends the message and open promises out.
+            "closer_e2e_calls": len(e2e_latencies),
             "total_closer_e2e_s": round(total_e2e_s, 2),
             "pipeline_s_per_msg": pipeline_s_per_msg,
         },
