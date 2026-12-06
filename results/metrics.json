@@ -166,17 +166,17 @@
       "backend": "ollama_fewshot",
       "num_messages": 294,
       "extraction": {
-        "precision": 0.9273,
-        "recall": 0.5426,
-        "f1": 0.6846,
-        "strict_f1": 0.6309,
-        "tp": 51,
-        "fp": 4,
-        "fn": 43,
-        "owner_accuracy": 0.9216,
-        "counterparty_accuracy": 0.5294,
-        "due_accuracy": 0.9804,
-        "kind_accuracy": 0.6863,
+        "precision": 0.9455,
+        "recall": 0.5532,
+        "f1": 0.698,
+        "strict_f1": 0.6443,
+        "tp": 52,
+        "fp": 3,
+        "fn": 42,
+        "owner_accuracy": 0.9231,
+        "counterparty_accuracy": 0.5385,
+        "due_accuracy": 0.9808,
+        "kind_accuracy": 0.6731,
         "subsets": {
           "tentative": {
             "precision": 0.2143,
@@ -197,39 +197,39 @@
         "confidence_thresholds": {
           "0.5": {
             "threshold": 0.5,
-            "precision": 0.9273,
-            "recall": 0.5426,
-            "f1": 0.6846,
+            "precision": 0.9455,
+            "recall": 0.5532,
+            "f1": 0.698,
             "predicted_count": 55
           },
           "0.7": {
             "threshold": 0.7,
-            "precision": 0.9273,
-            "recall": 0.5426,
-            "f1": 0.6846,
+            "precision": 0.9455,
+            "recall": 0.5532,
+            "f1": 0.698,
             "predicted_count": 55
           },
           "0.9": {
             "threshold": 0.9,
-            "precision": 0.9362,
-            "recall": 0.4681,
-            "f1": 0.6241,
+            "precision": 0.9574,
+            "recall": 0.4787,
+            "f1": 0.6383,
             "predicted_count": 47
           }
         },
         "ci_95": {
-          "low": 0.5931,
-          "high": 0.7719,
-          "mean": 0.6844
+          "low": 0.6104,
+          "high": 0.7797,
+          "mean": 0.6972
         },
         "per_source": {
           "whatsapp_group": {
-            "precision": 0.9048,
-            "recall": 0.5135,
-            "f1": 0.6552,
-            "tp": 19,
-            "fp": 2,
-            "fn": 18
+            "precision": 0.9524,
+            "recall": 0.5405,
+            "f1": 0.6897,
+            "tp": 20,
+            "fp": 1,
+            "fn": 17
           },
           "whatsapp_dm": {
             "precision": 1.0,
@@ -298,12 +298,12 @@
         }
       },
       "closing_e2e": {
-        "precision": 0.0482,
-        "recall": 0.0755,
-        "f1": 0.0588,
-        "tp": 4,
-        "fp": 79,
-        "fn": 49,
+        "precision": 0.0602,
+        "recall": 0.0943,
+        "f1": 0.0735,
+        "tp": 5,
+        "fp": 78,
+        "fn": 48,
         "checked": 95
       },
       "latency": {
@@ -502,9 +502,9 @@
       "backend_a": "gemini",
       "backend_b": "ollama_fewshot",
       "extraction_f1": {
-        "mean_diff": 0.1999,
-        "low": 0.1103,
-        "high": 0.2965
+        "mean_diff": 0.187,
+        "low": 0.0943,
+        "high": 0.2836
       },
       "closing_oracle_f1": {
         "mean_diff": 0.6525,
@@ -517,9 +517,9 @@
       "backend_a": "ollama",
       "backend_b": "ollama_fewshot",
       "extraction_f1": {
-        "mean_diff": -0.2689,
-        "low": -0.3789,
-        "high": -0.1655
+        "mean_diff": -0.2817,
+        "low": -0.3925,
+        "high": -0.1778
       },
       "closing_oracle_f1": {
         "mean_diff": -0.0586,

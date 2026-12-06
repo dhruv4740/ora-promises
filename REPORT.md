@@ -11,20 +11,20 @@
 | Backend | Ext P | Ext R | Ext F1 [95%] | Median latency (s) | Pipeline (s/msg) | Cost per 1k ($) |
 | --- | --- | --- | --- | --- | --- | --- |
 | ollama (qwen2.5:3b, zero shot) | 0.962 | 0.266 | 0.417 [0.30, 0.52] | 6.77 | 8.2433 | 0.0000 |
-| ollama_fewshot (qwen2.5:3b, worked examples) | 0.927 | 0.543 | 0.685 [0.59, 0.77] | 7.13 | 10.2292 | 0.0000 |
+| ollama_fewshot (qwen2.5:3b, worked examples) | 0.946 | 0.553 | 0.698 [0.61, 0.78] | 7.13 | 10.2292 | 0.0000 |
 | gemini (gemini-3.5-flash-lite, masked) | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.72 | 1.6102 | 0.4883 |
 | gemini_noredact (no masking) | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.88 | TODO_NOREDACT | TODO_NOREDACT |
 
 | Closing | Oracle P | Oracle R | Oracle F1 [95%] | E2E P | E2E R | E2E F1 |
 | --- | --- | --- | --- | --- | --- | --- |
 | ollama | 0.038 | 0.094 | 0.054 [0.01, 0.10] | 0.024 | 0.019 | 0.021 |
-| ollama_fewshot | 0.079 | 0.207 | 0.114 [0.05, 0.18] | 0.048 | 0.075 | 0.059 |
+| ollama_fewshot | 0.079 | 0.207 | 0.114 [0.05, 0.18] | 0.060 | 0.094 | 0.073 |
 | gemini | 0.759 | 0.774 | 0.766 [0.66, 0.85] | 0.765 | 0.736 | 0.750 |
 | gemini_noredact | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT |
 
 Median latency is per extraction call; pipeline time adds closing. Local runs are on a laptop CPU (16 GB RAM, no GPU). Cost uses the paid list price; the actual runs were free. More detail: [results.md](results/results.md).
 
-Paired bootstrap differences: `gemini` minus `ollama_fewshot` is +0.200 [+0.11, +0.30] on extraction F1 and +0.652 [+0.54, +0.75] on oracle closing F1; `ollama` minus `ollama_fewshot` is -0.269 [-0.38, -0.17] and -0.059 [-0.12, -0.01]. No interval crosses zero. The local model fails at closing by over closing: in oracle mode the zero shot model closed a promise on 131 of the 133 messages it checked (each kept or cancelled closure takes that promise off the open list), while Gemini closed on 54 of 280. In oracle mode Gemini found 17 of the 20 closures made in a different app from the promise and 23 of the 31 in the same source; moves are its weakest type (6 of 10), and all 6 found moves got the right new deadline ([closing_breakdown.md](results/closing_breakdown.md)). A 0.5 confidence cut gives Gemini F1 0.911, but it was picked on the test set, so the headline stays 0.885.
+Paired bootstrap differences: `gemini` minus `ollama_fewshot` is +0.187 [+0.09, +0.28] on extraction F1 and +0.652 [+0.54, +0.75] on oracle closing F1; `ollama` minus `ollama_fewshot` is -0.282 [-0.39, -0.18] and -0.059 [-0.12, -0.01]. No interval crosses zero. The local model fails at closing by over closing: in oracle mode the zero shot model closed a promise on 131 of the 133 messages it checked (each kept or cancelled closure takes that promise off the open list), while Gemini closed on 54 of 280. In oracle mode Gemini found 17 of the 20 closures made in a different app from the promise and 23 of the 31 in the same source; moves are its weakest type (6 of 10), and all 6 found moves got the right new deadline ([closing_breakdown.md](results/closing_breakdown.md)). A 0.5 confidence cut gives Gemini F1 0.911, but it was picked on the test set, so the headline stays 0.885.
 
 ## 3. Privacy step and its cost
 
@@ -38,7 +38,7 @@ Google's free tier may use prompts for product improvement and human review; the
 
 [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) has 3 real examples per type (counts from `scripts/error_details.py`).
 1. Over closing: 115 oracle (65 end to end) false closures for `ollama_fewshot`, 12 (11) for `gemini`.
-2. Missed promises: 43 for `ollama_fewshot` (33 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm).
+2. Missed promises: 42 for `ollama_fewshot` (32 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm).
 3. Promises found where there are none: 20 for `gemini`, mostly deadline moves and closures read as new promises, plus 1 sarcasm and 1 hedge. `ollama_fewshot` also closed the wrong promise 14 times in oracle mode.
 
 ## 5. Limitations

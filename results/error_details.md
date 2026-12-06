@@ -215,14 +215,13 @@ Closing end to end (on predicted promises): 41 false positives, 52 false negativ
 
 ## ollama_fewshot
 
-Extraction: 4 false positives (0 with confidence below 0.5), 43 false negatives, 1 wrong dates on matched promises.
+Extraction: 3 false positives (0 with confidence below 0.5), 42 false negatives, 1 wrong dates on matched promises.
 
 ### Extraction false positives
 
 | Type | Count |
 | --- | --- |
 | promise found in a message with no promise | 2 |
-| extra promise on a message that has a gold promise (split, duplicate or wrong owner) | 1 |
 | hard negative counted as a promise: request_or_question | 1 |
 
 **promise found in a message with no promise** (2); first 3 by message id:
@@ -231,11 +230,6 @@ Extraction: 4 false positives (0 with confidence below 0.5), 43 false negatives,
   model: Arjun to group: "inform" (tentative), confidence 0.8; label: no promise
 - `wa_g_022` (whatsapp_group, Rohan): "playbook me edit bacha h, kal 12pm tak bhejunga"  
   model: Rohan to group: "send the playbook edit" (firm, due "kal 12pm"), confidence 0.95; label: no promise
-
-**extra promise on a message that has a gold promise (split, duplicate or wrong owner)** (1); first 3 by message id:
-
-- `wa_g_046` (whatsapp_group, Rohan): "हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"  
-  model: Rohan to group: "check the data" (tentative, due "कल सुबह तक"), confidence 0.9; label: Rohan to group: "check all deck data" (firm, due "कल सुबह तक")
 
 **hard negative counted as a promise: request_or_question** (1); first 3 by message id:
 
@@ -246,11 +240,11 @@ Extraction: 4 false positives (0 with confidence below 0.5), 43 false negatives,
 
 | Type | Count |
 | --- | --- |
-| missed firm promise | 33 |
+| missed firm promise | 32 |
 | missed tentative promise | 7 |
 | missed delegated promise | 3 |
 
-**missed firm promise** (33); first 3 by message id:
+**missed firm promise** (32); first 3 by message id:
 
 - `call_023` (call, Priya): "Also I'll rotate the staging API keys before Friday."  
   label: Priya to group: "rotate the staging API keys" (firm, due "before Friday"); model on this message: nothing
@@ -277,7 +271,7 @@ Extraction: 4 false positives (0 with confidence below 0.5), 43 false negatives,
 - `wa_g_112` (whatsapp_group, Yash): "billing reconciliation ka scene rohan dekh lega"  
   label: Rohan to group: "handle billing reconciliation" (delegated); model on this message: nothing
 
-False negatives by source: {'call': 4, 'email': 9, 'whatsapp_dm': 12, 'whatsapp_group': 18}
+False negatives by source: {'call': 4, 'email': 9, 'whatsapp_dm': 12, 'whatsapp_group': 17}
 
 ### Wrong due dates on matched promises
 
@@ -352,14 +346,14 @@ Closing oracle (gold promises given): 129 false positives, 42 false negatives; 2
 - `wa_dm_052` (whatsapp_dm, Priya): "Redis alerts next Monday pe shift kar rahi hu launch ke baad."  
   label: moved P39 (Priya: "set up staging Redis alerts"), new due 2026-12-07T23:59:00+05:30
 
-Closing end to end (on predicted promises): 79 false positives, 49 false negatives; 22 of the misses are cross source, and on 15 of the missed messages the model predicted a different closure.
+Closing end to end (on predicted promises): 78 false positives, 48 false negatives; 22 of the misses are cross source, and on 14 of the missed messages the model predicted a different closure.
 
 ### Closing e2e false positives
 
 | Type | Count |
 | --- | --- |
 | closed something when the message closes nothing | 65 |
-| closure on a message that has a gold closure (predicted promise did not match) | 14 |
+| closure on a message that has a gold closure (predicted promise did not match) | 13 |
 
 **closed something when the message closes nothing** (65); first 3 by message id:
 
@@ -370,7 +364,7 @@ Closing end to end (on predicted promises): 79 false positives, 49 false negativ
 - `call_020` (call, Arjun): "Yeah sure, I'll totally rewrite the whole logging pipeline in Rust tonite 😂"  
   model: cancelled PRED_038; label: no closure
 
-**closure on a message that has a gold closure (predicted promise did not match)** (14); first 3 by message id:
+**closure on a message that has a gold closure (predicted promise did not match)** (13); first 3 by message id:
 
 - `em_002` (email, Yash): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the updated pitch deck.  Regards, Yash"  
   model: cancelled PRED_004; label: kept P01 (Yash: "send updated pitch deck for review")
@@ -383,11 +377,11 @@ Closing end to end (on predicted promises): 79 false positives, 49 false negativ
 
 | Type | Count |
 | --- | --- |
-| missed kept | 32 |
+| missed kept | 31 |
 | missed moved | 9 |
 | missed cancelled | 8 |
 
-**missed kept** (32); first 3 by message id:
+**missed kept** (31); first 3 by message id:
 
 - `call_004` (call, Priya): "Oh and Yash, pitch deck review kar liya maine just before joining, looks solid 👍"  
   label: kept P37 (Priya: "review the pitch deck") (cross source)
