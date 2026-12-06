@@ -3367,6 +3367,30 @@
       "input_tokens": 623,
       "output_tokens": 1,
       "seconds": 1.0310000000026776
+    },
+    "wa_dm_074": {
+      "text": "null",
+      "input_tokens": 570,
+      "output_tokens": 1,
+      "seconds": 1.062000000005355
+    },
+    "wa_dm_075": {
+      "text": "null",
+      "input_tokens": 620,
+      "output_tokens": 1,
+      "seconds": 0.9220000000059372
+    },
+    "wa_g_111": {
+      "text": "null",
+      "input_tokens": 614,
+      "output_tokens": 1,
+      "seconds": 1.9529999999940628
+    },
+    "em_040": {
+      "text": "null",
+      "input_tokens": 636,
+      "output_tokens": 1,
+      "seconds": 1.125
     }
   },
   "close_e2e": {
