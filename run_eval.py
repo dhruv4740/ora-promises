@@ -62,6 +62,11 @@ def make_backend(name: str, participant_names: list[str] | None = None) -> Backe
     low = raw.lower()
     if low == "ollama":
         return OllamaBackend()
+    if low == "ollama_fewshot":
+        # Same local model, with worked examples added to both prompts (ablation).
+        backend = OllamaBackend(name="ollama_fewshot")
+        backend.few_shot = True
+        return backend
     if low.startswith("ollama:"):
         model = raw.split(":", 1)[1].strip()
         if not model:

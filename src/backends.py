@@ -19,14 +19,19 @@ class Backend(ABC):
     # Privacy step: mask emails, phones and amounts before text leaves the laptop.
     redact: bool = False
     pseudonymize: bool = False
+    # Add worked examples to the prompts (used for the small local model ablation).
+    few_shot: bool = False
 
     @abstractmethod
     def is_available(self) -> bool:
         """Return True if the backend can accept requests."""
 
     @abstractmethod
-    def complete(self, prompt: str) -> tuple[str, int, int, float]:
-        """Run completion and return (text, input_tokens, output_tokens, seconds)."""
+    def complete(self, prompt: str, json_schema: dict | None = None) -> tuple[str, int, int, float]:
+        """Run completion and return (text, input_tokens, output_tokens, seconds).
+
+        json_schema, when given, fixes the shape of the JSON the model may return.
+        """
 
 
 def sanitize_ollama_backend_name(model: str) -> str:
@@ -56,13 +61,16 @@ class OllamaBackend(Backend):
         except requests.RequestException:
             return False
 
-    def complete(self, prompt: str) -> tuple[str, int, int, float]:
+    def complete(self, prompt: str, json_schema: dict | None = None) -> tuple[str, int, int, float]:
         url = f"{self.base_url}/api/chat"
         payload = {
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
-            "format": "json",
+            # Plain "json" mode only allows a JSON object, so a small model asked for an
+            # array or for null answered "{}" most of the time. A schema lets it say
+            # "no promise" ({"promises": []}) or "no closure" ({"pid": null, ...}).
+            "format": json_schema or "json",
             "options": {"temperature": 0},
         }
         start = time.perf_counter()
@@ -139,7 +147,9 @@ class GeminiBackend(Backend):
                     raise
                 time.sleep(20 * (attempt + 1))
 
-    def complete(self, prompt: str) -> tuple[str, int, int, float]:
+    def complete(self, prompt: str, json_schema: dict | None = None) -> tuple[str, int, int, float]:
+        # json_schema is not sent: Gemini's JSON mode can return an array or null, and its
+        # measured runs used plain JSON mode, so adding a schema would change the setup.
         from google.genai import types
 
         client = self._get_client()

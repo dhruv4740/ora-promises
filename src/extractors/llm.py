@@ -44,6 +44,48 @@ text: {text}
 """
 
 
+# Worked examples for the few-shot ablation. Inserted before the thread history only when
+# backend.few_shot is True, so the zero-shot prompt stays exactly as measured.
+# Names and topics here do not appear anywhere in the dataset.
+FEW_SHOT_EXAMPLES = """Examples (sender: target message -> output):
+Kabir: "I'll push the hotfix tonight" -> [{"owner": "Kabir", "counterparty": "group", "action": "push the hotfix", "due_text": "tonight", "source_span": "I'll push the hotfix tonight", "kind": "firm", "confidence": 0.95}]
+Ananya to Tara: "kl subah tak invoice bhej dungi" -> [{"owner": "Ananya", "counterparty": "Tara", "action": "send the invoice", "due_text": "kl subah tak", "source_span": "kl subah tak invoice bhej dungi", "kind": "firm", "confidence": 0.9}]
+Tara: "main Ishaan ko bolti hu, woh logs check kr lega" -> [{"owner": "Ishaan", "counterparty": "group", "action": "check the logs", "due_text": null, "source_span": "woh logs check kr lega", "kind": "delegated", "confidence": 0.85}]
+Ishaan: "try karta hu aaj raat tak, pakka nahi" -> [{"owner": "Ishaan", "counterparty": "group", "action": "try to finish it", "due_text": "aaj raat tak", "source_span": "try karta hu aaj raat tak", "kind": "tentative", "confidence": 0.7}]
+Kabir: "someone should update the wiki" -> []
+Ananya: "contract kal hi bhej diya tha" -> []
+Tara: "can you share the logs?" -> []
+Ishaan: "haan bilkul, poora app ek raat mein rewrite kar dunga, aur kuch?" -> []
+
+"""
+
+# Output shape for backends that support a JSON schema (Ollama). Same keys as the prompt.
+EXTRACTION_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "promises": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "owner": {"type": "string"},
+                    "counterparty": {"type": "string"},
+                    "action": {"type": "string"},
+                    "due_text": {"type": ["string", "null"]},
+                    "source_span": {"type": "string"},
+                    "kind": {"type": "string", "enum": ["firm", "tentative", "delegated"]},
+                    "confidence": {"type": "number"},
+                },
+                "required": [
+                    "owner", "counterparty", "action", "due_text", "source_span", "kind", "confidence",
+                ],
+            },
+        }
+    },
+    "required": ["promises"],
+}
+
+
 def _parse_json_list(raw_text: str) -> list[dict[str, Any]]:
     """Parse model output into a list of promise dicts, tolerating wrappers or code fences."""
     text = raw_text.strip()
@@ -143,6 +185,8 @@ class LLMExtractor(Extractor):
             attachments=attachments_to_send,
             text=text_to_send,
         )
+        if getattr(self.backend, "few_shot", False):
+            prompt = prompt.replace("Thread history (oldest to newest):", FEW_SHOT_EXAMPLES + "Thread history (oldest to newest):", 1)
         return prompt, mapping
 
     def extract(self, msg: Message, history: list[Message]) -> list[Promise]:
@@ -155,7 +199,7 @@ class LLMExtractor(Extractor):
             out_tok = int(entry.get("output_tokens", 0))
             secs = float(entry.get("seconds", 0.0))
         else:
-            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt)
+            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=EXTRACTION_SCHEMA)
             self.cache[msg.id] = {
                 "text": raw_text,
                 "input_tokens": in_tok,
