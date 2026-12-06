@@ -1,0 +1,2286 @@
+{
+  "backend": "ollama_fewshot",
+  "model": "qwen2.5:3b",
+  "promises": [
+    {
+      "pid": "PRED_001",
+      "msg_id": "wa_g_006",
+      "owner": "Yash",
+      "counterparty": "group",
+      "action": "send the updated pitch deck",
+      "due": "2026-11-30T23:59:00+05:30",
+      "due_text": "tonight",
+      "source_span": "updated pitch deck tonite bhej dunga tjhe review ke liye",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_002",
+      "msg_id": "wa_g_009",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "fix the oauth redirect bug",
+      "due": "2026-11-30T18:00:00+05:30",
+      "due_text": "EOD",
+      "source_span": "sure, ill fix the oauth redirect bug by EOD",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_003",
+      "msg_id": "wa_g_010",
+      "owner": "Neha",
+      "counterparty": "group",
+      "action": "share the Figma link",
+      "due": "2026-11-30T23:59:00+05:30",
+      "due_text": "tonight",
+      "source_span": "I will share the Figma link by tonight.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_004",
+      "msg_id": "wa_g_013",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "share the onboarding checklist",
+      "due": "2026-12-01T23:59:00+05:30",
+      "due_text": "kl",
+      "source_span": "rohan kl onboarding checklist meera ko bhej dega",
+      "kind": "delegated",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_005",
+      "msg_id": "wa_g_017",
+      "owner": "Rohan",
+      "counterparty": "Neha",
+      "action": "update the pricing slide",
+      "due": "2026-11-30T17:00:00+05:30",
+      "due_text": "aj 5pm tak",
+      "source_span": "main neha se bolta hu pricing slide update kr degi aj 5pm tak",
+      "kind": "delegated",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_006",
+      "msg_id": "wa_g_022",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "send the playbook edit",
+      "due": "2026-12-01T12:00:00+05:30",
+      "due_text": "kal 12pm",
+      "source_span": "kal 12pm tak bhejunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_007",
+      "msg_id": "wa_g_029",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "run load test",
+      "due": "2026-12-01T11:35:00+05:30",
+      "due_text": "in 2 hrs",
+      "source_span": "ill try running load test in 2 hrs if it stays up",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_008",
+      "msg_id": "wa_g_032",
+      "owner": "Rohan",
+      "counterparty": "Yash",
+      "action": "send the sample invoice",
+      "due": "2026-12-02T11:00:00+05:30",
+      "due_text": "kl 11am tk",
+      "source_span": "kl 11am tk sample invoice bhej deta hu",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_009",
+      "msg_id": "wa_g_038",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "draft the investor metrics sheet",
+      "due": "2026-12-04T23:59:00+05:30",
+      "due_text": "friday tk",
+      "source_span": "main friday tk investor metrics sheet draft kr dunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_010",
+      "msg_id": "wa_g_038",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "review the numbers",
+      "due": "2026-12-04T18:00:00+05:30",
+      "due_text": "EOW tak",
+      "source_span": "aur priya EOW tak numbers review kr legi",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_011",
+      "msg_id": "wa_g_046",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "check the data",
+      "due": "2026-12-02T12:00:00+05:30",
+      "due_text": "कल सुबह तक",
+      "source_span": "कल सुबह तक सारा डेक डेटा चेक कर लूँगा",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_012",
+      "msg_id": "wa_g_053",
+      "owner": "Rohan",
+      "counterparty": "Meera",
+      "action": "send the brand logo assets",
+      "due": "2026-12-03T16:00:00+05:30",
+      "due_text": "thursday 4pm",
+      "source_span": "rohan thursday 4pm tak brand kit bhej dega meera ko",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_013",
+      "msg_id": "wa_g_062",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "export logs",
+      "due": "2026-12-03T19:00:00+05:30",
+      "due_text": "आज शाम तक",
+      "source_span": "पक्का, आज शाम तक लॉग्स एक्सपोर्ट कर दूँगा",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_014",
+      "msg_id": "wa_g_072",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "fix the analytics dashboard",
+      "due": "2026-12-03T19:00:00+05:30",
+      "due_text": "aaj shaam tak",
+      "source_span": "woh aaj shaam tak analytics dashboard fix kr dega",
+      "kind": "tentative",
+      "confidence": 0.85,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_015",
+      "msg_id": "wa_g_075",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "conduct staging smoke test",
+      "due": "2026-12-03T23:59:00+05:30",
+      "due_text": "aaj raat",
+      "source_span": "Main staging smoke test aaj raat kr dungi [edited]",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_016",
+      "msg_id": "wa_g_077",
+      "owner": "Priya",
+      "counterparty": "Meera",
+      "action": "send live status update",
+      "due": "2026-12-04T11:20:00+05:30",
+      "due_text": "in 2 hours",
+      "source_span": "I'll send live status update to Meera in 2 hours.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_017",
+      "msg_id": "wa_g_080",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "patch webhook timeout",
+      "due": "2026-12-04T11:12:00+05:30",
+      "due_text": "30 mins",
+      "source_span": "ill patch webhook timeout in 30 mins",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_018",
+      "msg_id": "wa_dm_005",
+      "owner": "Priya",
+      "counterparty": "Yash",
+      "action": "finish the security section",
+      "due": "2026-11-30T18:00:00+05:30",
+      "due_text": "EOD",
+      "source_span": "Haan, main security section aaj EOD tak bhar dungi.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_019",
+      "msg_id": "wa_dm_008",
+      "owner": "Priya",
+      "counterparty": "Yash",
+      "action": "test the billing flow",
+      "due": "2026-12-01T15:00:00+05:30",
+      "due_text": "kal 3pm",
+      "source_span": "Sure, main billing flow kal 3pm se pehle test kar lungi.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_020",
+      "msg_id": "wa_dm_010",
+      "owner": "Priya",
+      "counterparty": "Arjun",
+      "action": "run the database migration",
+      "due": "2026-11-30T23:59:00+05:30",
+      "due_text": "aaj raat",
+      "source_span": "Haan, Arjun aaj raat database migration run kar dega.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_021",
+      "msg_id": "wa_dm_021",
+      "owner": "Priya",
+      "counterparty": "Meera",
+      "action": "send the API docs link",
+      "due": "2026-12-01T18:00:00+05:30",
+      "due_text": "EOD",
+      "source_span": "Aur API docs link main Meera ko aaj EOD tak bhej dungi.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_022",
+      "msg_id": "wa_dm_024",
+      "owner": "Yash",
+      "counterparty": "group",
+      "action": "send the compliance mail",
+      "due": "2026-12-01T22:00:00+05:30",
+      "due_text": "aaj raat 10pm",
+      "source_span": "thik h, main bhi aaj raat 10pm tk compliance mail bhej deta hu",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_023",
+      "msg_id": "wa_dm_025",
+      "owner": "Yash",
+      "counterparty": "Priya",
+      "action": "send the custom banner icon pack",
+      "due": "2026-12-02T23:59:00+05:30",
+      "due_text": "kl",
+      "source_span": "kl bhej dunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_024",
+      "msg_id": "wa_dm_034",
+      "owner": "Priya",
+      "counterparty": "Yash",
+      "action": "verify the contract PDF",
+      "due": "2026-12-02T23:59:00+05:30",
+      "due_text": "aaj raat",
+      "source_span": "Main contract PDF aaj raat verify kar lungi.",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_025",
+      "msg_id": "wa_dm_049",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "send the QA signoff",
+      "due": "2026-12-04T14:00:00+05:30",
+      "due_text": "Friday 2pm",
+      "source_span": "I'll send the QA signoff by Friday 2pm",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_026",
+      "msg_id": "wa_dm_053",
+      "owner": "Yash",
+      "counterparty": "Rohan",
+      "action": "dry-run the onboarding script",
+      "due": "2026-12-04T12:00:00+05:30",
+      "due_text": "kl subah",
+      "source_span": "kl subah rohan ke saath onboarding script dry-run krunga",
+      "kind": "delegated",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_027",
+      "msg_id": "wa_dm_054",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "review the backup cron",
+      "due": null,
+      "due_text": null,
+      "source_span": "Great, main bhi dekh leti hu if backup cron needs eyes.",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_028",
+      "msg_id": "wa_dm_065",
+      "owner": "Yash",
+      "counterparty": "arjun",
+      "action": "verify the billing alerts",
+      "due": "2026-12-07T23:59:00+05:30",
+      "due_text": "monday ko",
+      "source_span": "arjun ko bol dunga monday ko billing alerts verify kr lega",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_029",
+      "msg_id": "em_005",
+      "owner": "Meera",
+      "counterparty": "group",
+      "action": "send the onboarding checklist and a sample invoice",
+      "due": null,
+      "due_text": null,
+      "source_span": "Please do the needful",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_030",
+      "msg_id": "em_013",
+      "owner": "Meera",
+      "counterparty": "group",
+      "action": "confirm bank whitelisting",
+      "due": "2026-12-04T23:59:00+05:30",
+      "due_text": "Friday",
+      "source_span": "I will confirm bank whitelisting by Friday.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_031",
+      "msg_id": "em_017",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "share the encrypted production credentials",
+      "due": "2026-12-03T18:00:00+05:30",
+      "due_text": "Thursday 6pm",
+      "source_span": "Arjun will share the encrypted production credentials via PGP by Thursday 6pm",
+      "kind": "delegated",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_032",
+      "msg_id": "em_018",
+      "owner": "Meera",
+      "counterparty": "group",
+      "action": "send the DevOps engineer's public PGP key",
+      "due": "2026-12-02T23:59:00+05:30",
+      "due_text": "tonight",
+      "source_span": "I will send our DevOps engineer's public PGP key tonight",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_033",
+      "msg_id": "em_029",
+      "owner": "Yash",
+      "counterparty": "Meera, Priya",
+      "action": "send the weekly uptime report",
+      "due": "2026-12-07T23:59:00+05:30",
+      "due_text": "next Monday",
+      "source_span": "I will send the weekly uptime report next Monday.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_034",
+      "msg_id": "em_031",
+      "owner": "Yash",
+      "counterparty": "group",
+      "action": "ship the weekly CSV export",
+      "due": "2026-12-09T23:59:00+05:30",
+      "due_text": "next Wednesday",
+      "source_span": "I will try to ship the weekly CSV export by next Wednesday",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_035",
+      "msg_id": "em_032",
+      "owner": "Meera",
+      "counterparty": "Yash",
+      "action": "share a detailed pilot feedback summary",
+      "due": "2026-12-07T23:59:00+05:30",
+      "due_text": "next Monday",
+      "source_span": "I will share a detailed pilot feedback summary next Monday.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_036",
+      "msg_id": "em_033",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "share a summary",
+      "due": "2026-12-07T23:59:00+05:30",
+      "due_text": "Monday",
+      "source_span": "I will monitor the weekend webhook queue and share a summary on Monday.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_037",
+      "msg_id": "call_010",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "inform",
+      "due": null,
+      "due_text": null,
+      "source_span": "baad me dekhte h kaun lega. Arjun, tu bata.",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_038",
+      "msg_id": "call_017",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "update the Sentry alert threshold",
+      "due": "2026-12-02T11:01:58+05:30",
+      "due_text": "1 hour",
+      "source_span": "I'll update the Sentry alert threshold in 1 hour right after this call.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_039",
+      "msg_id": "call_022",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "push the unit tests",
+      "due": "2026-12-03T23:59:00+05:30",
+      "due_text": "kal tak",
+      "source_span": "kal tak push kar dungi",
+      "kind": "tentative",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_040",
+      "msg_id": "call_026",
+      "owner": "Neha",
+      "counterparty": "group",
+      "action": "design the launch blog banner",
+      "due": "2026-12-03T15:00:00+05:30",
+      "due_text": "Thursday 3pm",
+      "source_span": "Acha, Neha will design the launch blog banner by Thursday 3pm as well.",
+      "kind": "delegated",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_041",
+      "msg_id": "call_038",
+      "owner": "Rohan",
+      "counterparty": "Meera",
+      "action": "send the updated NDA PDF",
+      "due": "2026-12-02T18:00:00+05:30",
+      "due_text": "EOD tak",
+      "source_span": "main aaj EOD tak updated NDA PDF Meera ko bhej dunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_042",
+      "msg_id": "call_045",
+      "owner": "Neha",
+      "counterparty": "group",
+      "action": "polish the empty state copy",
+      "due": "2026-12-02T23:59:00+05:30",
+      "due_text": "tonight",
+      "source_span": "I will polish the empty state copy on the dashboard tonight.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_043",
+      "msg_id": "call_048",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "verify the database backup cron",
+      "due": "2026-12-02T18:00:00+05:30",
+      "due_text": "today EOD",
+      "source_span": "I'll verify the database backup cron by today EOD.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_044",
+      "msg_id": "call_055",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "set up the Zoom bridge",
+      "due": "2026-12-03T18:00:00+05:30",
+      "due_text": "Thursday EOD",
+      "source_span": "main Thursday EOD tak launch day Zoom bridge set up kar deta hu.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_045",
+      "msg_id": "call_056",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "make the client welcome kit ready",
+      "due": "2026-12-04T18:00:00+05:30",
+      "due_text": "Friday EOD",
+      "source_span": "Main Friday EOD tak client welcome kit ready kar dunga.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_046",
+      "msg_id": "call_057",
+      "owner": "Neha",
+      "counterparty": "group",
+      "action": "finalize onboarding tooltips",
+      "due": "2026-12-03T16:00:00+05:30",
+      "due_text": "kal 4pm",
+      "source_span": "Neha kal 4pm tak onboarding tooltips finalize kar degi.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_047",
+      "msg_id": "wa_g_097",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "send the rollout notes",
+      "due": "2026-12-06T23:59:00+05:30",
+      "due_text": "kal",
+      "source_span": "kal meera ke saath jo call hui thi, main rollout notes bhej dunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_048",
+      "msg_id": "wa_g_106",
+      "owner": "Arjun",
+      "counterparty": "group",
+      "action": "push the prod config",
+      "due": "2026-12-07T19:00:00+05:30",
+      "due_text": "kal shaam tak",
+      "source_span": "agar Meera sign-off de toh main kal shaam tak prod config push kr dunga",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_049",
+      "msg_id": "wa_g_114",
+      "owner": "Priya",
+      "counterparty": "group",
+      "action": "draft the post-mortem doc",
+      "due": null,
+      "due_text": null,
+      "source_span": "Main post-mortem doc draft kar dungi",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_050",
+      "msg_id": "wa_g_114",
+      "owner": "Rohan",
+      "counterparty": "group",
+      "action": "send the client billing summary",
+      "due": null,
+      "due_text": null,
+      "source_span": "Rohan client billing summary bhej dega",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_051",
+      "msg_id": "wa_dm_069",
+      "owner": "Yash",
+      "counterparty": "arjun",
+      "action": "archive the webhook logs",
+      "due": null,
+      "due_text": null,
+      "source_span": "woh webhook logs archive kr dega",
+      "kind": "delegated",
+      "confidence": 0.9,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_052",
+      "msg_id": "wa_dm_078",
+      "owner": "Neha",
+      "counterparty": "group",
+      "action": "refresh the help center screenshots",
+      "due": null,
+      "due_text": null,
+      "source_span": "Neha ko bol diya hai, woh help center screenshots refresh kar degi.",
+      "kind": "tentative",
+      "confidence": 0.8,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_053",
+      "msg_id": "em_038",
+      "owner": "Yash",
+      "counterparty": "Meera",
+      "action": "enable live webhook retries",
+      "due": "2026-12-07T18:00:00+05:30",
+      "due_text": "tomorrow EOD",
+      "source_span": "I will enable the live webhook retries by tomorrow EOD.",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_054",
+      "msg_id": "em_042",
+      "owner": "Yash",
+      "counterparty": "Meera",
+      "action": "send the post-launch ROI summary",
+      "due": "2026-12-08T18:00:00+05:30",
+      "due_text": "tomorrow EOD",
+      "source_span": "I will send the post-launch ROI summary by tomorrow EOD",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    },
+    {
+      "pid": "PRED_055",
+      "msg_id": "em_042",
+      "owner": "Arjun",
+      "counterparty": "Meera",
+      "action": "share the production audit logs",
+      "due": "2026-12-09T23:59:00+05:30",
+      "due_text": "Wednesday",
+      "source_span": "Arjun will share the production audit logs by Wednesday",
+      "kind": "firm",
+      "confidence": 0.95,
+      "final_status": "open"
+    }
+  ],
+  "closures_oracle": [
+    {
+      "msg_id": "wa_g_011",
+      "pid": "P03",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_013",
+      "pid": "P01",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_005",
+      "pid": "P02",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_015",
+      "pid": "P29",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_017",
+      "pid": "P04",
+      "type": "moved",
+      "new_due": "2026-11-30T17:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_019",
+      "pid": "P04",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_010",
+      "pid": "P30",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_020",
+      "pid": "P06",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_021",
+      "pid": "P05",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_022",
+      "pid": "P07",
+      "type": "moved",
+      "new_due": "2026-12-01T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_023",
+      "pid": "P07",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_002",
+      "pid": "P32",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_004",
+      "pid": "P49",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_025",
+      "pid": "P50",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_015",
+      "pid": "P31",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_005",
+      "pid": "P08",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_019",
+      "pid": "P09",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_008",
+      "pid": "P33",
+      "type": "moved",
+      "new_due": "2026-12-02T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_039",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": "2026-12-01T19:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_040",
+      "pid": "P33",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "em_010",
+      "pid": "P11",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_011",
+      "pid": "P33",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_012",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": "2026-12-04T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_023",
+      "pid": "P10",
+      "type": "moved",
+      "new_due": "2026-12-02T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_025",
+      "pid": "P35",
+      "type": "moved",
+      "new_due": "2026-12-01T22:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_026",
+      "pid": "P34",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_027",
+      "pid": "P35",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_028",
+      "pid": "P34",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_031",
+      "pid": "P14",
+      "type": "moved",
+      "new_due": "2026-12-03T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_048",
+      "pid": "P14",
+      "type": "moved",
+      "new_due": "2026-12-03T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_049",
+      "pid": "P14",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_002",
+      "pid": "P34",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_004",
+      "pid": "P37",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_005",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": "2026-12-04T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_006",
+      "pid": "P36",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_007",
+      "pid": "P52",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_009",
+      "pid": "P10",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "call_015",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_020",
+      "pid": "P63",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_021",
+      "pid": "P51",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_022",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_023",
+      "pid": "P64",
+      "type": "moved",
+      "new_due": "2026-12-04T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_027",
+      "pid": "P66",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_032",
+      "pid": "P64",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 1.0
+    },
+    {
+      "msg_id": "call_034",
+      "pid": "P65",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_038",
+      "pid": "P67",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_040",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_041",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_042",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_048",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_049",
+      "pid": "P12",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_050",
+      "pid": "P12",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_051",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": "2026-12-02T17:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_052",
+      "pid": "P70",
+      "type": "moved",
+      "new_due": "2026-12-02T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_053",
+      "pid": "P70",
+      "type": "moved",
+      "new_due": "2026-12-04T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_055",
+      "pid": "P68",
+      "type": "moved",
+      "new_due": "2026-12-03T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_056",
+      "pid": "P70",
+      "type": "moved",
+      "new_due": "2026-12-04T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_058",
+      "pid": "P69",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_059",
+      "pid": "P68",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "call_060",
+      "pid": "P72",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_034",
+      "pid": "P70",
+      "type": "moved",
+      "new_due": "2026-12-02T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_035",
+      "pid": "P71",
+      "type": "moved",
+      "new_due": "2026-12-02T17:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_053",
+      "pid": "P73",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_015",
+      "pid": "P71",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_054",
+      "pid": "P16",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_055",
+      "pid": "P73",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_037",
+      "pid": "P38",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_dm_039",
+      "pid": "P74",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_018",
+      "pid": "P54",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_019",
+      "pid": "P53",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_020",
+      "pid": "P75",
+      "type": "moved",
+      "new_due": "2026-12-03T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_059",
+      "pid": "P15",
+      "type": "moved",
+      "new_due": "2026-12-03T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_043",
+      "pid": "P74",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_044",
+      "pid": "P17",
+      "type": "moved",
+      "new_due": "2026-12-03T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_060",
+      "pid": "P40",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_061",
+      "pid": "P56",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_045",
+      "pid": "P40",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_dm_046",
+      "pid": "P39",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_047",
+      "pid": "P15",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_063",
+      "pid": "P17",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_067",
+      "pid": "P70",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_049",
+      "pid": "P55",
+      "type": "moved",
+      "new_due": "2026-12-04T14:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_050",
+      "pid": "P41",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_051",
+      "pid": "P42",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_g_068",
+      "pid": "P69",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_021",
+      "pid": "P18",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_022",
+      "pid": "P55",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 1.0
+    },
+    {
+      "msg_id": "wa_g_069",
+      "pid": "P75",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_073",
+      "pid": "P20",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_074",
+      "pid": "P19",
+      "type": "moved",
+      "new_due": "2026-12-06T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_055",
+      "pid": "P43",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_023",
+      "pid": "P19",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_056",
+      "pid": "P45",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_025",
+      "pid": "P44",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_026",
+      "pid": "P44",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_076",
+      "pid": "P57",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_077",
+      "pid": "P21",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_079",
+      "pid": "P22",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_083",
+      "pid": "P23",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.99
+    },
+    {
+      "msg_id": "em_030",
+      "pid": "P58",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_031",
+      "pid": "P58",
+      "type": "moved",
+      "new_due": "2026-12-09T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_089",
+      "pid": "P58",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_032",
+      "pid": "P59",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_033",
+      "pid": "P60",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_091",
+      "pid": "P46",
+      "type": "moved",
+      "new_due": "2026-12-05T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_034",
+      "pid": "P61",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_035",
+      "pid": "P60",
+      "type": "moved",
+      "new_due": "2026-12-08T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_092",
+      "pid": "P24",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_036",
+      "pid": "P46",
+      "type": "moved",
+      "new_due": "2026-12-08T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_063",
+      "pid": "P60",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_064",
+      "pid": "P62",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_065",
+      "pid": "P47",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_093",
+      "pid": "P47",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_094",
+      "pid": "P47",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_095",
+      "pid": "P48",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_096",
+      "pid": "P25",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_097",
+      "pid": "P46",
+      "type": "moved",
+      "new_due": "2026-12-06T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_067",
+      "pid": "P46",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_068",
+      "pid": "P24",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_g_099",
+      "pid": "P28",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_037",
+      "pid": "P77",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_102",
+      "pid": "P86",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_103",
+      "pid": "P91",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_104",
+      "pid": "P76",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_070",
+      "pid": "P91",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_106",
+      "pid": "P87",
+      "type": "moved",
+      "new_due": "2026-12-07T19:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_071",
+      "pid": "P26",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_038",
+      "pid": "P79",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_039",
+      "pid": "P92",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_110",
+      "pid": "P76",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_074",
+      "pid": "P81",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_075",
+      "pid": "P87",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_111",
+      "pid": "P76",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_076",
+      "pid": "P81",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_077",
+      "pid": "P93",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_113",
+      "pid": "P80",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "em_041",
+      "pid": "P89",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_114",
+      "pid": "P82",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_078",
+      "pid": "P88",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_042",
+      "pid": "P27",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    }
+  ],
+  "closures_e2e": [
+    {
+      "msg_id": "wa_g_013",
+      "pid": "PRED_001",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_005",
+      "pid": "PRED_002",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_015",
+      "pid": "PRED_018",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_016",
+      "pid": "PRED_018",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_017",
+      "pid": "PRED_004",
+      "type": "moved",
+      "new_due": "2026-11-30T17:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_019",
+      "pid": "PRED_003",
+      "type": "moved",
+      "new_due": "2026-11-30T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_010",
+      "pid": "PRED_019",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_021",
+      "pid": "PRED_005",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_012",
+      "pid": "PRED_020",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_022",
+      "pid": "PRED_004",
+      "type": "moved",
+      "new_due": "2026-12-01T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_023",
+      "pid": "PRED_006",
+      "type": "moved",
+      "new_due": "2026-12-01T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_002",
+      "pid": "PRED_004",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_004",
+      "pid": "PRED_003",
+      "type": "moved",
+      "new_due": "2026-12-01T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_024",
+      "pid": "PRED_003",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_005",
+      "pid": "PRED_006",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_030",
+      "pid": "PRED_029",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_019",
+      "pid": "PRED_008",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_035",
+      "pid": "PRED_007",
+      "type": "moved",
+      "new_due": "2026-12-02T23:59:00+05:30",
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_dm_020",
+      "pid": "PRED_007",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_008",
+      "pid": "PRED_021",
+      "type": "moved",
+      "new_due": "2026-12-02T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_039",
+      "pid": "PRED_021",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_g_040",
+      "pid": "PRED_010",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_010",
+      "pid": "PRED_009",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_012",
+      "pid": "PRED_010",
+      "type": "moved",
+      "new_due": "2026-12-04T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_023",
+      "pid": "PRED_010",
+      "type": "moved",
+      "new_due": "2026-12-02T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_025",
+      "pid": "PRED_022",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_026",
+      "pid": "PRED_010",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_027",
+      "pid": "PRED_023",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_048",
+      "pid": "PRED_011",
+      "type": "moved",
+      "new_due": "2026-12-03T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_049",
+      "pid": "PRED_011",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_005",
+      "pid": "PRED_030",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "call_011",
+      "pid": "PRED_037",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_020",
+      "pid": "PRED_038",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_023",
+      "pid": "PRED_039",
+      "type": "moved",
+      "new_due": "2026-12-04T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_031",
+      "pid": "PRED_040",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_034",
+      "pid": "PRED_039",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "call_040",
+      "pid": "PRED_041",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_041",
+      "pid": "PRED_041",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_042",
+      "pid": "PRED_041",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_048",
+      "pid": "PRED_041",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_052",
+      "pid": "PRED_043",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_056",
+      "pid": "PRED_044",
+      "type": "moved",
+      "new_due": "2026-12-04T18:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_058",
+      "pid": "PRED_046",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "call_060",
+      "pid": "PRED_044",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_035",
+      "pid": "PRED_024",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_052",
+      "pid": "PRED_042",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_053",
+      "pid": "PRED_045",
+      "type": "moved",
+      "new_due": "2026-12-03T16:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_015",
+      "pid": "PRED_024",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_016",
+      "pid": "PRED_045",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_054",
+      "pid": "PRED_045",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_055",
+      "pid": "PRED_012",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_039",
+      "pid": "PRED_046",
+      "type": "moved",
+      "new_due": "2026-12-03T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_018",
+      "pid": "PRED_031",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_019",
+      "pid": "PRED_032",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 1.0
+    },
+    {
+      "msg_id": "wa_dm_043",
+      "pid": "PRED_046",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_050",
+      "pid": "PRED_025",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_021",
+      "pid": "PRED_013",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_073",
+      "pid": "PRED_014",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_055",
+      "pid": "PRED_026",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_057",
+      "pid": "PRED_027",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_077",
+      "pid": "PRED_015",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_079",
+      "pid": "PRED_016",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_083",
+      "pid": "PRED_017",
+      "type": "kept",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_030",
+      "pid": "PRED_033",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_031",
+      "pid": "PRED_033",
+      "type": "moved",
+      "new_due": "2026-12-09T23:59:00+05:30",
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "wa_g_089",
+      "pid": "PRED_033",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "em_032",
+      "pid": "PRED_034",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.9
+    },
+    {
+      "msg_id": "em_033",
+      "pid": "PRED_035",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_034",
+      "pid": "PRED_036",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_035",
+      "pid": "PRED_035",
+      "type": "moved",
+      "new_due": "2026-12-08T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_092",
+      "pid": "PRED_035",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_063",
+      "pid": "PRED_035",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_065",
+      "pid": "PRED_035",
+      "type": "moved",
+      "new_due": "2026-12-07T23:59:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_093",
+      "pid": "PRED_035",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_095",
+      "pid": "PRED_028",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_067",
+      "pid": "PRED_047",
+      "type": "moved",
+      "new_due": "2026-12-06T12:00:00+05:30",
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_037",
+      "pid": "PRED_047",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_101",
+      "pid": "PRED_051",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_g_107",
+      "pid": "PRED_048",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_075",
+      "pid": "PRED_053",
+      "type": "moved",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_077",
+      "pid": "PRED_053",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "wa_dm_078",
+      "pid": "PRED_049",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    },
+    {
+      "msg_id": "em_042",
+      "pid": "PRED_050",
+      "type": "cancelled",
+      "new_due": null,
+      "confidence": 0.95
+    }
+  ]
+}

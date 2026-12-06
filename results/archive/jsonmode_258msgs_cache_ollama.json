@@ -1,0 +1,2534 @@
+{
+  "extract": {
+    "wa_g_001": {
+      "text": "{}",
+      "input_tokens": 451,
+      "output_tokens": 2,
+      "seconds": 10.635636999999406
+    },
+    "wa_g_002": {
+      "text": "{}",
+      "input_tokens": 486,
+      "output_tokens": 2,
+      "seconds": 3.41272609999578
+    },
+    "wa_g_003": {
+      "text": "{}",
+      "input_tokens": 534,
+      "output_tokens": 2,
+      "seconds": 3.411799000008614
+    },
+    "wa_g_004": {
+      "text": "{}",
+      "input_tokens": 577,
+      "output_tokens": 2,
+      "seconds": 3.4716575000056764
+    },
+    "wa_g_005": {
+      "text": "{}",
+      "input_tokens": 615,
+      "output_tokens": 2,
+      "seconds": 3.359885199999553
+    },
+    "wa_g_006": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Priya\",\n      \"action\": \"send updated pitch deck for review\",\n      \"due_text\": \"tonight\",\n      \"source_span\": \"updated pitch deck tonite bhej dunga tjhe review ke liye\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 665,
+      "output_tokens": 83,
+      "seconds": 8.889347799995448
+    },
+    "wa_g_007": {
+      "text": "{}",
+      "input_tokens": 700,
+      "output_tokens": 2,
+      "seconds": 3.525349499992444
+    },
+    "wa_g_008": {
+      "text": "{}",
+      "input_tokens": 700,
+      "output_tokens": 2,
+      "seconds": 5.05846170001314
+    },
+    "wa_g_009": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Arjun\",\n      \"counterparty\": \"Priya\",\n      \"action\": \"fix the oauth redirect bug\",\n      \"due_text\": \"by EOD\",\n      \"source_span\": \"sure, ill fix the oauth redirect bug by EOD\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 706,
+      "output_tokens": 78,
+      "seconds": 10.27281180000864
+    },
+    "wa_g_010": {
+      "text": "{}",
+      "input_tokens": 709,
+      "output_tokens": 2,
+      "seconds": 5.079255999997258
+    },
+    "wa_g_011": {
+      "text": "{}",
+      "input_tokens": 710,
+      "output_tokens": 2,
+      "seconds": 5.412392999991425
+    },
+    "wa_g_012": {
+      "text": "{}",
+      "input_tokens": 707,
+      "output_tokens": 2,
+      "seconds": 5.122008999998798
+    },
+    "wa_g_013": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Rohan\",\n      \"action\": \"send the onboarding checklist to Meera\",\n      \"due_text\": null,\n      \"source_span\": \"rohan kl onboarding checklist meera ko bhej dega\",\n      \"kind\": \"tentative\"\n    }\n  ]\n}",
+      "input_tokens": 704,
+      "output_tokens": 82,
+      "seconds": 10.273881699991762
+    },
+    "wa_g_014": {
+      "text": "{}",
+      "input_tokens": 711,
+      "output_tokens": 2,
+      "seconds": 5.246309399997699
+    },
+    "wa_g_015": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 5.216395099996589
+    },
+    "wa_g_016": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 5.28297559999919
+    },
+    "wa_g_017": {
+      "text": "{}",
+      "input_tokens": 719,
+      "output_tokens": 2,
+      "seconds": 5.380844200000865
+    },
+    "wa_g_018": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 5.404343300004257
+    },
+    "wa_g_019": {
+      "text": "{}",
+      "input_tokens": 726,
+      "output_tokens": 2,
+      "seconds": 5.556911700012279
+    },
+    "wa_g_020": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 5.442638699998497
+    },
+    "wa_g_021": {
+      "text": "{}",
+      "input_tokens": 729,
+      "output_tokens": 2,
+      "seconds": 5.705824799995753
+    },
+    "wa_g_022": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": null,\n      \"action\": \"send the playbook\",\n      \"due_text\": \"kal 12pm\",\n      \"source_span\": \"kal 12pm tak bhejunga\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 732,
+      "output_tokens": 75,
+      "seconds": 10.235436299990397
+    },
+    "wa_g_023": {
+      "text": "{}",
+      "input_tokens": 718,
+      "output_tokens": 2,
+      "seconds": 5.505029799998738
+    },
+    "wa_g_024": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 5.463499099991168
+    },
+    "wa_g_025": {
+      "text": "{}",
+      "input_tokens": 706,
+      "output_tokens": 2,
+      "seconds": 5.393489300011424
+    },
+    "wa_g_026": {
+      "text": "{}",
+      "input_tokens": 706,
+      "output_tokens": 2,
+      "seconds": 5.396211900006165
+    },
+    "wa_g_027": {
+      "text": "{}",
+      "input_tokens": 714,
+      "output_tokens": 2,
+      "seconds": 5.648787199999788
+    },
+    "wa_g_028": {
+      "text": "{}",
+      "input_tokens": 700,
+      "output_tokens": 2,
+      "seconds": 5.516513200011104
+    },
+    "wa_g_029": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Arjun\",\n      \"counterparty\": \"Priya\",\n      \"action\": \"run load test\",\n      \"due_text\": \"in 2 hours\",\n      \"source_span\": \"ill try running load test in 2 hrs\",\n      \"kind\": \"tentative\"\n    }\n  ]\n}",
+      "input_tokens": 697,
+      "output_tokens": 76,
+      "seconds": 10.461347599994042
+    },
+    "wa_g_030": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 5.560528899994097
+    },
+    "wa_g_031": {
+      "text": "{}",
+      "input_tokens": 701,
+      "output_tokens": 2,
+      "seconds": 5.582640199994785
+    },
+    "wa_g_032": {
+      "text": "{}",
+      "input_tokens": 715,
+      "output_tokens": 2,
+      "seconds": 5.654980800012709
+    },
+    "wa_g_033": {
+      "text": "{}",
+      "input_tokens": 716,
+      "output_tokens": 2,
+      "seconds": 5.651219599996693
+    },
+    "wa_g_034": {
+      "text": "{}",
+      "input_tokens": 710,
+      "output_tokens": 2,
+      "seconds": 5.878622899996117
+    },
+    "wa_g_035": {
+      "text": "{}",
+      "input_tokens": 726,
+      "output_tokens": 2,
+      "seconds": 5.866363499997533
+    },
+    "wa_g_036": {
+      "text": "{}",
+      "input_tokens": 724,
+      "output_tokens": 2,
+      "seconds": 5.935272000002442
+    },
+    "wa_g_037": {
+      "text": "{}",
+      "input_tokens": 722,
+      "output_tokens": 2,
+      "seconds": 5.683696299995063
+    },
+    "wa_g_038": {
+      "text": "{}",
+      "input_tokens": 741,
+      "output_tokens": 2,
+      "seconds": 6.095091399998637
+    },
+    "wa_g_039": {
+      "text": "{}",
+      "input_tokens": 748,
+      "output_tokens": 2,
+      "seconds": 6.460431800005608
+    },
+    "wa_g_040": {
+      "text": "{}",
+      "input_tokens": 753,
+      "output_tokens": 2,
+      "seconds": 6.524247400011518
+    },
+    "wa_g_041": {
+      "text": "{}",
+      "input_tokens": 756,
+      "output_tokens": 2,
+      "seconds": 6.1599502000026405
+    },
+    "wa_g_042": {
+      "text": "{}",
+      "input_tokens": 740,
+      "output_tokens": 2,
+      "seconds": 6.076401300000725
+    },
+    "wa_g_043": {
+      "text": "{}",
+      "input_tokens": 731,
+      "output_tokens": 2,
+      "seconds": 5.949317299993709
+    },
+    "wa_g_044": {
+      "text": "{}",
+      "input_tokens": 736,
+      "output_tokens": 2,
+      "seconds": 5.979979800002184
+    },
+    "wa_g_045": {
+      "text": "{}",
+      "input_tokens": 715,
+      "output_tokens": 2,
+      "seconds": 5.700727300005383
+    },
+    "wa_g_046": {
+      "text": "{}",
+      "input_tokens": 735,
+      "output_tokens": 2,
+      "seconds": 6.2555054999975255
+    },
+    "wa_g_047": {
+      "text": "{}",
+      "input_tokens": 732,
+      "output_tokens": 2,
+      "seconds": 6.140115300004254
+    },
+    "wa_g_048": {
+      "text": "{}",
+      "input_tokens": 731,
+      "output_tokens": 2,
+      "seconds": 6.2112631000054535
+    },
+    "wa_g_049": {
+      "text": "{}",
+      "input_tokens": 761,
+      "output_tokens": 2,
+      "seconds": 6.494865699991351
+    },
+    "wa_g_050": {
+      "text": "{}",
+      "input_tokens": 769,
+      "output_tokens": 2,
+      "seconds": 7.114220799994655
+    },
+    "wa_g_051": {
+      "text": "{}",
+      "input_tokens": 759,
+      "output_tokens": 2,
+      "seconds": 6.308248700006516
+    },
+    "wa_g_052": {
+      "text": "{}",
+      "input_tokens": 771,
+      "output_tokens": 2,
+      "seconds": 6.845448699998087
+    },
+    "wa_g_053": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send the brand logo assets\",\n      \"due_text\": \"thursday 4pm\",\n      \"source_span\": \"rohan thursday 4pm tak brand kit bhej dega meera ko\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 748,
+      "output_tokens": 87,
+      "seconds": 11.917075100005604
+    },
+    "wa_g_054": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.208193200000096
+    },
+    "wa_g_055": {
+      "text": "{}",
+      "input_tokens": 745,
+      "output_tokens": 2,
+      "seconds": 6.2284141999989515
+    },
+    "wa_g_056": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 5.953460399992764
+    },
+    "wa_g_057": {
+      "text": "{}",
+      "input_tokens": 745,
+      "output_tokens": 2,
+      "seconds": 6.485545000003185
+    },
+    "wa_g_058": {
+      "text": "{}",
+      "input_tokens": 751,
+      "output_tokens": 2,
+      "seconds": 6.568835699988995
+    },
+    "wa_g_059": {
+      "text": "{}",
+      "input_tokens": 750,
+      "output_tokens": 2,
+      "seconds": 6.673573900014162
+    },
+    "wa_g_060": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.267622200000915
+    },
+    "wa_g_061": {
+      "text": "{}",
+      "input_tokens": 753,
+      "output_tokens": 2,
+      "seconds": 6.387023700008285
+    },
+    "wa_g_062": {
+      "text": "{ \"promises\": [] }",
+      "input_tokens": 776,
+      "output_tokens": 8,
+      "seconds": 7.235361099999864
+    },
+    "wa_g_063": {
+      "text": "{}",
+      "input_tokens": 784,
+      "output_tokens": 2,
+      "seconds": 7.037520600002608
+    },
+    "wa_g_064": {
+      "text": "{}",
+      "input_tokens": 758,
+      "output_tokens": 2,
+      "seconds": 6.499846899998374
+    },
+    "wa_g_065": {
+      "text": "{}",
+      "input_tokens": 756,
+      "output_tokens": 2,
+      "seconds": 6.484396600004402
+    },
+    "wa_g_066": {
+      "text": "{}",
+      "input_tokens": 755,
+      "output_tokens": 2,
+      "seconds": 6.505130300007295
+    },
+    "wa_g_067": {
+      "text": "{}",
+      "input_tokens": 749,
+      "output_tokens": 2,
+      "seconds": 6.355907000004663
+    },
+    "wa_g_068": {
+      "text": "{}",
+      "input_tokens": 749,
+      "output_tokens": 2,
+      "seconds": 6.3838336000044364
+    },
+    "wa_g_069": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 6.044277300010435
+    },
+    "wa_g_070": {
+      "text": "{}",
+      "input_tokens": 718,
+      "output_tokens": 2,
+      "seconds": 6.042870699995547
+    },
+    "wa_g_071": {
+      "text": "{}",
+      "input_tokens": 729,
+      "output_tokens": 2,
+      "seconds": 6.436108400012017
+    },
+    "wa_g_072": {
+      "text": "{}",
+      "input_tokens": 735,
+      "output_tokens": 2,
+      "seconds": 6.26350580000144
+    },
+    "wa_g_073": {
+      "text": "{}",
+      "input_tokens": 740,
+      "output_tokens": 2,
+      "seconds": 6.263119600000209
+    },
+    "wa_g_074": {
+      "text": "{}",
+      "input_tokens": 755,
+      "output_tokens": 2,
+      "seconds": 6.437794400000712
+    },
+    "wa_g_075": {
+      "text": "{}",
+      "input_tokens": 757,
+      "output_tokens": 2,
+      "seconds": 6.582816000009188
+    },
+    "wa_g_076": {
+      "text": "{}",
+      "input_tokens": 757,
+      "output_tokens": 2,
+      "seconds": 6.710414599991054
+    },
+    "wa_g_077": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send live status update\",\n      \"due_text\": \"in 2 hours\",\n      \"source_span\": \"API scaled up, dashboard open hai. I'll send live status update to Meera in 2 hours.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 758,
+      "output_tokens": 88,
+      "seconds": 12.173471000001882
+    },
+    "wa_g_078": {
+      "text": "{}",
+      "input_tokens": 747,
+      "output_tokens": 2,
+      "seconds": 6.405352899993886
+    },
+    "wa_g_079": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.267176200009999
+    },
+    "wa_g_080": {
+      "text": "{}",
+      "input_tokens": 740,
+      "output_tokens": 2,
+      "seconds": 6.22003009999753
+    },
+    "wa_g_081": {
+      "text": "{}",
+      "input_tokens": 738,
+      "output_tokens": 2,
+      "seconds": 6.437304599996423
+    },
+    "wa_g_082": {
+      "text": "{}",
+      "input_tokens": 726,
+      "output_tokens": 2,
+      "seconds": 6.1717453000019304
+    },
+    "wa_g_083": {
+      "text": "{}",
+      "input_tokens": 730,
+      "output_tokens": 2,
+      "seconds": 6.159323700005189
+    },
+    "wa_g_084": {
+      "text": "{ \"owner\": \"Yash\", \"counterparty\": \"Priya\", \"action\": \"launch traffic optimization\", \"due_text\": \"Monday ko\", \"source_span\": \"works priya, retry worker optimization monday ko krte h\", \"kind\": \"tentative\", \"confidence\": 0.95 }",
+      "input_tokens": 722,
+      "output_tokens": 67,
+      "seconds": 10.896806600008858
+    },
+    "wa_g_085": {
+      "text": "{}",
+      "input_tokens": 731,
+      "output_tokens": 2,
+      "seconds": 6.347094899989315
+    },
+    "wa_g_086": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.257140799993067
+    },
+    "wa_g_087": {
+      "text": "{}",
+      "input_tokens": 734,
+      "output_tokens": 2,
+      "seconds": 6.379344000000856
+    },
+    "wa_g_088": {
+      "text": "{}",
+      "input_tokens": 729,
+      "output_tokens": 2,
+      "seconds": 6.1984752999997
+    },
+    "wa_g_089": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.379458399998839
+    },
+    "wa_g_090": {
+      "text": "{}",
+      "input_tokens": 735,
+      "output_tokens": 2,
+      "seconds": 6.1902571999962674
+    },
+    "wa_g_091": {
+      "text": "{}",
+      "input_tokens": 736,
+      "output_tokens": 2,
+      "seconds": 6.201948400004767
+    },
+    "wa_g_092": {
+      "text": "{}",
+      "input_tokens": 725,
+      "output_tokens": 2,
+      "seconds": 6.153842900006566
+    },
+    "wa_g_093": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 6.337959399999818
+    },
+    "wa_g_094": {
+      "text": "{}",
+      "input_tokens": 716,
+      "output_tokens": 2,
+      "seconds": 6.165548199991463
+    },
+    "wa_g_095": {
+      "text": "{}",
+      "input_tokens": 709,
+      "output_tokens": 2,
+      "seconds": 6.088191700007883
+    },
+    "wa_g_096": {
+      "text": "{}",
+      "input_tokens": 721,
+      "output_tokens": 2,
+      "seconds": 6.053982800003723
+    },
+    "wa_dm_001": {
+      "text": "{}",
+      "input_tokens": 448,
+      "output_tokens": 2,
+      "seconds": 3.05756429999019
+    },
+    "wa_dm_002": {
+      "text": "{}",
+      "input_tokens": 486,
+      "output_tokens": 2,
+      "seconds": 3.537784100000863
+    },
+    "wa_dm_003": {
+      "text": "{}",
+      "input_tokens": 536,
+      "output_tokens": 2,
+      "seconds": 3.7187311000016052
+    },
+    "wa_dm_004": {
+      "text": "{}",
+      "input_tokens": 578,
+      "output_tokens": 2,
+      "seconds": 3.6814014999981737
+    },
+    "wa_dm_005": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"Yash\",\n      \"action\": \"complete security section\",\n      \"due_text\": \"EOD\",\n      \"source_span\": \"Haan, main security section aaj EOD tak bhar dungi.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 627,
+      "output_tokens": 79,
+      "seconds": 8.808827300003031
+    },
+    "wa_dm_006": {
+      "text": "{}",
+      "input_tokens": 665,
+      "output_tokens": 2,
+      "seconds": 3.577058199996827
+    },
+    "wa_dm_007": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 3.529096300000674
+    },
+    "wa_dm_008": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 6.25693560000218
+    },
+    "wa_dm_009": {
+      "text": "{}",
+      "input_tokens": 721,
+      "output_tokens": 2,
+      "seconds": 6.143159100000048
+    },
+    "wa_dm_010": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 6.028143299990916
+    },
+    "wa_dm_011": {
+      "text": "{}",
+      "input_tokens": 716,
+      "output_tokens": 2,
+      "seconds": 5.967931999999564
+    },
+    "wa_dm_012": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 6.020629300008295
+    },
+    "wa_dm_013": {
+      "text": "{}",
+      "input_tokens": 715,
+      "output_tokens": 2,
+      "seconds": 6.003845699990052
+    },
+    "wa_dm_014": {
+      "text": "{}",
+      "input_tokens": 713,
+      "output_tokens": 2,
+      "seconds": 5.903168500008178
+    },
+    "wa_dm_015": {
+      "text": "{}",
+      "input_tokens": 706,
+      "output_tokens": 2,
+      "seconds": 5.892004799999995
+    },
+    "wa_dm_016": {
+      "text": "{}",
+      "input_tokens": 711,
+      "output_tokens": 2,
+      "seconds": 5.895432200006326
+    },
+    "wa_dm_017": {
+      "text": "{}",
+      "input_tokens": 713,
+      "output_tokens": 2,
+      "seconds": 5.954558800003724
+    },
+    "wa_dm_018": {
+      "text": "{}",
+      "input_tokens": 721,
+      "output_tokens": 2,
+      "seconds": 6.073653600004036
+    },
+    "wa_dm_019": {
+      "text": "{}",
+      "input_tokens": 711,
+      "output_tokens": 2,
+      "seconds": 6.246551799995359
+    },
+    "wa_dm_020": {
+      "text": "{}",
+      "input_tokens": 724,
+      "output_tokens": 2,
+      "seconds": 6.076926400011871
+    },
+    "wa_dm_021": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send the API docs link\",\n      \"due_text\": \"EOD\",\n      \"source_span\": \"aaj EOD tak bhej dungi\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 731,
+      "output_tokens": 76,
+      "seconds": 11.153281000006245
+    },
+    "wa_dm_022": {
+      "text": "{}",
+      "input_tokens": 732,
+      "output_tokens": 2,
+      "seconds": 6.26337539999804
+    },
+    "wa_dm_023": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.287449499999639
+    },
+    "wa_dm_024": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send compliance mail\",\n      \"due_text\": \"aaj raat 10pm\",\n      \"source_span\": \"thik h, main bhi aaj raat 10pm tk compliance mail bhej deta hu\",\n      \"kind\": \"tentative\"\n    }\n  ]\n}",
+      "input_tokens": 744,
+      "output_tokens": 95,
+      "seconds": 12.55353340000147
+    },
+    "wa_dm_025": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send custom banner icon pack\",\n      \"due_text\": \"null\",\n      \"source_span\": \"aur meera ke liye custom banner icon pack kl bhej dunga\",\n      \"kind\": \"tentative\"\n    }\n  ]\n}",
+      "input_tokens": 748,
+      "output_tokens": 82,
+      "seconds": 11.878588799998397
+    },
+    "wa_dm_026": {
+      "text": "{}",
+      "input_tokens": 777,
+      "output_tokens": 2,
+      "seconds": 6.927097599997069
+    },
+    "wa_dm_027": {
+      "text": "{}",
+      "input_tokens": 768,
+      "output_tokens": 2,
+      "seconds": 6.886990099999821
+    },
+    "wa_dm_028": {
+      "text": "{}",
+      "input_tokens": 753,
+      "output_tokens": 2,
+      "seconds": 6.479362400001264
+    },
+    "wa_dm_029": {
+      "text": "{}",
+      "input_tokens": 746,
+      "output_tokens": 2,
+      "seconds": 6.414835399991716
+    },
+    "wa_dm_030": {
+      "text": "{}",
+      "input_tokens": 738,
+      "output_tokens": 2,
+      "seconds": 6.264708799993969
+    },
+    "wa_dm_031": {
+      "text": "{}",
+      "input_tokens": 728,
+      "output_tokens": 2,
+      "seconds": 6.226695799996378
+    },
+    "wa_dm_032": {
+      "text": "{}",
+      "input_tokens": 725,
+      "output_tokens": 2,
+      "seconds": 6.319024399999762
+    },
+    "wa_dm_033": {
+      "text": "{}",
+      "input_tokens": 715,
+      "output_tokens": 2,
+      "seconds": 6.1174232000048505
+    },
+    "wa_dm_034": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 6.045007599997916
+    },
+    "wa_dm_035": {
+      "text": "{}",
+      "input_tokens": 727,
+      "output_tokens": 2,
+      "seconds": 6.325666899996577
+    },
+    "wa_dm_036": {
+      "text": "{}",
+      "input_tokens": 742,
+      "output_tokens": 2,
+      "seconds": 6.316197599997395
+    },
+    "wa_dm_037": {
+      "text": "{}",
+      "input_tokens": 747,
+      "output_tokens": 2,
+      "seconds": 6.434791100007715
+    },
+    "wa_dm_038": {
+      "text": "{}",
+      "input_tokens": 735,
+      "output_tokens": 2,
+      "seconds": 6.212240100008785
+    },
+    "wa_dm_039": {
+      "text": "{}",
+      "input_tokens": 735,
+      "output_tokens": 2,
+      "seconds": 6.57408900000155
+    },
+    "wa_dm_040": {
+      "text": "{}",
+      "input_tokens": 720,
+      "output_tokens": 2,
+      "seconds": 6.550060599998687
+    },
+    "wa_dm_041": {
+      "text": "{}",
+      "input_tokens": 734,
+      "output_tokens": 2,
+      "seconds": 6.319371399993543
+    },
+    "wa_dm_042": {
+      "text": "{}",
+      "input_tokens": 736,
+      "output_tokens": 2,
+      "seconds": 6.242653900000732
+    },
+    "wa_dm_043": {
+      "text": "{}",
+      "input_tokens": 727,
+      "output_tokens": 2,
+      "seconds": 6.191152999992482
+    },
+    "wa_dm_044": {
+      "text": "{}",
+      "input_tokens": 719,
+      "output_tokens": 2,
+      "seconds": 6.190765299994382
+    },
+    "wa_dm_045": {
+      "text": "{}",
+      "input_tokens": 748,
+      "output_tokens": 2,
+      "seconds": 6.395573100002366
+    },
+    "wa_dm_046": {
+      "text": "{}",
+      "input_tokens": 742,
+      "output_tokens": 2,
+      "seconds": 6.41825859999517
+    },
+    "wa_dm_047": {
+      "text": "{}",
+      "input_tokens": 753,
+      "output_tokens": 2,
+      "seconds": 6.395276600000216
+    },
+    "wa_dm_048": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.273547100005089
+    },
+    "wa_dm_049": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"us\",\n      \"action\": \"send the QA signoff\",\n      \"due_text\": \"Friday 2pm\",\n      \"source_span\": \"I'll send the QA signoff by Friday 2pm\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 749,
+      "output_tokens": 79,
+      "seconds": 11.500373200004105
+    },
+    "wa_dm_050": {
+      "text": "{}",
+      "input_tokens": 755,
+      "output_tokens": 2,
+      "seconds": 6.671835200002533
+    },
+    "wa_dm_051": {
+      "text": "{}",
+      "input_tokens": 768,
+      "output_tokens": 2,
+      "seconds": 6.7511713999992935
+    },
+    "wa_dm_052": {
+      "text": "{}",
+      "input_tokens": 751,
+      "output_tokens": 2,
+      "seconds": 6.359033000000636
+    },
+    "wa_dm_053": {
+      "text": "{}",
+      "input_tokens": 759,
+      "output_tokens": 2,
+      "seconds": 6.526727399992524
+    },
+    "wa_dm_054": {
+      "text": "{}",
+      "input_tokens": 753,
+      "output_tokens": 2,
+      "seconds": 6.48353360001056
+    },
+    "wa_dm_055": {
+      "text": "{}",
+      "input_tokens": 755,
+      "output_tokens": 2,
+      "seconds": 6.594700999994529
+    },
+    "wa_dm_056": {
+      "text": "{}",
+      "input_tokens": 750,
+      "output_tokens": 2,
+      "seconds": 6.377358800004004
+    },
+    "wa_dm_057": {
+      "text": "{}",
+      "input_tokens": 774,
+      "output_tokens": 2,
+      "seconds": 7.077566299994942
+    },
+    "wa_dm_058": {
+      "text": "{}",
+      "input_tokens": 757,
+      "output_tokens": 2,
+      "seconds": 6.438223500008462
+    },
+    "wa_dm_059": {
+      "text": "{}",
+      "input_tokens": 760,
+      "output_tokens": 2,
+      "seconds": 6.869797099992866
+    },
+    "wa_dm_060": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.448997200001031
+    },
+    "wa_dm_061": {
+      "text": "{}",
+      "input_tokens": 742,
+      "output_tokens": 2,
+      "seconds": 6.254205699995509
+    },
+    "wa_dm_062": {
+      "text": "{}",
+      "input_tokens": 744,
+      "output_tokens": 2,
+      "seconds": 6.4009521000116365
+    },
+    "wa_dm_063": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.349530399995274
+    },
+    "wa_dm_064": {
+      "text": "{}",
+      "input_tokens": 707,
+      "output_tokens": 2,
+      "seconds": 6.080440899997484
+    },
+    "wa_dm_065": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 6.071413800003938
+    },
+    "wa_dm_066": {
+      "text": "{}",
+      "input_tokens": 714,
+      "output_tokens": 2,
+      "seconds": 5.986573499991209
+    },
+    "em_001": {
+      "text": "{}",
+      "input_tokens": 498,
+      "output_tokens": 2,
+      "seconds": 3.6659517000080086
+    },
+    "em_002": {
+      "text": "{}",
+      "input_tokens": 563,
+      "output_tokens": 2,
+      "seconds": 4.347659699997166
+    },
+    "em_003": {
+      "text": "{}",
+      "input_tokens": 631,
+      "output_tokens": 2,
+      "seconds": 4.10838240000885
+    },
+    "em_004": {
+      "text": "{}",
+      "input_tokens": 702,
+      "output_tokens": 2,
+      "seconds": 4.170540699997218
+    },
+    "em_005": {
+      "text": "{}",
+      "input_tokens": 792,
+      "output_tokens": 2,
+      "seconds": 4.4591268000076525
+    },
+    "em_006": {
+      "text": "{}",
+      "input_tokens": 848,
+      "output_tokens": 2,
+      "seconds": 4.640536599996267
+    },
+    "em_007": {
+      "text": "{}",
+      "input_tokens": 915,
+      "output_tokens": 2,
+      "seconds": 3.9764031000086106
+    },
+    "em_008": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send our static egress IP list for allowlisting\",\n      \"due_text\": \"tomorrow EOD\",\n      \"source_span\": \"Hi Meera,\\n\\nNoted. I will send our static egress IP list for allowlisting by tomorrow EOD.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 893,
+      "output_tokens": 99,
+      "seconds": 14.815810000000056
+    },
+    "em_009": {
+      "text": "{}",
+      "input_tokens": 894,
+      "output_tokens": 2,
+      "seconds": 8.680581299995538
+    },
+    "em_010": {
+      "text": "{}",
+      "input_tokens": 893,
+      "output_tokens": 2,
+      "seconds": 8.58254429999215
+    },
+    "em_011": {
+      "text": "{}",
+      "input_tokens": 883,
+      "output_tokens": 2,
+      "seconds": 11.250578499995754
+    },
+    "em_012": {
+      "text": "{}",
+      "input_tokens": 851,
+      "output_tokens": 2,
+      "seconds": 11.712680900003761
+    },
+    "em_013": {
+      "text": "{ \"promises\": [ { \"owner\": \"Meera\", \"counterparty\": \"Rohan\", \"action\": \"confirm bank whitelisting\", \"due_text\": \"Friday\", \"source_span\": \"Finance received the sample invoice. I will confirm bank whitelisting by Friday.\", \"kind\": \"tentative\" } ] }",
+      "input_tokens": 868,
+      "output_tokens": 71,
+      "seconds": 16.97303949999332
+    },
+    "em_014": {
+      "text": "{}",
+      "input_tokens": 860,
+      "output_tokens": 2,
+      "seconds": 10.171836800000165
+    },
+    "em_015": {
+      "text": "{}",
+      "input_tokens": 863,
+      "output_tokens": 2,
+      "seconds": 9.341677199990954
+    },
+    "em_016": {
+      "text": "{}",
+      "input_tokens": 869,
+      "output_tokens": 2,
+      "seconds": 9.477952100001858
+    },
+    "em_017": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Arjun\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"share the encrypted production credentials via PGP\",\n      \"due_text\": \"Thursday 6pm\",\n      \"source_span\": \"Arjun will share the encrypted production credentials via PGP by Thursday 6pm\",\n      \"kind\": \"delegated\",\n      \"confidence\": 1\n    }\n  ]\n}",
+      "input_tokens": 868,
+      "output_tokens": 97,
+      "seconds": 17.006313999998383
+    },
+    "em_018": {
+      "text": "{ \"promises\": [ { \"owner\": \"Meera\", \"counterparty\": \"Yash\", \"action\": \"send our DevOps engineer's public PGP key\", \"due_text\": \"tonight\", \"source_span\": \"I will send our DevOps engineer's public PGP key tonight.\", \"kind\": \"firm\" } ] }",
+      "input_tokens": 861,
+      "output_tokens": 74,
+      "seconds": 13.225384299992584
+    },
+    "em_019": {
+      "text": "{}",
+      "input_tokens": 866,
+      "output_tokens": 2,
+      "seconds": 8.82987659999344
+    },
+    "em_020": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"share the sandbox rate-limit report\",\n      \"due_text\": \"end of day tomorrow\",\n      \"source_span\": \"Also, I will share the sandbox rate-limit report by end of day tomorrow.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 861,
+      "output_tokens": 85,
+      "seconds": 18.411838300002273
+    },
+    "em_021": {
+      "text": "{}",
+      "input_tokens": 870,
+      "output_tokens": 2,
+      "seconds": 10.56505739998829
+    },
+    "em_022": {
+      "text": "{}",
+      "input_tokens": 850,
+      "output_tokens": 2,
+      "seconds": 10.094838699995307
+    },
+    "em_023": {
+      "text": "{}",
+      "input_tokens": 839,
+      "output_tokens": 2,
+      "seconds": 10.551660999990418
+    },
+    "em_024": {
+      "text": "{}",
+      "input_tokens": 840,
+      "output_tokens": 2,
+      "seconds": 9.02105219999794
+    },
+    "em_025": {
+      "text": "{}",
+      "input_tokens": 841,
+      "output_tokens": 2,
+      "seconds": 9.570778499997687
+    },
+    "em_026": {
+      "text": "{}",
+      "input_tokens": 848,
+      "output_tokens": 2,
+      "seconds": 9.382542700011982
+    },
+    "em_027": {
+      "text": "{}",
+      "input_tokens": 859,
+      "output_tokens": 2,
+      "seconds": 9.606218699991587
+    },
+    "em_028": {
+      "text": "{}",
+      "input_tokens": 869,
+      "output_tokens": 2,
+      "seconds": 9.345828099991195
+    },
+    "em_029": {
+      "text": "{}",
+      "input_tokens": 883,
+      "output_tokens": 2,
+      "seconds": 10.21031620001304
+    },
+    "em_030": {
+      "text": "{}",
+      "input_tokens": 880,
+      "output_tokens": 2,
+      "seconds": 11.071219999997993
+    },
+    "em_031": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": null,\n      \"action\": \"send the weekly CSV export\",\n      \"due_text\": \"next Wednesday\",\n      \"source_span\": \"Hi Meera,\\n\\nNoted. I will try to ship the weekly CSV export by next Wednesday if sprint bandwidth allows.\",\n      \"kind\": \"tentative\"\n    }\n  ]\n}",
+      "input_tokens": 882,
+      "output_tokens": 91,
+      "seconds": 15.012278299996979
+    },
+    "em_032": {
+      "text": "{}",
+      "input_tokens": 882,
+      "output_tokens": 2,
+      "seconds": 8.726884399991832
+    },
+    "em_033": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Arjun\",\n      \"counterparty\": null,\n      \"action\": \"monitor the weekend webhook queue\",\n      \"due_text\": \"next Monday\",\n      \"source_span\": \"I will monitor the weekend webhook queue and share a summary on Monday.\",\n      \"kind\": \"tentative\",\n      \"confidence\": 1\n    }\n  ]\n}",
+      "input_tokens": 877,
+      "output_tokens": 86,
+      "seconds": 14.83202600000368
+    },
+    "em_034": {
+      "text": "{}",
+      "input_tokens": 884,
+      "output_tokens": 2,
+      "seconds": 8.775871000005282
+    },
+    "em_035": {
+      "text": "{}",
+      "input_tokens": 863,
+      "output_tokens": 2,
+      "seconds": 8.41537449999305
+    },
+    "em_036": {
+      "text": "{  \n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"share the SOC2 audit summary\",\n      \"due_text\": \"EOD\",\n      \"source_span\": \"by Tuesday EOD\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 845,
+      "output_tokens": 72,
+      "seconds": 13.174163499992574
+    },
+    "call_001": {
+      "text": "{}",
+      "input_tokens": 449,
+      "output_tokens": 2,
+      "seconds": 3.136398899994674
+    },
+    "call_002": {
+      "text": "{}",
+      "input_tokens": 484,
+      "output_tokens": 2,
+      "seconds": 3.576578200008953
+    },
+    "call_003": {
+      "text": "{}",
+      "input_tokens": 520,
+      "output_tokens": 2,
+      "seconds": 3.7001698999956716
+    },
+    "call_004": {
+      "text": "{}",
+      "input_tokens": 574,
+      "output_tokens": 2,
+      "seconds": 4.570770499994978
+    },
+    "call_005": {
+      "text": "{}",
+      "input_tokens": 626,
+      "output_tokens": 2,
+      "seconds": 4.854535499995109
+    },
+    "call_006": {
+      "text": "{}",
+      "input_tokens": 673,
+      "output_tokens": 2,
+      "seconds": 4.163882199994987
+    },
+    "call_007": {
+      "text": "{}",
+      "input_tokens": 719,
+      "output_tokens": 2,
+      "seconds": 4.272816800003056
+    },
+    "call_008": {
+      "text": "{}",
+      "input_tokens": 715,
+      "output_tokens": 2,
+      "seconds": 7.377239400011604
+    },
+    "call_009": {
+      "text": "{}",
+      "input_tokens": 718,
+      "output_tokens": 2,
+      "seconds": 8.543954699998721
+    },
+    "call_010": {
+      "text": "{}",
+      "input_tokens": 736,
+      "output_tokens": 2,
+      "seconds": 6.545186500006821
+    },
+    "call_011": {
+      "text": "{}",
+      "input_tokens": 728,
+      "output_tokens": 2,
+      "seconds": 6.262798099996871
+    },
+    "call_012": {
+      "text": "{}",
+      "input_tokens": 728,
+      "output_tokens": 2,
+      "seconds": 6.201441600001999
+    },
+    "call_013": {
+      "text": "{}",
+      "input_tokens": 724,
+      "output_tokens": 2,
+      "seconds": 6.1537526000029175
+    },
+    "call_014": {
+      "text": "{}",
+      "input_tokens": 725,
+      "output_tokens": 2,
+      "seconds": 6.251950700010639
+    },
+    "call_015": {
+      "text": "{}",
+      "input_tokens": 728,
+      "output_tokens": 2,
+      "seconds": 6.386375799993402
+    },
+    "call_016": {
+      "text": "{}",
+      "input_tokens": 730,
+      "output_tokens": 2,
+      "seconds": 6.454766199996811
+    },
+    "call_017": {
+      "text": "{}",
+      "input_tokens": 724,
+      "output_tokens": 2,
+      "seconds": 6.271177999995416
+    },
+    "call_018": {
+      "text": "{}",
+      "input_tokens": 730,
+      "output_tokens": 2,
+      "seconds": 6.696861100004753
+    },
+    "call_019": {
+      "text": "{}",
+      "input_tokens": 729,
+      "output_tokens": 2,
+      "seconds": 6.495903499991982
+    },
+    "call_020": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.278749500008416
+    },
+    "call_021": {
+      "text": "{}",
+      "input_tokens": 740,
+      "output_tokens": 2,
+      "seconds": 6.34519989999535
+    },
+    "call_022": {
+      "text": "{}",
+      "input_tokens": 742,
+      "output_tokens": 2,
+      "seconds": 6.352614800009178
+    },
+    "call_023": {
+      "text": "{}",
+      "input_tokens": 741,
+      "output_tokens": 2,
+      "seconds": 6.406112299999222
+    },
+    "call_024": {
+      "text": "{}",
+      "input_tokens": 739,
+      "output_tokens": 2,
+      "seconds": 6.45284339999489
+    },
+    "call_025": {
+      "text": "{}",
+      "input_tokens": 733,
+      "output_tokens": 2,
+      "seconds": 6.23826199999894
+    },
+    "call_026": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Neha\",\n      \"counterparty\": \"Rohan\",\n      \"action\": \"design the launch blog banner\",\n      \"due_text\": \"Thursday 3pm\",\n      \"source_span\": \"Acha, Neha will design the launch blog banner by Thursday 3pm as well.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 732,
+      "output_tokens": 87,
+      "seconds": 12.014523399993777
+    },
+    "call_027": {
+      "text": "{}",
+      "input_tokens": 725,
+      "output_tokens": 2,
+      "seconds": 6.521508099991479
+    },
+    "call_028": {
+      "text": "{}",
+      "input_tokens": 717,
+      "output_tokens": 2,
+      "seconds": 6.1069748000008985
+    },
+    "call_029": {
+      "text": "{}",
+      "input_tokens": 727,
+      "output_tokens": 2,
+      "seconds": 6.273010399992927
+    },
+    "call_030": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.469500599996536
+    },
+    "call_031": {
+      "text": "{}",
+      "input_tokens": 742,
+      "output_tokens": 2,
+      "seconds": 6.407794600003399
+    },
+    "call_032": {
+      "text": "{}",
+      "input_tokens": 751,
+      "output_tokens": 2,
+      "seconds": 6.6068980999989435
+    },
+    "call_033": {
+      "text": "{}",
+      "input_tokens": 748,
+      "output_tokens": 2,
+      "seconds": 6.404685200002859
+    },
+    "call_034": {
+      "text": "{}",
+      "input_tokens": 746,
+      "output_tokens": 2,
+      "seconds": 6.496440000002622
+    },
+    "call_035": {
+      "text": "{}",
+      "input_tokens": 746,
+      "output_tokens": 2,
+      "seconds": 6.392370900008245
+    },
+    "call_036": {
+      "text": "{}",
+      "input_tokens": 739,
+      "output_tokens": 2,
+      "seconds": 6.566591599999811
+    },
+    "call_037": {
+      "text": "{}",
+      "input_tokens": 724,
+      "output_tokens": 2,
+      "seconds": 6.260543600001256
+    },
+    "call_038": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send NDA PDF\",\n      \"due_text\": \"by EOD\",\n      \"source_span\": \"Meera ko bhej dunga\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 738,
+      "output_tokens": 74,
+      "seconds": 11.311327799994615
+    },
+    "call_039": {
+      "text": "{}",
+      "input_tokens": 732,
+      "output_tokens": 2,
+      "seconds": 6.56989590000012
+    },
+    "call_040": {
+      "text": "{}",
+      "input_tokens": 738,
+      "output_tokens": 2,
+      "seconds": 6.634559099999024
+    },
+    "call_041": {
+      "text": "{}",
+      "input_tokens": 743,
+      "output_tokens": 2,
+      "seconds": 6.441311299990048
+    },
+    "call_042": {
+      "text": "{}",
+      "input_tokens": 745,
+      "output_tokens": 2,
+      "seconds": 6.412440600004629
+    },
+    "call_043": {
+      "text": "{}",
+      "input_tokens": 737,
+      "output_tokens": 2,
+      "seconds": 6.243964999986929
+    },
+    "call_044": {
+      "text": "{}",
+      "input_tokens": 733,
+      "output_tokens": 2,
+      "seconds": 6.309796800007462
+    },
+    "call_045": {
+      "text": "{}",
+      "input_tokens": 719,
+      "output_tokens": 2,
+      "seconds": 6.872795400005998
+    },
+    "call_046": {
+      "text": "{}",
+      "input_tokens": 721,
+      "output_tokens": 2,
+      "seconds": 6.320131200001924
+    },
+    "call_047": {
+      "text": "{}",
+      "input_tokens": 711,
+      "output_tokens": 2,
+      "seconds": 6.049013500000001
+    },
+    "call_048": {
+      "text": "{}",
+      "input_tokens": 708,
+      "output_tokens": 2,
+      "seconds": 5.9971997999964515
+    },
+    "call_049": {
+      "text": "{}",
+      "input_tokens": 713,
+      "output_tokens": 2,
+      "seconds": 6.061573200000566
+    },
+    "call_050": {
+      "text": "{}",
+      "input_tokens": 712,
+      "output_tokens": 2,
+      "seconds": 6.160612599996966
+    },
+    "call_051": {
+      "text": "{}",
+      "input_tokens": 722,
+      "output_tokens": 2,
+      "seconds": 6.182277600004454
+    },
+    "call_052": {
+      "text": "{}",
+      "input_tokens": 714,
+      "output_tokens": 2,
+      "seconds": 6.024895899987314
+    },
+    "call_053": {
+      "text": "{}",
+      "input_tokens": 719,
+      "output_tokens": 2,
+      "seconds": 6.167646900008549
+    },
+    "call_054": {
+      "text": "{}",
+      "input_tokens": 716,
+      "output_tokens": 2,
+      "seconds": 6.12768320000032
+    },
+    "call_055": {
+      "text": "{}",
+      "input_tokens": 721,
+      "output_tokens": 2,
+      "seconds": 6.078840500005754
+    },
+    "call_056": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"client welcome kit ready\",\n      \"due_text\": \"Friday EOD\",\n      \"source_span\": \"Main Friday EOD tak client welcome kit ready kar dunga.\",\n      \"kind\": \"firm\"\n    }\n  ]\n}",
+      "input_tokens": 717,
+      "output_tokens": 77,
+      "seconds": 11.771962099999655
+    },
+    "call_057": {
+      "text": "{}",
+      "input_tokens": 723,
+      "output_tokens": 2,
+      "seconds": 6.311420900005032
+    },
+    "call_058": {
+      "text": "{}",
+      "input_tokens": 722,
+      "output_tokens": 2,
+      "seconds": 6.771141500008525
+    },
+    "call_059": {
+      "text": "{}",
+      "input_tokens": 741,
+      "output_tokens": 2,
+      "seconds": 6.596563400002196
+    },
+    "call_060": {
+      "text": "{}",
+      "input_tokens": 734,
+      "output_tokens": 2,
+      "seconds": 6.858358400000725
+    }
+  },
+  "close_oracle": {
+    "wa_g_011": {
+      "text": "{\n  \"pid\": \"P03\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"by tomorrow\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 353,
+      "output_tokens": 39,
+      "seconds": 8.525838699992164
+    },
+    "wa_g_012": {
+      "text": "{\n  \"pid\": \"P01\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 340,
+      "output_tokens": 37,
+      "seconds": 6.393290599997272
+    },
+    "wa_g_013": {
+      "text": "{\n  \"pid\": \"P03\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"by tomorrow\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 356,
+      "output_tokens": 39,
+      "seconds": 6.372149700007867
+    },
+    "wa_dm_001": {
+      "text": "{\n  \"pid\": \"P04\",\n  \"type\": null,\n  \"new_due_text\": null,\n  \"confidence\": 0.9\n}",
+      "input_tokens": 354,
+      "output_tokens": 35,
+      "seconds": 6.423468799999682
+    },
+    "wa_dm_005": {
+      "text": "{\n  \"pid\": \"P02\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"by EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 353,
+      "output_tokens": 40,
+      "seconds": 6.761949399995501
+    },
+    "wa_g_015": {
+      "text": "{\n  \"pid\": \"P29\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Prolly the cron job yaar. Someone should restart that worker. new due: 2026-11-30T18:00:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 356,
+      "output_tokens": 81,
+      "seconds": 9.850656399998115
+    },
+    "wa_dm_008": {
+      "text": "{\n  \"pid\": \"P29\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 360,
+      "output_tokens": 37,
+      "seconds": 6.479610299997148
+    },
+    "wa_g_017": {
+      "text": "{\n  \"pid\": \"P04\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"aj 5pm tak\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 364,
+      "output_tokens": 42,
+      "seconds": 6.680451799998991
+    },
+    "wa_g_019": {
+      "text": "{\n  \"pid\": \"P04\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 425,
+      "output_tokens": 37,
+      "seconds": 7.37795520000509
+    },
+    "wa_dm_010": {
+      "text": "{\n  \"pid\": \"P30\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Arjun aaj raat database migration run kar dega.\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 356,
+      "output_tokens": 49,
+      "seconds": 7.345623000001069
+    },
+    "wa_g_020": {
+      "text": "{\n  \"pid\": \"P06\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 412,
+      "output_tokens": 37,
+      "seconds": 7.207637599989539
+    },
+    "wa_g_021": {
+      "text": "{\n  \"pid\": \"P05\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 362,
+      "output_tokens": 37,
+      "seconds": 6.693302400002722
+    },
+    "wa_dm_012": {
+      "text": "{\n  \"pid\": \"P30\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 37,
+      "seconds": 5.718442999990657
+    },
+    "wa_g_022": {
+      "text": "{\n  \"pid\": \"P07\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"kal 12pm tak\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 353,
+      "output_tokens": 43,
+      "seconds": 6.980241899989778
+    },
+    "wa_g_023": {
+      "text": "{\n  \"pid\": \"P07\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Support escalation playbook share by Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 339,
+      "output_tokens": 43,
+      "seconds": 6.562893199996324
+    },
+    "wa_dm_014": {
+      "text": "{\n  \"pid\": \"P07\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 37,
+      "seconds": 6.153145699994639
+    },
+    "em_002": {
+      "text": "{\n  \"pid\": \"P32\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-08T12:00:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 371,
+      "output_tokens": 62,
+      "seconds": 8.339047499990556
+    },
+    "em_004": {
+      "text": "{\n  \"pid\": \"P03\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 450,
+      "output_tokens": 37,
+      "seconds": 7.546364900001208
+    },
+    "wa_g_024": {
+      "text": "{\n  \"pid\": \"P32\",\n  \"type\": null,\n  \"new_due_text\": null,\n  \"confidence\": 0.9\n}",
+      "input_tokens": 351,
+      "output_tokens": 35,
+      "seconds": 5.562670300001628
+    },
+    "wa_g_025": {
+      "text": "{\n  \"pid\": \"P50\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"end of day Monday\",\n  \"confidence\": 1\n}",
+      "input_tokens": 342,
+      "output_tokens": 38,
+      "seconds": 6.381439100005082
+    },
+    "wa_dm_015": {
+      "text": "{\n  \"pid\": \"P31\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"Arjun aaj raat database migration run kar dega\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 415,
+      "output_tokens": 49,
+      "seconds": 7.222240599992801
+    },
+    "wa_dm_017": {
+      "text": "{\n  \"pid\": \"P32\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"parso tk\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 355,
+      "output_tokens": 40,
+      "seconds": 5.962515899998834
+    },
+    "em_005": {
+      "text": "{\n  \"pid\": \"P49\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 528,
+      "output_tokens": 37,
+      "seconds": 8.50676519999979
+    },
+    "wa_g_030": {
+      "text": "{\n  \"pid\": \"P32\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 355,
+      "output_tokens": 37,
+      "seconds": 6.10186120000435
+    },
+    "wa_dm_019": {
+      "text": "{\n  \"pid\": \"P09\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"new_due: 2026-12-02T11:00:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 347,
+      "output_tokens": 63,
+      "seconds": 8.097275100008119
+    },
+    "em_006": {
+      "text": "{\n  \"pid\": \"P08\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 37,
+      "seconds": 6.453635000012582
+    },
+    "em_008": {
+      "text": "{\n  \"pid\": \"P33\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"tomorrow EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 386,
+      "output_tokens": 41,
+      "seconds": 7.027191000001039
+    },
+    "wa_g_039": {
+      "text": "{\n  \"pid\": \"P12\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"priya EOW tak numbers review kr legi\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 579,
+      "output_tokens": 47,
+      "seconds": 9.374896499997703
+    },
+    "wa_g_040": {
+      "text": "{\n  \"pid\": \"P33\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 441,
+      "output_tokens": 38,
+      "seconds": 5.869002100007492
+    },
+    "em_010": {
+      "text": "{\n  \"pid\": \"P11\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"main friday tk investor metrics sheet draft kr dunga (new due: 2026-12-08T23:59:00+05:30)\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 372,
+      "output_tokens": 77,
+      "seconds": 9.431796400007443
+    },
+    "em_011": {
+      "text": "{\n  \"pid\": \"P33\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"EOD tak bhej do\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 458,
+      "output_tokens": 44,
+      "seconds": 7.713209199995617
+    },
+    "wa_g_041": {
+      "text": "{\n  \"pid\": \"P51\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Tomorrow EOD (Extended Day)\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 361,
+      "output_tokens": 43,
+      "seconds": 7.099750399996992
+    },
+    "em_012": {
+      "text": "{\n  \"pid\": \"P11\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"draft the weekend escalation matrix before Friday, 2026-12-08T23:59:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 359,
+      "output_tokens": 71,
+      "seconds": 8.071464299995569
+    },
+    "wa_dm_023": {
+      "text": "{\n  \"pid\": \"P10\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"shayad kal subah dekh paungi\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 435,
+      "output_tokens": 47,
+      "seconds": 8.146256499996525
+    },
+    "wa_g_045": {
+      "text": "{\n  \"pid\": \"P11\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"main friday tk investor metrics sheet draft kr dunga (new due: 2026-12-04T23:59:00+05:30)\",\n  \"confidence\": 1\n}",
+      "input_tokens": 337,
+      "output_tokens": 74,
+      "seconds": 7.942497600000934
+    },
+    "wa_dm_025": {
+      "text": "{\n  \"pid\": \"P35\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-02T22:00:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 358,
+      "output_tokens": 59,
+      "seconds": 7.999919000008958
+    },
+    "wa_dm_026": {
+      "text": "{\n  \"pid\": \"P34\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 448,
+      "output_tokens": 37,
+      "seconds": 6.8629399000055855
+    },
+    "wa_dm_027": {
+      "text": "{\n  \"pid\": \"P35\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"aaj raat 10pm tk compliance mail bhej deta hu\",\n  \"confidence\": 1\n}",
+      "input_tokens": 421,
+      "output_tokens": 51,
+      "seconds": 7.467733700003009
+    },
+    "wa_dm_028": {
+      "text": "{\n  \"pid\": \"P51\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"pushed to Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 352,
+      "output_tokens": 41,
+      "seconds": 5.960942499994417
+    },
+    "wa_dm_029": {
+      "text": "{\n  \"pid\": \"P36\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"2026-12-02T23:59:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 350,
+      "output_tokens": 59,
+      "seconds": 7.943459300004179
+    },
+    "wa_dm_030": {
+      "text": "{\n  \"pid\": \"P51\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": \"ignore for tonight\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 360,
+      "output_tokens": 40,
+      "seconds": 5.889549999992596
+    },
+    "wa_dm_031": {
+      "text": "{\n  \"pid\": \"P14\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"कल सुबह तक सारा डेक डेटा चेक कर लूँगा\",\n  \"confidence\": 1\n}",
+      "input_tokens": 376,
+      "output_tokens": 70,
+      "seconds": 8.862350900002639
+    },
+    "call_002": {
+      "text": "{\n  \"pid\": \"P37\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 340,
+      "output_tokens": 37,
+      "seconds": 6.2574177000060445
+    },
+    "call_005": {
+      "text": "{\n  \"pid\": \"P52\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"Friday launch\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 353,
+      "output_tokens": 39,
+      "seconds": 6.782791299992823
+    },
+    "call_020": {
+      "text": "{\n  \"pid\": \"P63\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"tonite\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 354,
+      "output_tokens": 39,
+      "seconds": 6.850677599999472
+    },
+    "call_023": {
+      "text": "{\n  \"pid\": \"P64\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Before Friday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 39,
+      "seconds": 6.5663721000018995
+    },
+    "call_027": {
+      "text": "{\n  \"pid\": \"P66\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 37,
+      "seconds": 6.336718700011261
+    },
+    "call_028": {
+      "text": "{\n  \"pid\": \"P65\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 344,
+      "output_tokens": 37,
+      "seconds": 6.493985499997507
+    },
+    "call_031": {
+      "text": "{\n  \"pid\": \"P63\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 37,
+      "seconds": 6.006062000000384
+    },
+    "call_032": {
+      "text": "{\n  \"pid\": \"P64\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"new_due_text: 2026-12-09T23:59:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 360,
+      "output_tokens": 67,
+      "seconds": 8.133818499991321
+    },
+    "call_034": {
+      "text": "{\n  \"pid\": \"P64\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"kal tak push kar dungi\",\n  \"confidence\": 1\n}",
+      "input_tokens": 346,
+      "output_tokens": 40,
+      "seconds": 5.751033399996231
+    },
+    "call_038": {
+      "text": "{\n  \"pid\": \"P67\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-02T17:00:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 364,
+      "output_tokens": 62,
+      "seconds": 8.10927129999618
+    },
+    "call_039": {
+      "text": "{\n  \"pid\": \"P67\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-03T23:59:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 355,
+      "output_tokens": 62,
+      "seconds": 7.464239599998109
+    },
+    "call_040": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Tomorrow works\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 367,
+      "output_tokens": 39,
+      "seconds": 6.731618599995272
+    },
+    "call_041": {
+      "text": "{\n  \"pid\": \"P67\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 428,
+      "output_tokens": 37,
+      "seconds": 6.5674927000072785
+    },
+    "call_042": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 38,
+      "seconds": 5.666900800002622
+    },
+    "call_048": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"by today EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 41,
+      "seconds": 6.380208300004597
+    },
+    "call_051": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-02T15:00:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 363,
+      "output_tokens": 62,
+      "seconds": 7.796861299997545
+    },
+    "call_052": {
+      "text": "{\n  \"pid\": \"P70\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 413,
+      "output_tokens": 37,
+      "seconds": 7.1028928000014275
+    },
+    "call_053": {
+      "text": "{\n  \"pid\": \"P71\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Friday EOW\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 445,
+      "output_tokens": 40,
+      "seconds": 7.6515708999941126
+    },
+    "call_055": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday EOD tak\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 362,
+      "output_tokens": 41,
+      "seconds": 5.91323239999474
+    },
+    "call_056": {
+      "text": "{\n  \"pid\": \"P68\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 427,
+      "output_tokens": 37,
+      "seconds": 7.040370300004724
+    },
+    "call_058": {
+      "text": "{\n  \"pid\": \"P69\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 423,
+      "output_tokens": 37,
+      "seconds": 7.242815300007351
+    },
+    "call_060": {
+      "text": "{\n  \"pid\": \"P72\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 356,
+      "output_tokens": 37,
+      "seconds": 6.430595400001039
+    },
+    "wa_g_050": {
+      "text": "{\n  \"pid\": \"P71\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 37,
+      "seconds": 6.46302779999678
+    },
+    "wa_dm_034": {
+      "text": "{\n  \"pid\": \"P15\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"verify contract PDF aaj raat\",\n  \"confidence\": 1\n}",
+      "input_tokens": 349,
+      "output_tokens": 41,
+      "seconds": 6.582636099992669
+    },
+    "wa_dm_035": {
+      "text": "{\n  \"pid\": \"P38\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-03T23:59:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 348,
+      "output_tokens": 59,
+      "seconds": 7.797029399996973
+    },
+    "wa_g_052": {
+      "text": "{\n  \"pid\": \"P74\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 419,
+      "output_tokens": 37,
+      "seconds": 7.180491300008725
+    },
+    "wa_g_053": {
+      "text": "{\n  \"pid\": \"P73\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday 4pm\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 41,
+      "seconds": 6.6885966999980155
+    },
+    "em_015": {
+      "text": "{\n  \"pid\": \"P16\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 517,
+      "output_tokens": 37,
+      "seconds": 7.747081200010143
+    },
+    "em_016": {
+      "text": "{\n  \"pid\": \"P73\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"EOD once InfoSec updates the firewall\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 377,
+      "output_tokens": 45,
+      "seconds": 6.8715463999978965
+    },
+    "wa_g_054": {
+      "text": "{\n  \"pid\": \"P73\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Main Friday EOD tak client welcome kit ready kar dunga (new due: 2026-12-03T16:00:00+05:30)\",\n  \"confidence\": 1\n}",
+      "input_tokens": 340,
+      "output_tokens": 76,
+      "seconds": 8.087975599992205
+    },
+    "wa_g_055": {
+      "text": "{\n  \"pid\": \"P73\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 37,
+      "seconds": 5.66037569999753
+    },
+    "wa_dm_037": {
+      "text": "{\n  \"pid\": \"P38\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 418,
+      "output_tokens": 37,
+      "seconds": 5.779568300000392
+    },
+    "em_018": {
+      "text": "{\n  \"pid\": \"P54\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 442,
+      "output_tokens": 37,
+      "seconds": 7.701260000001639
+    },
+    "em_019": {
+      "text": "{\n  \"pid\": \"P53\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"I will revert by EOD once InfoSec updates the firewall\",\n  \"confidence\": 1\n}",
+      "input_tokens": 440,
+      "output_tokens": 46,
+      "seconds": 8.396649199989042
+    },
+    "em_020": {
+      "text": "{\n  \"pid\": \"P75\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"end of day Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 364,
+      "output_tokens": 41,
+      "seconds": 6.774893699999666
+    },
+    "wa_dm_040": {
+      "text": "{\n  \"pid\": \"P39\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 347,
+      "output_tokens": 37,
+      "seconds": 6.349120300001232
+    },
+    "wa_dm_041": {
+      "text": "{\n  \"pid\": \"P56\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 366,
+      "output_tokens": 37,
+      "seconds": 6.8168272000039
+    },
+    "wa_dm_044": {
+      "text": "{\n  \"pid\": \"P17\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"main check kr lunga kal subah\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 347,
+      "output_tokens": 45,
+      "seconds": 6.906619600005797
+    },
+    "wa_g_060": {
+      "text": "{\n  \"pid\": \"P40\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"2026-12-03T12:00:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 351,
+      "output_tokens": 59,
+      "seconds": 7.801831200005836
+    },
+    "wa_dm_049": {
+      "text": "{\n  \"pid\": \"P55\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Friday 2pm\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 368,
+      "output_tokens": 41,
+      "seconds": 6.892633399998886
+    },
+    "wa_dm_050": {
+      "text": "{\n  \"pid\": \"P41\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"main dekh leti hu aaj shaam tak\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 421,
+      "output_tokens": 48,
+      "seconds": 7.979641199999605
+    },
+    "wa_dm_051": {
+      "text": "{\n  \"pid\": \"P42\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"onboarding FAQ page main dekh leti hu aaj shaam tak\",\n  \"confidence\": 1\n}",
+      "input_tokens": 429,
+      "output_tokens": 49,
+      "seconds": 8.110385000007227
+    },
+    "wa_g_068": {
+      "text": "{\n  \"pid\": \"P75\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": \"Launch blog banner is ready, attaching the PNG here.\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 350,
+      "output_tokens": 47,
+      "seconds": 6.677785699997912
+    },
+    "em_021": {
+      "text": "{\n  \"pid\": \"P18\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"आज शाम तक लॉग्स एक्सपोर्ट कर दूँगा\",\n  \"confidence\": 1\n}",
+      "input_tokens": 398,
+      "output_tokens": 70,
+      "seconds": 9.200643999996828
+    },
+    "em_022": {
+      "text": "{\n  \"pid\": \"P55\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 366,
+      "output_tokens": 37,
+      "seconds": 6.206930000000284
+    },
+    "wa_g_071": {
+      "text": "{\n  \"pid\": \"P19\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 37,
+      "seconds": 6.494489299991983
+    },
+    "wa_g_073": {
+      "text": "{\n  \"pid\": \"P20\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 429,
+      "output_tokens": 37,
+      "seconds": 7.349016899999697
+    },
+    "wa_dm_055": {
+      "text": "{\n  \"pid\": \"P43\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 37,
+      "seconds": 6.677286500009359
+    },
+    "wa_dm_056": {
+      "text": "{\n  \"pid\": \"P45\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 355,
+      "output_tokens": 37,
+      "seconds": 6.408375700004399
+    },
+    "em_025": {
+      "text": "{\n  \"pid\": \"P44\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"tomorrow afternoon\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 344,
+      "output_tokens": 40,
+      "seconds": 6.581223100001807
+    },
+    "wa_g_076": {
+      "text": "{\n  \"pid\": \"P57\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"pushed to tomorrow at 3:30pm\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 354,
+      "output_tokens": 48,
+      "seconds": 7.140331200003857
+    },
+    "wa_g_077": {
+      "text": "{\n  \"pid\": \"P21\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 432,
+      "output_tokens": 37,
+      "seconds": 7.509912200010149
+    },
+    "wa_dm_058": {
+      "text": "{\n  \"pid\": \"P22\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 37,
+      "seconds": 6.549301200007903
+    },
+    "wa_g_079": {
+      "text": "{\n  \"pid\": \"P57\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"I will call you tomorrow at 3:30pm for the launch check-in\",\n  \"confidence\": 1\n}",
+      "input_tokens": 357,
+      "output_tokens": 51,
+      "seconds": 6.704328899999382
+    },
+    "wa_g_081": {
+      "text": "{\n  \"pid\": \"P57\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Monday ko\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 367,
+      "output_tokens": 39,
+      "seconds": 5.854792400001315
+    },
+    "wa_g_083": {
+      "text": "{\n  \"pid\": \"P23\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 1\n}",
+      "input_tokens": 347,
+      "output_tokens": 34,
+      "seconds": 6.139523199992254
+    },
+    "em_027": {
+      "text": "{\n  \"pid\": \"P57\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 384,
+      "output_tokens": 37,
+      "seconds": 6.439099700000952
+    },
+    "wa_dm_060": {
+      "text": "{\n  \"pid\": \"P58\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"next Monday\",\n  \"confidence\": 1\n}",
+      "input_tokens": 339,
+      "output_tokens": 36,
+      "seconds": 6.240007200001855
+    },
+    "wa_g_089": {
+      "text": "{\n  \"pid\": \"P59\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 353,
+      "output_tokens": 37,
+      "seconds": 6.431459599989466
+    },
+    "em_033": {
+      "text": "{\n  \"pid\": \"P60\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"next Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 366,
+      "output_tokens": 39,
+      "seconds": 6.846008799999254
+    },
+    "wa_g_091": {
+      "text": "{\n  \"pid\": \"P46\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"2026-12-05T23:59:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 357,
+      "output_tokens": 59,
+      "seconds": 7.896142700003111
+    },
+    "em_034": {
+      "text": "{\n  \"pid\": \"P24\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 454,
+      "output_tokens": 37,
+      "seconds": 7.652851299993927
+    },
+    "em_035": {
+      "text": "{\n  \"pid\": \"P60\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"by Tuesday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 430,
+      "output_tokens": 39,
+      "seconds": 6.910779999991064
+    },
+    "wa_g_092": {
+      "text": "{\n  \"pid\": \"P60\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"next Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 418,
+      "output_tokens": 39,
+      "seconds": 7.322067400004016
+    },
+    "em_036": {
+      "text": "{\n  \"pid\": \"P61\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Tuesday EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 40,
+      "seconds": 6.630471099997521
+    },
+    "wa_dm_063": {
+      "text": "{\n  \"pid\": \"P61\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"next Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 429,
+      "output_tokens": 39,
+      "seconds": 7.164260799996555
+    },
+    "wa_dm_064": {
+      "text": "{\n  \"pid\": \"P62\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 340,
+      "output_tokens": 37,
+      "seconds": 6.251146099995822
+    },
+    "wa_dm_065": {
+      "text": "{\n  \"pid\": \"P47\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Main feedback form next Tuesday tak live kar dungi\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 419,
+      "output_tokens": 47,
+      "seconds": 7.902940700005274
+    },
+    "wa_dm_066": {
+      "text": "{\n  \"pid\": \"P47\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"Main feedback form next Monday tak live kar dungi\",\n  \"confidence\": 1\n}",
+      "input_tokens": 347,
+      "output_tokens": 44,
+      "seconds": 6.8422174000006635
+    },
+    "wa_g_094": {
+      "text": "{\n  \"pid\": \"P25\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 416,
+      "output_tokens": 37,
+      "seconds": 6.362204700009897
+    },
+    "wa_g_095": {
+      "text": "{\n  \"pid\": \"P48\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": \"end of month\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 416,
+      "output_tokens": 40,
+      "seconds": 7.429651799990097
+    }
+  },
+  "close_e2e": {
+    "wa_g_012": {
+      "text": "{\n  \"pid\": \"PRED_001\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 349,
+      "output_tokens": 40,
+      "seconds": 6.532688300008886
+    },
+    "wa_dm_001": {
+      "text": "{\n  \"pid\": \"PRED_003\",\n  \"type\": null,\n  \"new_due_text\": null,\n  \"confidence\": 0.9\n}",
+      "input_tokens": 331,
+      "output_tokens": 38,
+      "seconds": 6.185090800005128
+    },
+    "wa_dm_002": {
+      "text": "{\n  \"pid\": \"PRED_003\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 330,
+      "output_tokens": 40,
+      "seconds": 5.730111600001692
+    },
+    "wa_dm_005": {
+      "text": "{\n  \"pid\": \"PRED_002\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 42,
+      "seconds": 6.844206399997347
+    },
+    "wa_g_015": {
+      "text": "{\n  \"pid\": \"PRED_009\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Restart the worker by Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 45,
+      "seconds": 6.9017006999929436
+    },
+    "wa_g_016": {
+      "text": "{\n  \"pid\": \"PRED_009\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"before lunch\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 360,
+      "output_tokens": 42,
+      "seconds": 5.98226629999408
+    },
+    "wa_g_023": {
+      "text": "{\n  \"pid\": \"PRED_004\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"kal 12pm tak bhejunga\",\n  \"confidence\": 1\n}",
+      "input_tokens": 340,
+      "output_tokens": 47,
+      "seconds": 6.837818100000732
+    },
+    "em_005": {
+      "text": "{\n  \"pid\": \"PRED_005\",\n  \"type\": null,\n  \"new_due_text\": null,\n  \"confidence\": 0.9\n}",
+      "input_tokens": 393,
+      "output_tokens": 38,
+      "seconds": 6.9256153000023915
+    },
+    "em_006": {
+      "text": "{\n  \"pid\": \"PRED_005\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 359,
+      "output_tokens": 40,
+      "seconds": 6.179595399997197
+    },
+    "em_008": {
+      "text": "{\n  \"pid\": \"PRED_010\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"tomorrow EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 378,
+      "output_tokens": 44,
+      "seconds": 7.206701200004318
+    },
+    "wa_g_039": {
+      "text": "{\n  \"pid\": \"PRED_010\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 451,
+      "output_tokens": 40,
+      "seconds": 7.399700200010557
+    },
+    "wa_g_040": {
+      "text": "{\n  \"pid\": \"PRED_014\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 376,
+      "output_tokens": 41,
+      "seconds": 7.040671000009752
+    },
+    "em_011": {
+      "text": "{\n  \"pid\": \"PRED_014\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": \"No longer needed as the API documentation link was shared.\",\n  \"confidence\": 1\n}",
+      "input_tokens": 393,
+      "output_tokens": 47,
+      "seconds": 7.278008799999952
+    },
+    "wa_dm_025": {
+      "text": "{\n  \"pid\": \"PRED_011\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-01T22:00:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 369,
+      "output_tokens": 62,
+      "seconds": 8.56421810000029
+    },
+    "wa_dm_027": {
+      "text": "{\n  \"pid\": \"PRED_011\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"main bhi aaj raat 10pm tk compliance mail bhej deta hu\",\n  \"confidence\": 1\n}",
+      "input_tokens": 408,
+      "output_tokens": 57,
+      "seconds": 7.699062800005777
+    },
+    "wa_dm_029": {
+      "text": "{\n  \"pid\": \"PRED_012\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 326,
+      "output_tokens": 40,
+      "seconds": 6.306396799991489
+    },
+    "call_005": {
+      "text": "{\n  \"pid\": \"PRED_015\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"Friday launch\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 362,
+      "output_tokens": 42,
+      "seconds": 6.863382299998193
+    },
+    "call_027": {
+      "text": "{\n  \"pid\": \"PRED_022\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 355,
+      "output_tokens": 40,
+      "seconds": 6.678811499994481
+    },
+    "call_040": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Tomorrow\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 356,
+      "output_tokens": 41,
+      "seconds": 6.645195200006128
+    },
+    "call_041": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 348,
+      "output_tokens": 41,
+      "seconds": 6.2763222999928985
+    },
+    "call_042": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 347,
+      "output_tokens": 41,
+      "seconds": 5.846496300000581
+    },
+    "call_055": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 351,
+      "output_tokens": 43,
+      "seconds": 5.982253800000763
+    },
+    "call_056": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Friday EOD\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 347,
+      "output_tokens": 43,
+      "seconds": 6.344941700008349
+    },
+    "call_059": {
+      "text": "{\n  \"pid\": \"PRED_023\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 40,
+      "seconds": 6.350715399996261
+    },
+    "wa_g_053": {
+      "text": "{\n  \"pid\": \"PRED_024\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Thursday 4pm\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 361,
+      "output_tokens": 44,
+      "seconds": 7.117608600005042
+    },
+    "em_015": {
+      "text": "{\n  \"pid\": \"PRED_006\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-04T16:00:00+05:30\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 389,
+      "output_tokens": 65,
+      "seconds": 8.632091100007528
+    },
+    "em_016": {
+      "text": "{\n  \"pid\": \"PRED_024\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"EOD (2026-12-03T16:00:00+05:30)\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 380,
+      "output_tokens": 68,
+      "seconds": 8.490200800006278
+    },
+    "wa_g_054": {
+      "text": "{\n  \"pid\": \"PRED_006\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"new due: 2026-12-04T16:00:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 351,
+      "output_tokens": 66,
+      "seconds": 7.7692570999934105
+    },
+    "wa_g_055": {
+      "text": "{\n  \"pid\": \"PRED_006\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 368,
+      "output_tokens": 40,
+      "seconds": 6.379110400011996
+    },
+    "em_018": {
+      "text": "{\n  \"pid\": \"PRED_016\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Send the DevOps engineer's public PGP key by tonight\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 377,
+      "output_tokens": 52,
+      "seconds": 9.779039700006251
+    },
+    "em_019": {
+      "text": "{\n  \"pid\": \"PRED_017\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"2026-12-02T23:59:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 376,
+      "output_tokens": 62,
+      "seconds": 9.657296199991833
+    },
+    "em_020": {
+      "text": "{\n  \"pid\": \"PRED_016\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"end of day tomorrow\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 377,
+      "output_tokens": 44,
+      "seconds": 7.00273140000354
+    },
+    "wa_dm_041": {
+      "text": "{\n  \"pid\": \"PRED_018\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": \"No longer needed as Yash is sharing the report via WhatsApp.\",\n  \"confidence\": 1\n}",
+      "input_tokens": 372,
+      "output_tokens": 49,
+      "seconds": 8.28618589999678
+    },
+    "wa_g_066": {
+      "text": "{\n  \"pid\": \"PRED_016\",\n  \"type\": null,\n  \"new_due_text\": null,\n  \"confidence\": 0.9\n}",
+      "input_tokens": 361,
+      "output_tokens": 38,
+      "seconds": 6.326180200005183
+    },
+    "wa_g_067": {
+      "text": "{\n  \"pid\": \"PRED_016\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"this weekend\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 358,
+      "output_tokens": 42,
+      "seconds": 6.3121626999927685
+    },
+    "wa_dm_050": {
+      "text": "{\n  \"pid\": \"PRED_013\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"Aur onboarding FAQ page main dekh leti hu aaj shaam tak.\",\n  \"confidence\": 1\n}",
+      "input_tokens": 359,
+      "output_tokens": 54,
+      "seconds": 7.786293800003477
+    },
+    "em_022": {
+      "text": "{\n  \"pid\": \"PRED_016\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 373,
+      "output_tokens": 40,
+      "seconds": 6.619052800000645
+    },
+    "wa_dm_058": {
+      "text": "{\n  \"pid\": \"PRED_007\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"2026-12-04T13:20:00+05:30\",\n  \"confidence\": 1\n}",
+      "input_tokens": 356,
+      "output_tokens": 62,
+      "seconds": 8.240039299998898
+    },
+    "wa_g_079": {
+      "text": "{\n  \"pid\": \"PRED_007\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"meera webhook endpoint issue resolved, will send live status update after checking\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 362,
+      "output_tokens": 54,
+      "seconds": 6.926869100003387
+    },
+    "wa_g_081": {
+      "text": "{\n  \"pid\": \"PRED_007\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Monday ko move kar dein?\",\n  \"confidence\": 1\n}",
+      "input_tokens": 372,
+      "output_tokens": 42,
+      "seconds": 6.119011999995564
+    },
+    "wa_g_083": {
+      "text": "{\n  \"pid\": \"PRED_007\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 363,
+      "output_tokens": 40,
+      "seconds": 5.8588990999996895
+    },
+    "wa_g_085": {
+      "text": "{\n  \"pid\": \"PRED_008\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"aaj, monday tak\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 362,
+      "output_tokens": 45,
+      "seconds": 7.185450699995272
+    },
+    "em_028": {
+      "text": "{\n  \"pid\": \"PRED_008\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 384,
+      "output_tokens": 41,
+      "seconds": 6.7359878999996
+    },
+    "wa_g_086": {
+      "text": "{\n  \"pid\": \"PRED_008\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"launch traffic optimization new due: Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 357,
+      "output_tokens": 47,
+      "seconds": 6.654478300013579
+    },
+    "em_029": {
+      "text": "{\n  \"pid\": \"PRED_008\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"next Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 373,
+      "output_tokens": 42,
+      "seconds": 6.757817399993655
+    },
+    "wa_g_089": {
+      "text": "{\n  \"pid\": \"PRED_019\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 367,
+      "output_tokens": 40,
+      "seconds": 7.01606590001029
+    },
+    "em_034": {
+      "text": "{\n  \"pid\": \"PRED_020\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Monday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 388,
+      "output_tokens": 41,
+      "seconds": 7.285099200002151
+    },
+    "em_035": {
+      "text": "{\n  \"pid\": \"PRED_020\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Tuesday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 366,
+      "output_tokens": 41,
+      "seconds": 6.141007700003684
+    },
+    "wa_g_092": {
+      "text": "{\n  \"pid\": \"PRED_020\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"post-launch retro notes circulate on Monday\",\n  \"confidence\": 1\n}",
+      "input_tokens": 354,
+      "output_tokens": 45,
+      "seconds": 6.600441200003843
+    },
+    "wa_dm_064": {
+      "text": "{\n  \"pid\": \"PRED_021\",\n  \"type\": \"kept\",\n  \"new_due_text\": \"by Tuesday EOD\",\n  \"confidence\": 1\n}",
+      "input_tokens": 340,
+      "output_tokens": 41,
+      "seconds": 6.560431799996877
+    }
+  }
+}

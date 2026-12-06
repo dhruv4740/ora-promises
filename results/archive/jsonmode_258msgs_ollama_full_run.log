@@ -1,0 +1,5 @@
+﻿
+| Backend | Ext P | Ext R | Ext F1 | Owner Acc | Due Acc | Tent F1 | Deleg F1 | Cancel F1 | Close Oracle F1 | Close E2E F1 | Med Lat (s) | p90 Lat (s) | Cost/1k ($) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ollama | 0.875 | 0.284 | 0.429 | 1.000 | 0.905 | 0.222 | 0.167 | 0.077 | 0.077 | 0.022 | 6.31 | 10.27 | $0.0000 |
+
