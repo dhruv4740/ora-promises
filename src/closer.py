@@ -6,7 +6,7 @@ from typing import Any
 
 from src.backends import Backend
 from src.dates import resolve_due
-from src.redact import redact_text, restore_obj
+from src.redact import pseudonymize_names, redact_text, restore_obj
 from src.schema import Closure, Message, Promise
 
 STOPWORDS = {
@@ -126,9 +126,15 @@ class Closer:
         self,
         backend: Backend,
         cache: dict[str, dict[str, Any]] | None = None,
+        participant_names: list[str] | None = None,
     ):
         self.backend = backend
         self.cache = cache if cache is not None else {}
+        self.participant_names = (
+            list(participant_names)
+            if participant_names is not None
+            else list(getattr(backend, "participant_names", []))
+        )
         # Called after every live model call so a killed run keeps its progress.
         self.after_call = None
         self.stats: dict[str, dict[str, Any]] = {}
@@ -174,21 +180,33 @@ class Closer:
             for p in shortlist
         ]
         cand_block = "\n".join(cand_lines)
+        sender_to_send = msg.sender
+        to_to_send = ", ".join(msg.to)
+        attachments_to_send = ", ".join(msg.attachments) if msg.attachments else "none"
         text_to_send = msg.text
         mapping: dict[str, str] = {}
-        if self.backend.redact:
-            combined = cand_block + "\n<<SPLIT>>\n" + text_to_send
-            redacted, mapping = redact_text(combined)
-            cand_block, text_to_send = redacted.split("\n<<SPLIT>>\n", 1)
+        if self.backend.redact or getattr(self.backend, "pseudonymize", False):
+            combined = "\n<<SPLIT>>\n".join(
+                [cand_block, sender_to_send, to_to_send, attachments_to_send, text_to_send]
+            )
+            if self.backend.redact:
+                combined, pii_map = redact_text(combined)
+                mapping.update(pii_map)
+            if getattr(self.backend, "pseudonymize", False) and self.participant_names:
+                combined, name_map = pseudonymize_names(combined, self.participant_names)
+                mapping.update(name_map)
+            cand_block, sender_to_send, to_to_send, attachments_to_send, text_to_send = combined.split(
+                "\n<<SPLIT>>\n", 4
+            )
 
         prompt = CLOSURE_PROMPT.format(
             candidates_block=cand_block,
             msg_id=msg.id,
             source=msg.source,
             ts=msg.ts,
-            sender=msg.sender,
-            to=", ".join(msg.to),
-            attachments=", ".join(msg.attachments) if msg.attachments else "none",
+            sender=sender_to_send,
+            to=to_to_send,
+            attachments=attachments_to_send,
             text=text_to_send,
         )
 

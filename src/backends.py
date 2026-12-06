@@ -1,6 +1,7 @@
 ﻿"""LLM backend wrappers for local Ollama and hosted Gemini."""
 
 import os
+import re
 import time
 from abc import ABC, abstractmethod
 
@@ -17,6 +18,7 @@ class Backend(ABC):
     is_hosted: bool = False
     # Privacy step: mask emails, phones and amounts before text leaves the laptop.
     redact: bool = False
+    pseudonymize: bool = False
 
     @abstractmethod
     def is_available(self) -> bool:
@@ -27,13 +29,25 @@ class Backend(ABC):
         """Run completion and return (text, input_tokens, output_tokens, seconds)."""
 
 
+def sanitize_ollama_backend_name(model: str) -> str:
+    """Turn an Ollama model name such as 'llama3.2:3b' into 'ollama_llama3_2_3b'."""
+    return "ollama_" + re.sub(r"[^A-Za-z0-9]", "_", model)
+
+
 class OllamaBackend(Backend):
     name = "ollama"
     is_hosted = False
 
-    def __init__(self, model: str | None = None, base_url: str = "http://localhost:11434"):
+    def __init__(
+        self,
+        model: str | None = None,
+        base_url: str = "http://localhost:11434",
+        name: str | None = None,
+    ):
         self.model = model or os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
         self.base_url = base_url.rstrip("/")
+        if name is not None:
+            self.name = name
 
     def is_available(self) -> bool:
         try:
@@ -72,7 +86,11 @@ class GeminiBackend(Backend):
 
     def __init__(self, model: str | None = None):
         self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-        self.api_key = os.environ.get("GEMINI_API_KEY", "")
+        # GEMINI_API_KEYS (comma separated) lets a run move to the next key when
+        # one hits its free tier daily cap. Falls back to GEMINI_API_KEY.
+        keys = os.environ.get("GEMINI_API_KEYS", "") or os.environ.get("GEMINI_API_KEY", "")
+        self.api_keys = [k.strip() for k in keys.split(",") if k.strip()]
+        self.api_key = self.api_keys[0] if self.api_keys else ""
         self._client = None
 
     def is_available(self) -> bool:
@@ -112,6 +130,11 @@ class GeminiBackend(Backend):
                 # 429 = rate limit, 500/503 = server busy: both are worth a retry.
                 daily = "perday" in text.lower() or "per day" in text.lower()
                 retryable = ("429" in text and not daily) or "503" in text or "500" in text
+                if daily and self.api_keys.index(self.api_key) + 1 < len(self.api_keys):
+                    self.api_key = self.api_keys[self.api_keys.index(self.api_key) + 1]
+                    self._client = None
+                    client = self._get_client()
+                    continue
                 if not retryable or attempt == 5:
                     raise
                 time.sleep(20 * (attempt + 1))
@@ -145,3 +168,15 @@ class GeminiNoRedactBackend(GeminiBackend):
 
     name = "gemini_noredact"
     redact = False
+
+
+class GeminiPseudoBackend(GeminiBackend):
+    """Gemini with PII redaction plus participant name pseudonymization."""
+
+    name = "gemini_pseudo"
+    redact = True
+    pseudonymize = True
+
+    def __init__(self, model: str | None = None, participant_names: list[str] | None = None):
+        super().__init__(model=model)
+        self.participant_names = list(participant_names or [])

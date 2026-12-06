@@ -16,17 +16,18 @@ Example: "I will send the pitch deck tonight." / "kl subah tk bhej dunga" (Owner
 
 ## 3. Promise Kinds
 * **firm**: Clear commitment with no hedge, including future suffixes (`karunga`, `bhej dungi`), immediate/vector forms (`kar deta hu`, `bhejta hu`, `kr lungi`), assurances (`pakka`, `ho jayega`), and email acceptances (`Noted, will revert by EOD`, `Sure, will do`).
-* **tentative**: Hedged commitment with lower certainty: `"I'll try"`, `"shayad"`, `"koshish karunga"`, `"dekhte hain"`, or `"dekh leta hu"` / `"dekh lungi"` used as an uncertain check rather than a firm deliverable.
+* **tentative**: Hedged commitment with lower certainty (`"I'll try"`, `"shayad"`, `"koshish karunga"`, `"dekhte hain"`, or `"dekh leta hu"` / `"dekh lungi"` as an uncertain check), or a conditional promise (`"agar Meera sign-off de toh..."`, `"if your team clears..."`).
 * **delegated**: Speaker commits another named person (`"Rohan will upload"`, `"Rohan bhej dega"`, `"main Neha se bolta hoon"`). Set `owner` to the person doing the task.
 
 ## 4. What Is Not a Promise
 * **No owner**: Unassigned suggestions (`"Someone should clean the logs"`, `"koi dekh lena"`).
 * **Requests & questions**: Asking someone else to act (`"Can you share the API keys?"`, `"deploy ho jayega aaj?"`). A direct reply committing to do it IS a promise.
-* **Sarcasm & jokes**: Insincere statements marked by tone, exaggeration, or emojis (`"Haan haan, I'll rewrite the backend before lunch 🙄"`, `"ho gaya bas"`).
+* **Sarcasm & jokes**: Insincere statements marked by tone, exaggeration, or emojis (`"Haan haan, I'll rewrite the backend before lunch 🙄"`, `"zaroor, sunday raat ko poora billing engine scratch se likh dunga"`). Dry/deadpan sarcasm without emojis is still not a promise.
+* **Refusals & declines**: Explicit inability or refusal to take on a task (`"is week main nahi kar paunga"`, `"I can't take this one"`).
 * **Past updates & noise**: Completed work (`"Fixed the login bug"`), status-only replies (`"working on it"`), `<Media omitted>`, deleted/forwarded notices, and terse/emoji-only replies (`"ok"`, `"k"`, `"👍"`).
 
 ## 5. Due Time Rules (IST +05:30)
-Resolve from the message timestamp. If an explicit clock time is attached (`"kl 4pm"`, `"kal 11am"`), use that date with that time. Otherwise:
+Resolve from the message timestamp. If no deadline is stated, set `due_text` and `due` to `null`—never guess or invent a due date. Ignore time phrases that refer to past events or background context rather than the action's deadline (e.g., `"kal call mein jo points aaye the, main rollout notes bhej dunga"` -> `due_text: null`, `due: null`). If an explicit clock time is attached (`"kl 4pm"`, `"kal 11am"`), use that date with that time. Otherwise:
 * **aaj / aj / today / aaj raat / aj raat / tonight / tonite / आज / आज रात**: Same calendar day at 23:59.
 * **kal / kl / tmrw / tomorrow / कल**: Next calendar day at 23:59.
 * **kal subah / kl subah / कल सुबह / कल सुबह तक**: Next calendar day at 12:00.
@@ -45,7 +46,8 @@ Link a later message (from any source or thread) to an earlier open promise:
 * **cancelled**: Commitment dropped (`"Scrap that"`, `"rehne de"`, `"chhod do"`, `"zarurat nahi"`).
 * **moved**: New deadline proposed and accepted, or announced/corrected by the owner (`"Can I send it Monday instead?"` -> `"Works for me"` or `"👍"`). Set `new_due` to the resolved new time.
 
-## 7. Multiple Promises, Bursts, and Ties
+## 7. Multiple Promises & Closures, Bursts, and Ties
 * **Two promises in one message**: One promise entry per distinct action, each with its own `source_span`.
+* **One message closing two promises**: Emit one closure entry per resolved promise, each referencing the same `msg_id`.
 * **Message bursts**: When a speaker splits one thought across 2–4 consecutive messages, label the promise on the message containing the commitment words and resolve `due` from that message's timestamp.
 * **Ties**: Link a closing message to the earliest matching open promise; ignore in-progress updates (`"checking"`, `"working on it"`).
