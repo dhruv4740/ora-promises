@@ -265,3 +265,73 @@ def test_local_sweep_subset_ids(tmp_path):
     known = {m.id for m in R.load_messages(R.DATA_DIR / "messages.jsonl")}
     shipped = mod.read_ids(R.DATA_DIR / "hard_subset_40.txt")
     assert len(shipped) == 40 and len(set(shipped)) == 40 and set(shipped) <= known
+
+
+def test_ollama_decide_specs():
+    b = make_backend("ollama_decide")
+    assert b.name == "ollama_decide" and b.few_shot is True and b.decide is True
+    d = make_backend("ollama_decide:qwen3.5:2b")
+    assert d.name == "ollama_decide_qwen3_5_2b" and d.model == "qwen3.5:2b"
+    assert d.few_shot is True and d.decide is True
+    assert make_backend("ollama_fewshot").decide is False
+
+
+def _decide_msg():
+    from src.schema import Message
+
+    return Message(
+        id="t1", source="whatsapp_dm", thread="t", ts="2026-12-01T10:00:00+05:30",
+        sender="Kabir", to=["Tara"], text="kl tak deck bhej dunga",
+    )
+
+
+class _FakeBackend:
+    name, is_hosted, redact, pseudonymize, few_shot, decide = "fake", False, False, False, True, True
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.calls = []
+
+    def complete(self, prompt, json_schema=None):
+        self.calls.append((prompt, json_schema))
+        return self.replies.pop(0), 10, 5, 1.0
+
+
+def test_decide_prompt_only_swaps_examples_and_return_block():
+    from src.extractors.llm import (
+        DECIDE_EXAMPLES, DECIDE_RETURN, FEW_SHOT_EXAMPLES, RETURN_BLOCK, LLMExtractor,
+    )
+
+    fewshot = _FakeBackend([])
+    fewshot.decide = False
+    base, _ = LLMExtractor(fewshot)._build_prompt(_decide_msg(), [])
+    decide, _ = LLMExtractor(_FakeBackend([]))._build_prompt(_decide_msg(), [])
+    assert FEW_SHOT_EXAMPLES in base and RETURN_BLOCK in base
+    assert FEW_SHOT_EXAMPLES not in decide and RETURN_BLOCK not in decide
+    assert decide.replace(DECIDE_EXAMPLES, FEW_SHOT_EXAMPLES).replace(DECIDE_RETURN, RETURN_BLOCK) == base
+
+
+def test_parse_decide():
+    from src.extractors.llm import _parse_decide
+
+    item = {"owner": "Kabir", "action": "send the deck"}
+    assert _parse_decide('{"category": "firm", "promises": [{"owner": "Kabir", "action": "send the deck"}]}') == ("firm", [item])
+    assert _parse_decide('{"category": "sarcasm", "promises": [{"owner": "Kabir", "action": "x"}]}') == ("sarcasm", [])
+    assert _parse_decide("not json") == (None, [])
+    assert _parse_decide('{"category": "firm", "promises": "x"}') == ("firm", [])
+
+
+def test_decide_retries_once_when_category_is_promise_but_list_is_empty():
+    from src.extractors.llm import DECIDE_RETRY_SCHEMA, DECIDE_SCHEMA, LLMExtractor
+
+    full = ('{"category": "firm", "promises": [{"source_span": "kl tak deck bhej dunga", "owner": "Kabir", '
+            '"counterparty": "Tara", "action": "send the deck", "due_text": "kl tak", "kind": "firm", "confidence": 0.9}]}')
+    backend = _FakeBackend(['{"category": "firm", "promises": []}', full])
+    cache = {}
+    got = LLMExtractor(backend, cache=cache).extract(_decide_msg(), [])
+    assert [c[1] for c in backend.calls] == [DECIDE_SCHEMA, DECIDE_RETRY_SCHEMA]
+    assert len(got) == 1 and got[0].owner == "Kabir" and got[0].due_text == "kl tak"
+    assert cache["t1"]["first_text"] == '{"category": "firm", "promises": []}'
+    assert (cache["t1"]["input_tokens"], cache["t1"]["output_tokens"], cache["t1"]["seconds"]) == (20, 10, 2.0)
+    no_retry = _FakeBackend(['{"category": "request", "promises": []}'])
+    assert LLMExtractor(no_retry).extract(_decide_msg(), []) == [] and len(no_retry.calls) == 1

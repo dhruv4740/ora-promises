@@ -86,6 +86,78 @@ EXTRACTION_SCHEMA: dict[str, Any] = {
 }
 
 
+# "Decide first" variant for small local models (ollama_decide specs). With the array schema
+# above, every promise the local models missed was an empty answer, so this variant asks for the
+# message's category before the list. It is built by replacing text in the shared prompt, so the
+# zero shot and few shot prompts stay byte identical to the measured runs.
+RETURN_BLOCK = """Return ONLY a JSON array of objects with keys:
+"owner", "counterparty", "action", "due_text", "source_span", "kind", "confidence"
+Return [] if there is no promise."""
+DECIDE_RETURN = """Answer with a JSON object. First set "category" for the target message:
+"firm", "tentative" or "delegated" if it contains a promise as defined above; otherwise "request", "sarcasm", "someone_should", "past_update" or "no_commitment".
+Then "promises": one object per promise (keys "source_span", "owner", "counterparty", "action", "due_text", "kind", "confidence"), or [] when the category is not firm, tentative or delegated."""
+DECIDE_EXAMPLES = """Examples (sender: target message -> output):
+Kabir: "I'll push the hotfix tonight" -> {"category": "firm", "promises": [{"source_span": "I'll push the hotfix tonight", "owner": "Kabir", "counterparty": "group", "action": "push the hotfix", "due_text": "tonight", "kind": "firm", "confidence": 0.95}]}
+Ananya to Tara: "kl subah tak invoice bhej dungi" -> {"category": "firm", "promises": [{"source_span": "kl subah tak invoice bhej dungi", "owner": "Ananya", "counterparty": "Tara", "action": "send the invoice", "due_text": "kl subah tak", "kind": "firm", "confidence": 0.9}]}
+Tara: "main Ishaan ko bolti hu, woh logs check kr lega" -> {"category": "delegated", "promises": [{"source_span": "woh logs check kr lega", "owner": "Ishaan", "counterparty": "group", "action": "check the logs", "due_text": null, "kind": "delegated", "confidence": 0.85}]}
+Ishaan: "try karta hu aaj raat tak, pakka nahi" -> {"category": "tentative", "promises": [{"source_span": "try karta hu aaj raat tak", "owner": "Ishaan", "counterparty": "group", "action": "try to finish it", "due_text": "aaj raat tak", "kind": "tentative", "confidence": 0.7}]}
+Kabir: "someone should update the wiki" -> {"category": "someone_should", "promises": []}
+Ananya: "contract kal hi bhej diya tha" -> {"category": "past_update", "promises": []}
+Tara: "can you share the logs?" -> {"category": "request", "promises": []}
+Ishaan: "haan bilkul, poora app ek raat mein rewrite kar dunga, aur kuch?" -> {"category": "sarcasm", "promises": []}
+
+"""
+POSITIVE_CATEGORIES = ["firm", "tentative", "delegated"]
+_DECIDE_ITEM: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "source_span": {"type": "string"},
+        "owner": {"type": "string"},
+        "counterparty": {"type": "string"},
+        "action": {"type": "string"},
+        "due_text": {"type": ["string", "null"]},
+        "kind": {"type": "string", "enum": POSITIVE_CATEGORIES},
+        "confidence": {"type": "number"},
+    },
+    "required": ["source_span", "owner", "counterparty", "action", "due_text", "kind", "confidence"],
+}
+DECIDE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "category": {
+            "type": "string",
+            "enum": POSITIVE_CATEGORIES + ["request", "sarcasm", "someone_should", "past_update", "no_commitment"],
+        },
+        "promises": {"type": "array", "items": _DECIDE_ITEM},
+    },
+    "required": ["category", "promises"],
+}
+# Asked once more when the category says promise but the list came back empty.
+DECIDE_RETRY_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "category": {"type": "string", "enum": POSITIVE_CATEGORIES},
+        "promises": {"type": "array", "items": _DECIDE_ITEM, "minItems": 1},
+    },
+    "required": ["category", "promises"],
+}
+
+
+def _parse_decide(raw_text: str) -> tuple[str | None, list[dict[str, Any]]]:
+    """Return (category, promise dicts); the list is empty unless the category is a promise kind."""
+    try:
+        parsed = json.loads(raw_text.strip() or "{}")
+    except json.JSONDecodeError:
+        return None, []
+    if not isinstance(parsed, dict):
+        return None, []
+    category = parsed.get("category")
+    items = parsed.get("promises")
+    if category not in POSITIVE_CATEGORIES or not isinstance(items, list):
+        return category if isinstance(category, str) else None, []
+    return category, [item for item in items if isinstance(item, dict)]
+
+
 def _parse_json_list(raw_text: str) -> list[dict[str, Any]]:
     """Parse model output into a list of promise dicts, tolerating wrappers or code fences."""
     text = raw_text.strip()
@@ -187,10 +259,23 @@ class LLMExtractor(Extractor):
         )
         if getattr(self.backend, "few_shot", False):
             prompt = prompt.replace("Thread history (oldest to newest):", FEW_SHOT_EXAMPLES + "Thread history (oldest to newest):", 1)
+        if getattr(self.backend, "decide", False):
+            prompt = prompt.replace(FEW_SHOT_EXAMPLES, DECIDE_EXAMPLES, 1).replace(RETURN_BLOCK, DECIDE_RETURN, 1)
         return prompt, mapping
+
+    def _complete_decide(self, prompt: str) -> tuple[str, int, int, float, str | None]:
+        """Category first call, plus one retry when the category is a promise but the list is empty."""
+        raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=DECIDE_SCHEMA)
+        category, items = _parse_decide(raw_text)
+        if category in POSITIVE_CATEGORIES and not items:
+            first = raw_text
+            raw_text, in2, out2, secs2 = self.backend.complete(prompt, json_schema=DECIDE_RETRY_SCHEMA)
+            return raw_text, in_tok + in2, out_tok + out2, secs + secs2, first
+        return raw_text, in_tok, out_tok, secs, None
 
     def extract(self, msg: Message, history: list[Message]) -> list[Promise]:
         prompt, mapping = self._build_prompt(msg, history)
+        decide = getattr(self.backend, "decide", False)
 
         if msg.id in self.cache:
             entry = self.cache[msg.id]
@@ -199,13 +284,19 @@ class LLMExtractor(Extractor):
             out_tok = int(entry.get("output_tokens", 0))
             secs = float(entry.get("seconds", 0.0))
         else:
-            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=EXTRACTION_SCHEMA)
+            first_text = None
+            if decide:
+                raw_text, in_tok, out_tok, secs, first_text = self._complete_decide(prompt)
+            else:
+                raw_text, in_tok, out_tok, secs = self.backend.complete(prompt, json_schema=EXTRACTION_SCHEMA)
             self.cache[msg.id] = {
                 "text": raw_text,
                 "input_tokens": in_tok,
                 "output_tokens": out_tok,
                 "seconds": secs,
             }
+            if first_text is not None:
+                self.cache[msg.id]["first_text"] = first_text
             if self.after_call:
                 self.after_call()
 
@@ -215,7 +306,7 @@ class LLMExtractor(Extractor):
             "seconds": secs,
         }
 
-        items = _parse_json_list(raw_text)
+        items = _parse_decide(raw_text)[1] if decide else _parse_json_list(raw_text)
         if mapping:
             items = restore_obj(items, mapping)
 
