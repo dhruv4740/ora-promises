@@ -4,7 +4,7 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
 
 ## How to Run
 
-1. Install Python dependencies:
+1. Install Python dependencies (Python 3.10 or newer; tested on 3.11.9):
    ```powershell
    pip install -r requirements.txt
    ```
@@ -80,7 +80,7 @@ Additional breakdowns:
 * Reported API cost uses the paid list price ($0.30 input, $2.50 output per million tokens for `gemini-3.5-flash-lite`, checked 6 Dec 2026), while the actual evaluation ran on the free tier and cost $0.
 * Local latency was measured on one 16 GB RAM laptop CPU with no GPU. The `qwen2.5:3b` runs predate the 512 output token cap in `src/backends.py`; their longest answer was 165 tokens, so the cap does not change them.
 * The closer returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107`, `wa_dm_072`).
-* `qwen2.5:3b` has 3.09B parameters (2.77B without embeddings, per its model card), at the 3B limit in the brief; `qwen3.5:2b` (1.9B, Apache 2.0) is below it and reaches extraction F1 0.783 with the category first prompt ([local_sweep.md](results/local_sweep.md)). `qwen2.5:3b` is licensed under the Qwen Research License (research and evaluation use only, not commercial shipping).
+* `qwen2.5:3b` has 3.09B parameters (2.77B without embeddings, per its model card), slightly above a strict reading of the brief's 3B limit; `qwen3.5:2b` (1.9B language model plus a 0.33B vision encoder, Apache 2.0) is within it and reaches extraction F1 0.783 with the category first prompt ([local_sweep.md](results/local_sweep.md)). `qwen2.5:3b` is licensed under the Qwen Research License (research and evaluation use only, not commercial shipping).
 * Shortlist recall is 49 / 53 (0.924), missing 4 closures (`call_041`, `wa_dm_051`, `wa_g_073`, `wa_g_084`) where the closing message uses different words and often a different speaker from the original promise.
 * `src/dates.py` returns `None` when trailing modifiers remain on an otherwise valid phrase (such as `"in 1 hour right after this call"` and `"kal 3pm se pehle"`), and the closer's shortlist (`shortlist_promises` in `src/closer.py`) still reads keywords as `[a-z0-9]+`, so a Devanagari closing message reaches a promise only when its sender owns that promise or the two share Latin words. The scorer's `tokenize()` in `src/evaluate.py` had the same ASCII limit until 7 Dec; fixing it moved `ollama_fewshot` extraction F1 from 0.685 to 0.698 and changed no other backend.
 * Gemini at temperature 0 is not repeatable: on the 251 prompts that were identical in the `gemini` and `gemini_noredact` runs, 12 messages scored differently ([masking_noise.md](results/masking_noise.md)).
