@@ -2,6 +2,8 @@
 
 `gemini` masks emails, phones and amounts; `gemini_noredact` does not. Both ran `gemini-3.5-flash-lite` at temperature 0. A prompt counts as changed when masking altered the message or any of its 6 context messages. A scored outcome is the message's (TP, FP, FN) counts.
 
+Extraction F1: `gemini` 0.885, `gemini_noredact` 0.886. Paired bootstrap difference (`gemini` minus `gemini_noredact`, 1000 rounds, seed 7): -0.002 [-0.04, +0.03].
+
 | Prompts | Messages | Raw output differs | Scored outcome differs |
 | --- | --- | --- | --- |
 | identical in both runs | 251 | 75 | 12 |

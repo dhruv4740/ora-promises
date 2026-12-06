@@ -21,6 +21,7 @@ import run_eval as R  # noqa: E402
 from src.evaluate import extract_bootstrap_counts  # noqa: E402
 from src.extractors.llm import LLMExtractor  # noqa: E402
 from src.redact import collect_participant_names  # noqa: E402
+from src.stats import f1_from_counts, paired_bootstrap_diff  # noqa: E402
 
 BACKENDS = ["gemini", "gemini_noredact"]
 
@@ -53,12 +54,17 @@ def main() -> None:
     a, b = BACKENDS
     same = [mid for mid in ids if prompts[a][mid] == prompts[b][mid]]
     changed = [mid for mid in ids if prompts[a][mid] != prompts[b][mid]]
+    f1 = {k: f1_from_counts(*(sum(c[i] for c in counts[k].values()) for i in range(3))) for k in BACKENDS}
+    d = paired_bootstrap_diff(ids, counts[a], counts[b], rounds=1000, seed=7)
     lines = [
         "# Masking cost versus rerun noise (extraction)",
         "",
         f"`{a}` masks emails, phones and amounts; `{b}` does not. Both ran `gemini-3.5-flash-lite` "
         "at temperature 0. A prompt counts as changed when masking altered the message or any of "
         "its 6 context messages. A scored outcome is the message's (TP, FP, FN) counts.",
+        "",
+        f"Extraction F1: `{a}` {f1[a]:.3f}, `{b}` {f1[b]:.3f}. Paired bootstrap difference "
+        f"(`{a}` minus `{b}`, 1000 rounds, seed 7): {d['mean_diff']:+.3f} [{d['low']:+.2f}, {d['high']:+.2f}].",
         "",
         "| Prompts | Messages | Raw output differs | Scored outcome differs |",
         "| --- | --- | --- | --- |",
