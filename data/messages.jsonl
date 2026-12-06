@@ -7,7 +7,7 @@
 {"id": "wa_g_007", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T09:24:00+05:30", "sender": "Priya", "to": ["group"], "text": "👍", "attachments": []}
 {"id": "wa_g_008", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T09:25:00+05:30", "sender": "Priya", "to": ["Arjun"], "text": "Arjun, OAuth redirect bug fix kar de pls aaj?", "attachments": []}
 {"id": "wa_g_009", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T09:27:00+05:30", "sender": "Arjun", "to": ["Priya"], "text": "sure, ill fix the oauth redirect bug by EOD", "attachments": []}
-{"id": "wa_g_010", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T10:05:00+05:30", "sender": "Neha", "to": ["group"], "text": "Onboarding UI mockups are almost ready. I will share the Figma link by aj raat.", "attachments": []}
+{"id": "wa_g_010", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T10:05:00+05:30", "sender": "Neha", "to": ["group"], "text": "Onboarding UI mockups are almost ready. I will share the Figma link by tonight.", "attachments": []}
 {"id": "wa_g_011", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T10:12:00+05:30", "sender": "Rohan", "to": ["group"], "text": "bhai client onboarding sheet ka kya scene h", "attachments": []}
 {"id": "wa_g_012", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T10:14:00+05:30", "sender": "Yash", "to": ["group"], "text": "rohan", "attachments": []}
 {"id": "wa_g_013", "source": "whatsapp_group", "thread": "launch_group", "ts": "2026-11-30T10:15:00+05:30", "sender": "Yash", "to": ["group"], "text": "rohan kl onboarding checklist meera ko bhej dega", "attachments": []}
@@ -236,7 +236,7 @@
 {"id": "call_038", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:04:44+05:30", "sender": "Rohan", "to": ["group"], "text": "Toh legal pe wapas, main aaj EOD tak updated NDA PDF Meera ko bhej dunga.", "attachments": []}
 {"id": "call_039", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:04:52+05:30", "sender": "Yash", "to": ["group"], "text": "Wait, legal ne toh bola tha clause 4 tweak kr rahe h?", "attachments": []}
 {"id": "call_040", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:00+05:30", "sender": "Rohan", "to": ["group"], "text": "Oh right haan, ek din aur manga unhone. Can I send the NDA PDF tomorrow instead?", "attachments": []}
-{"id": "call_041", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:08+05:30", "sender": "Yash", "to": ["group"], "text": "Haan chalega, tomorrow ko push kr de Thursday pe.", "attachments": []}
+{"id": "call_041", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:08+05:30", "sender": "Yash", "to": ["group"], "text": "Haan chalega, Thursday ko bhej dena.", "attachments": []}
 {"id": "call_042", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:15+05:30", "sender": "Rohan", "to": ["group"], "text": "Got it bhai, Thursday ko bhejta hu.", "attachments": []}
 {"id": "call_043", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:23+05:30", "sender": "Neha", "to": ["group"], "text": "Um, one more item regarding dashboard empty states.", "attachments": []}
 {"id": "call_044", "source": "call", "thread": "standup_call", "ts": "2026-12-02T10:05:31+05:30", "sender": "Neha", "to": ["group"], "text": "Some screens still display lorem ipsum text.", "attachments": []}

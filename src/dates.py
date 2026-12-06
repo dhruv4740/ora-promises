@@ -107,9 +107,19 @@ def resolve_due(due_text: str | None, message_time: str | datetime) -> str | Non
     rest_no_eod = re.sub(r"\b(?:eod|eow)\b|\bend of (?:the )?(?:day|week)\b", "", rest).strip()
     rest_no_eod = re.sub(r"\s+(?:tak|tk|ko|तक|को)$", "", rest_no_eod).strip()
 
+    has_subah = bool(re.search(r"\bsubah\b", rest_no_eod)) or ("सुबह" in rest_no_eod)
+    has_shaam = bool(re.search(r"\b(?:shaam|sham)\b", rest_no_eod)) or ("शाम" in rest_no_eod)
+
     default_time = explicit_time
     if default_time is None:
-        default_time = time(18, 0) if (has_eod or has_eow) else time(23, 59)
+        if has_eod or has_eow:
+            default_time = time(18, 0)
+        elif has_subah:
+            default_time = time(12, 0)
+        elif has_shaam:
+            default_time = time(19, 0)
+        else:
+            default_time = time(23, 59)
 
     msg_date = msg_dt.date()
     start_of_this_week = msg_date - timedelta(days=msg_dt.weekday())
