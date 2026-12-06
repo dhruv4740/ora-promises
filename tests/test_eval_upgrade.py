@@ -1,0 +1,198 @@
+"""Unit tests for the upgraded evaluation pipeline, gate, stats, and backends."""
+
+from run_eval import make_backend
+from src.backends import sanitize_ollama_backend_name
+from src.evaluate import (
+    compute_confidence_thresholds,
+    compute_cost_per_1000,
+    compute_hard_negatives,
+    compute_per_source_metrics,
+    evaluate_run,
+    match_promises,
+)
+from src.gate import might_contain_promise
+from src.redact import pseudonymize_names, restore_obj, restore_text
+from src.schema import Promise
+from src.stats import bootstrap_f1_ci, paired_bootstrap_diff
+
+
+def test_match_without_owner_and_strict_f1():
+    gold = [
+        Promise(
+            pid="P01",
+            msg_id="wa_g_006",
+            owner="Yash",
+            counterparty="group",
+            action="send updated pitch deck",
+            due="2026-11-30T23:59:00+05:30",
+            due_text="tonite",
+            source_span="updated pitch deck tonite bhej dunga",
+            kind="firm",
+        )
+    ]
+    pred = [
+        Promise(
+            pid="PRED_001",
+            msg_id="wa_g_006",
+            owner="Priya",
+            counterparty="Team",
+            action="send updated pitch deck",
+            due="2026-11-30T23:59:00+05:30",
+            due_text="tonite",
+            source_span="updated pitch deck tonite bhej dunga",
+            kind="firm",
+            confidence=0.95,
+        )
+    ]
+
+    matched, fps, fns = match_promises(pred, gold)
+    assert len(matched) == 1
+    assert len(fps) == 0
+    assert len(fns) == 0
+
+    metrics, _ = evaluate_run(
+        backend_name="gemini",
+        num_messages=1,
+        pred_promises=pred,
+        gold_promises=gold,
+        pred_closures_oracle=[],
+        pred_closures_e2e=[],
+        gold_closures=[],
+        extract_stats={"wa_g_006": {"input_tokens": 100, "output_tokens": 20, "seconds": 0.5}},
+    )
+    ext = metrics["extraction"]
+    assert ext["f1"] == 1.0
+    assert ext["strict_f1"] == 0.0
+    assert ext["owner_accuracy"] == 0.0
+    assert ext["counterparty_accuracy"] == 1.0
+    assert ext["due_accuracy"] == 1.0
+    assert ext["kind_accuracy"] == 1.0
+
+
+def test_bootstrap_deterministic_with_seed():
+    msg_ids = ["m1", "m2", "m3", "m4", "m5"]
+    counts_a = {
+        "m1": (1, 0, 0),
+        "m2": (0, 1, 0),
+        "m3": (0, 0, 1),
+        "m4": (1, 0, 0),
+        "m5": (0, 0, 0),
+    }
+    counts_b = {
+        "m1": (0, 0, 1),
+        "m2": (0, 1, 0),
+        "m3": (0, 0, 1),
+        "m4": (1, 0, 0),
+        "m5": (0, 0, 0),
+    }
+
+    ci1 = bootstrap_f1_ci(msg_ids, counts_a, rounds=1000, seed=7)
+    ci2 = bootstrap_f1_ci(msg_ids, counts_a, rounds=1000, seed=7)
+    assert ci1 == ci2
+    assert 0.0 <= ci1["low"] <= ci1["mean"] <= ci1["high"] <= 1.0
+
+    diff1 = paired_bootstrap_diff(msg_ids, counts_a, counts_b, rounds=1000, seed=7)
+    diff2 = paired_bootstrap_diff(msg_ids, counts_a, counts_b, rounds=1000, seed=7)
+    assert diff1 == diff2
+    assert diff1["mean_diff"] > 0.0
+
+
+def test_gate_flags_and_skips():
+    assert might_contain_promise("kal bhej dunga") is True
+    assert might_contain_promise("will send by EOD") is True
+    assert might_contain_promise("कल सुबह तक कर दूंगा") is True
+    assert might_contain_promise("ok 👍") is False
+
+
+def test_pseudonymize_names_round_trip():
+    names = ["Yash", "Priya", "Arjun"]
+    sample = "Yash told Priya that Arjun will send the file, and Priya agreed."
+    masked, mapping = pseudonymize_names(sample, names)
+
+    assert "Yash" not in masked
+    assert "Priya" not in masked
+    assert "Arjun" not in masked
+    assert "PERSON_1" in masked
+    assert "PERSON_2" in masked
+    assert "PERSON_3" in masked
+    assert restore_text(masked, mapping) == sample
+    assert restore_obj([{"owner": "PERSON_1", "counterparty": "PERSON_2"}], mapping) == [
+        {"owner": "Yash", "counterparty": "Priya"}
+    ]
+
+    # Whole-word and case-insensitive check
+    whole_word_masked, _ = pseudonymize_names("Priyanka and priya talked", ["Priya"])
+    assert whole_word_masked == "Priyanka and PERSON_1 talked"
+
+    # Longer placeholder must restore before prefix placeholder
+    assert restore_text("PERSON_10 and PERSON_1", {"PERSON_1": "Yash", "PERSON_10": "Meera"}) == (
+        "Meera and Yash"
+    )
+
+
+def test_ollama_model_name_sanitising():
+    assert sanitize_ollama_backend_name("llama3.2:3b") == "ollama_llama3_2_3b"
+    backend = make_backend("ollama:llama3.2:3b")
+    assert backend.name == "ollama_llama3_2_3b"
+    assert backend.model == "llama3.2:3b"
+    assert compute_cost_per_1000(backend.name, 10000, 5000, 100) == 0.0
+
+
+def test_hard_negatives_per_source_and_confidence_thresholds():
+    gold = [
+        Promise(
+            pid="P1",
+            msg_id="m1",
+            owner="Yash",
+            counterparty="Priya",
+            action="send deck",
+            due=None,
+            due_text=None,
+            source_span="will send deck",
+        )
+    ]
+    preds = [
+        Promise(
+            pid="PRED_1",
+            msg_id="m1",
+            owner="Yash",
+            counterparty="Priya",
+            action="send deck",
+            due=None,
+            due_text=None,
+            source_span="will send deck",
+            confidence=0.8,
+        ),
+        Promise(
+            pid="PRED_2",
+            msg_id="m2",
+            owner="Arjun",
+            counterparty="group",
+            action="rewrite backend",
+            due=None,
+            due_text=None,
+            source_span="rewrite backend",
+            confidence=0.4,
+        ),
+    ]
+    matched, fps, fns = match_promises(preds, gold)
+    per_src = compute_per_source_metrics(
+        matched,
+        fps,
+        fns,
+        {"m1": "email", "m2": "whatsapp_group"},
+    )
+    assert per_src["email"]["f1"] == 1.0
+    assert per_src["whatsapp_group"]["fp"] == 1
+
+    hn = compute_hard_negatives(
+        preds,
+        [{"msg_id": "m2", "category": "sarcasm"}, {"msg_id": "m3"}],
+    )
+    assert hn["sarcasm"] == {"total": 1, "false_alarms": 1}
+    assert hn["other"] == {"total": 1, "false_alarms": 0}
+
+    thresh = compute_confidence_thresholds(preds, gold)
+    assert thresh["0.5"]["f1"] == 1.0
+    assert thresh["0.7"]["f1"] == 1.0
+    assert thresh["0.9"]["f1"] == 0.0

@@ -1,4 +1,4 @@
-"""Privacy redaction step for hosted backends: redact PII/amounts and restore after."""
+"""Privacy redaction and name pseudonymization for hosted backends."""
 
 import re
 from typing import Any
@@ -11,6 +11,8 @@ AMOUNT_RE = re.compile(
     r"(?:(?:Rs\.?|INR|USD|EUR)\s*|₹|\$)\d[\d,]*(?:\.\d{1,2})?",
     re.IGNORECASE,
 )
+
+NON_PERSON_RECIPIENTS = {"group", "team", "all", "everyone", "guys"}
 
 
 def redact_text(text: str) -> tuple[str, dict[str, str]]:
@@ -40,14 +42,67 @@ def redact_text(text: str) -> tuple[str, dict[str, str]]:
     return redacted, mapping
 
 
+def collect_participant_names(messages: list[Any]) -> list[str]:
+    """Collect unique participant names from senders and recipients (excluding group aliases)."""
+    names: list[str] = []
+    seen: set[str] = set()
+    for msg in messages:
+        for raw in (msg.sender, *msg.to):
+            name = str(raw or "").strip()
+            low = name.lower()
+            if not name or low in NON_PERSON_RECIPIENTS or low in seen:
+                continue
+            seen.add(low)
+            names.append(name)
+    return names
+
+
+def pseudonymize_names(
+    text: str,
+    names: list[str] | set[str] | tuple[str, ...],
+) -> tuple[str, dict[str, str]]:
+    """Replace participant names (whole word, case insensitive) with PERSON_1, PERSON_2, ...
+
+    Returns (pseudonymized_text, placeholder_to_canonical_name_mapping).
+    """
+    if not text or not names:
+        return text, {}
+
+    canonical_by_low: dict[str, str] = {}
+    for raw in names:
+        clean = str(raw or "").strip()
+        if not clean:
+            continue
+        canonical_by_low.setdefault(clean.lower(), clean)
+
+    if not canonical_by_low:
+        return text, {}
+
+    ordered = sorted(canonical_by_low.values(), key=len, reverse=True)
+    name_re = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in ordered) + r")\b", re.IGNORECASE)
+
+    placeholder_by_low: dict[str, str] = {}
+    mapping: dict[str, str] = {}
+
+    def _sub(match: re.Match[str]) -> str:
+        low = match.group(0).lower()
+        if low in placeholder_by_low:
+            return placeholder_by_low[low]
+        placeholder = f"PERSON_{len(placeholder_by_low) + 1}"
+        placeholder_by_low[low] = placeholder
+        mapping[placeholder] = canonical_by_low[low]
+        return placeholder
+
+    return name_re.sub(_sub, text), mapping
+
+
 def restore_text(text: str, mapping: dict[str, str]) -> str:
-    """Restore redacted placeholders back to their original values."""
+    """Restore redacted or pseudonymized placeholders back to their original values."""
     if not text or not mapping:
         return text
-    restored = text
-    for placeholder, original in mapping.items():
-        restored = restored.replace(placeholder, original)
-    return restored
+    # Sort longest placeholder first so PERSON_10 is restored before PERSON_1.
+    pattern = re.compile("|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True)))
+    return pattern.sub(lambda m: mapping[m.group(0)], text)
 
 
 def restore_obj(obj: Any, mapping: dict[str, str]) -> Any:

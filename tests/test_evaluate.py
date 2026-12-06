@@ -176,7 +176,7 @@ def test_dataset_and_labels_integrity():
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
     promises = labels["promises"]
     closures = labels["closures"]
-    assert 70 <= len(promises) <= 80
+    assert len(promises) >= 90  # v2.1: 94 promises after the extension
 
     prom_by_pid = {p["pid"]: p for p in promises}
     for p in promises:
