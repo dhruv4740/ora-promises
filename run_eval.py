@@ -2,6 +2,7 @@
 
 Backend specs also accept ollama:<model>, ollama_fewshot:<model> (few-shot prompts),
 ollama_decide[:<model>] (few-shot prompts that ask for the message category before the promise list)
+ollama_decide_close (ollama_decide plus a category first closer)
 and ollama_think:<model> (thinking enabled, for models that support it)."""
 
 import argparse
@@ -75,6 +76,11 @@ def make_backend(name: str, participant_names: list[str] | None = None) -> Backe
         # Worked examples plus a category before the promise list (see src/extractors/llm.py).
         backend = OllamaBackend(name="ollama_decide")
         backend.few_shot = backend.decide = True
+        return backend
+    if low == "ollama_decide_close":
+        # ollama_decide plus a category first closer (see src/closer.py).
+        backend = OllamaBackend(name="ollama_decide_close")
+        backend.few_shot = backend.decide = backend.close_decide = True
         return backend
     if low.startswith(("ollama_fewshot:", "ollama_think:", "ollama_decide:")):
         model = raw.split(":", 1)[1].strip()
@@ -287,7 +293,7 @@ def main() -> None:
         "--backends",
         default="ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact",
         help="Comma-separated backends to run (default: ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact); "
-        "also ollama:<model>, ollama_fewshot:<model>, ollama_decide[:<model>], ollama_think:<model>",
+        "also ollama:<model>, ollama_fewshot:<model>, ollama_decide[:<model>], ollama_decide_close, ollama_think:<model>",
     )
     parser.add_argument(
         "--limit",
