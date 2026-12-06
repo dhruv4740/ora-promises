@@ -1,0 +1,7 @@
+﻿messages 294 {'whatsapp_group': 114, 'whatsapp_dm': 78, 'email': 42, 'call': 60}
+call span 10:00:00 to 10:07:35
+promises 94 {'firm': 65, 'delegated': 17, 'tentative': 12}
+closures 53 {'kept': 33, 'cancelled': 10, 'moved': 10} cross source 22
+not_promises 40
+messages with no label 112
+problems 0
