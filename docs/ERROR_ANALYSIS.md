@@ -7,7 +7,7 @@ This document groups the mistakes made by the best local backend (`ollama_fewsho
 One line definition: The closer predicts `kept`, `cancelled`, or `moved` on a message that has no gold closure.
 
 Counts:
-* `ollama_fewshot`: 115 of 129 oracle false positives; 65 of 79 end to end false positives.
+* `ollama_fewshot`: 115 of 129 oracle false positives; 65 of 78 end to end false positives.
 * `gemini`: 12 of 13 oracle false positives; 11 of 12 end to end false positives.
 
 Examples:
@@ -28,7 +28,7 @@ What to try next: Add a calibrated no-closure gate before selecting a candidate 
 One line definition: The extractor returns nothing (or an unmatched span) for a message that contains a gold promise in English, Hinglish, or Devanagari.
 
 Counts:
-* `ollama_fewshot`: 43 missed promises (33 firm, 7 tentative, 3 delegated; by source: 18 `whatsapp_group`, 12 `whatsapp_dm`, 9 `email`, 4 `call`).
+* `ollama_fewshot`: 42 missed promises (32 firm, 7 tentative, 3 delegated; by source: 17 `whatsapp_group`, 12 `whatsapp_dm`, 9 `email`, 4 `call`).
 * `gemini`: 2 missed promises (2 firm; by source: 1 `email`, 1 `whatsapp_group`).
 
 Examples:
@@ -91,7 +91,7 @@ What to try next: Enforce `kind = "delegated"` whenever predicted `owner` differ
 One line definition: The extractor emits a second promise or a non-matching Hinglish/English span on a message that already contains a gold promise.
 
 Counts:
-* `ollama_fewshot`: 1 (`wa_g_046`).
+* `ollama_fewshot`: 0.
 * `gemini`: 2 (`wa_dm_049`, `wa_g_097`).
 
 Examples:
@@ -101,11 +101,10 @@ Examples:
 2. `wa_g_097` (whatsapp_group, Rohan, `gemini`): `"kal meera ke saath jo call hui thi, main rollout notes bhej dunga"`
    Model said: Rohan to group: `"bhej dunga rollout notes"` (`firm`, due `"kal"`), confidence 0.95.
    Label says: Rohan to group: `"send rollout notes"` (`firm`, no due date).
-3. `wa_g_046` (whatsapp_group, Rohan, `ollama_fewshot`): `"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`
-   Model said: Rohan to group: `"check the data"` (`tentative`, due `"कल सुबह तक"`), confidence 0.9.
-   Label says: Rohan to group: `"check all deck data"` (`firm`, due `"कल सुबह तक"`).
 
-What to try next: Normalize extracted `action` verbs to base English in the prompt (and support Unicode tokenization in evaluation so Devanagari `source_span` overlap counts instead of defaulting to zero).
+Only these 2 cases occurred. Until 7 Dec a third was listed here, `wa_g_046` for `ollama_fewshot` (`"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`): the scorer's tokenizer kept only Latin letters, so a Devanagari span could not match. With the tokenizer fixed it matches the gold promise (its kind is still wrong, `tentative` for `firm`), which moved `ollama_fewshot` extraction F1 from 0.685 to 0.698; no other backend changed.
+
+What to try next: Normalize extracted `action` verbs to base English in the prompt.
 
 ## 6. Due date errors on matched promises
 
@@ -133,7 +132,7 @@ What to try next: Strip trailing Hinglish and English modifiers such as `se pehl
 One line definition: On a message that has a gold closure, the closer picks a different open `pid` from the candidate shortlist.
 
 Counts:
-* `ollama_fewshot`: 14 oracle false positives (`closed the wrong promise`); 14 end to end false positives (`closure on a message that has a gold closure (predicted promise did not match)`).
+* `ollama_fewshot`: 14 oracle false positives (`closed the wrong promise`); 13 end to end false positives (`closure on a message that has a gold closure (predicted promise did not match)`).
 * `gemini`: 0 oracle false positives; 1 end to end false positive (`closure on a message that has a gold closure (predicted promise did not match)`).
 
 Examples:
@@ -154,7 +153,7 @@ What to try next: Rank shortlist candidates by embedding similarity over `action
 One line definition: The closer fails to detect a gold `kept`, `cancelled`, or `moved` closure, either because the shortlist misses it (4 of 53 gold closures) or the model returns nothing or the wrong closure.
 
 Counts:
-* `ollama_fewshot`: 42 oracle false negatives (28 `kept`, 7 `cancelled`, 7 `moved`; 20 cross source, 14 with another closure predicted on that message); 49 end to end false negatives (32 `kept`, 9 `moved`, 8 `cancelled`; 22 cross source).
+* `ollama_fewshot`: 42 oracle false negatives (28 `kept`, 7 `cancelled`, 7 `moved`; 20 cross source, 14 with another closure predicted on that message); 48 end to end false negatives (31 `kept`, 9 `moved`, 8 `cancelled`; 22 cross source).
 * `gemini`: 12 oracle false negatives (6 `kept`, 4 `moved`, 2 `cancelled`; 4 cross source, 1 with another closure predicted on that message); 14 end to end false negatives (8 `kept`, 4 `moved`, 2 `cancelled`; 4 cross source).
 
 Examples:
@@ -183,6 +182,6 @@ The first local run used Ollama's plain JSON mode on the first 258 messages only
 We replaced plain JSON mode with a JSON schema (`EXTRACTION_SCHEMA` and `CLOSURE_SCHEMA`) that allows an empty `"promises": []` list and `null` for `"pid"` and `"type"`. A probe (`scripts/probe_formats.py`, `qwen2.5:3b`, temperature 0) on 9 messages showed `5 of 9` correct promise/no-promise calls across free text (`[]`), plain JSON mode (`{}`), and JSON schema (`{"promises": []}`), returning empty on clear promises like `wa_g_010` (`"I will share the Figma link by tonight."`). Follow-up probes with the schema on a span with 6 gold closures still produced 17 closures in 19 calls zero shot and 13 closures in 15 calls few shot. Low recall and over closing come from the small model and prompt, not the output format.
 
 Comparing the final zero shot local run (`ollama`) against the worked-example run (`ollama_fewshot`) across all 294 messages shows large extraction gains but persistent over closing:
-* Extraction F1 rose from `0.417 [0.30, 0.52]` (`P 0.962`, `R 0.266`) to `0.685 [0.59, 0.77]` (`P 0.927`, `R 0.543`). The paired bootstrap difference `ollama` minus `ollama_fewshot` is `-0.269 [-0.38, -0.17]` for extraction F1 and `-0.059 [-0.12, -0.01]` for oracle closing F1.
-* Delegated F1 rose from `0.000` to `0.435`, tentative F1 from `0.105` to `0.231`, and oracle closing F1 from `0.054 [0.01, 0.10]` to `0.114 [0.05, 0.18]` (end to end closing F1 from `0.021` to `0.059`).
+* Extraction F1 rose from `0.417 [0.30, 0.52]` (`P 0.962`, `R 0.266`) to `0.698 [0.61, 0.78]` (`P 0.946`, `R 0.553`). The paired bootstrap difference `ollama` minus `ollama_fewshot` is `-0.282 [-0.39, -0.18]` for extraction F1 and `-0.059 [-0.12, -0.01]` for oracle closing F1.
+* Delegated F1 rose from `0.000` to `0.435`, tentative F1 from `0.105` to `0.231`, and oracle closing F1 from `0.054 [0.01, 0.10]` to `0.114 [0.05, 0.18]` (end to end closing F1 from `0.021` to `0.073`).
 * Over closing stayed high: `closed something when the message closes nothing` in oracle mode went from `106` (`ollama`) to `115` (`ollama_fewshot`), while median extraction latency changed from `6.77` s to `7.13` s (`8.2433` s/msg to `10.2292` s/msg end to end).

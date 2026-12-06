@@ -42,7 +42,7 @@ Evaluated on 294 messages and 94 gold promises ([results.md](results/results.md)
 | Backend | Ext P | Ext R | Ext F1 | Strict F1 | Owner Acc | Counterparty Acc | Due Acc | Kind Acc | Tent F1 | Deleg F1 | Cancel F1 | Close Oracle F1 | Close E2E F1 | Med Lat (s) | p90 Lat (s) | Cost/1k ($) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ollama | 0.962 | 0.266 | 0.417 [0.30, 0.52] | 0.400 | 0.960 | 0.720 | 0.880 | 0.560 | 0.105 | 0.000 | 0.062 | 0.054 [0.01, 0.10] | 0.021 | 6.77 | 8.69 | $0.0000 |
-| ollama_fewshot | 0.927 | 0.543 | 0.685 [0.59, 0.77] | 0.631 | 0.922 | 0.529 | 0.980 | 0.686 | 0.231 | 0.435 | 0.080 | 0.114 [0.05, 0.18] | 0.059 | 7.13 | 12.63 | $0.0000 |
+| ollama_fewshot | 0.946 | 0.553 | 0.698 [0.61, 0.78] | 0.644 | 0.923 | 0.538 | 0.981 | 0.673 | 0.231 | 0.435 | 0.080 | 0.114 [0.05, 0.18] | 0.073 | 7.13 | 12.63 | $0.0000 |
 | gemini | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.885 | 1.000 | 0.848 | 0.978 | 0.826 | 0.750 | 0.381 | 0.800 | 0.766 [0.66, 0.85] | 0.750 | 0.72 | 1.56 | $0.4883 |
 | gemini_noredact | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.886 | 1.000 | 0.882 | 0.979 | 0.860 | 0.750 | 0.583 | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | 0.88 | 1.88 | TODO_NOREDACT |
 
@@ -56,11 +56,11 @@ Closing precision and recall for each mode, and paired bootstrap differences bet
 * Hard case subsets are small: 17 no due date, 12 `tentative`, 17 `delegated`, 10 `cancelled`, 10 `moved`, 10 `someone_should`, 13 `sarcasm`, 13 `request_or_question`, 2 `refusal`, 1 `past_update`, and 1 `hedge_on_assigned_task`.
 * Quantitative percentages in [hinglish_chat_research.md](docs/research/hinglish_chat_research.md) are synthetic design targets, not measured empirical benchmarks.
 * Reported API cost uses the paid list price ($0.30 input, $2.50 output per million tokens for `gemini-3.5-flash-lite`, checked 6 Dec 2026), while the actual evaluation ran on the free tier and cost $0.
-* Local latency was measured on one 16 GB RAM laptop CPU with no GPU.
+* Local latency was measured on one 16 GB RAM laptop CPU with no GPU. The `qwen2.5:3b` runs predate the 512 output token cap in `src/backends.py`; their longest answer was 165 tokens, so the cap does not change them.
 * The closer returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107`, `wa_dm_072`).
 * `qwen2.5:3b` is licensed under the Qwen Research License (research and evaluation use only, not commercial shipping).
 * Shortlist recall is 49 / 53 (0.924), missing 4 closures (`call_041`, `wa_dm_051`, `wa_g_073`, `wa_g_084`) where the closing message uses different words and often a different speaker from the original promise.
-* `src/dates.py` returns `None` when trailing modifiers remain on an otherwise valid phrase (such as `"in 1 hour right after this call"` and `"kal 3pm se pehle"`), and `src/evaluate.py` `tokenize()` keeps only `[a-z0-9]+`, so Devanagari `source_span` matching depends on English `action` overlap.
+* `src/dates.py` returns `None` when trailing modifiers remain on an otherwise valid phrase (such as `"in 1 hour right after this call"` and `"kal 3pm se pehle"`), and the closer's shortlist (`shortlist_promises` in `src/closer.py`) still reads keywords as `[a-z0-9]+`, so a Devanagari closing message reaches a promise only when its sender owns that promise or the two share Latin words. The scorer's `tokenize()` in `src/evaluate.py` had the same ASCII limit until 7 Dec; fixing it moved `ollama_fewshot` extraction F1 from 0.685 to 0.698 and changed no other backend.
 * Gemini at temperature 0 is not repeatable: on the 251 prompts that were identical in the `gemini` and `gemini_noredact` runs, 12 messages scored differently ([masking_noise.md](results/masking_noise.md)).
 * `gemini_noredact` closing metrics and cost are pending (`TODO_NOREDACT`), and `gemini_pseudo` was not run.
 
