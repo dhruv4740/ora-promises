@@ -1,4 +1,4 @@
-"""One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,gemini,gemini_noredact] [--limit N] [--no-cache].
+"""One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact] [--limit N] [--no-cache].
 
 Backend specs also accept ollama:<model>, ollama_fewshot:<model> (few-shot prompts),
 ollama_decide[:<model>] (few-shot prompts that ask for the message category before the promise list)
@@ -285,8 +285,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run promise extraction and closure evaluation.")
     parser.add_argument(
         "--backends",
-        default="ollama,ollama_fewshot,gemini,gemini_noredact",
-        help="Comma-separated backends to run (default: ollama,ollama_fewshot,gemini,gemini_noredact); "
+        default="ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact",
+        help="Comma-separated backends to run (default: ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact); "
         "also ollama:<model>, ollama_fewshot:<model>, ollama_decide[:<model>], ollama_think:<model>",
     )
     parser.add_argument(

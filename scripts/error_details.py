@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BACKENDS = sys.argv[1:] or ["ollama", "ollama_fewshot", "gemini"]
+BACKENDS = sys.argv[1:] or ["ollama", "ollama_fewshot", "ollama_decide", "gemini"]
 
 msgs = {}
 for line in (ROOT / "data" / "messages.jsonl").read_text(encoding="utf-8").splitlines():
