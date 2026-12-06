@@ -31,7 +31,7 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
 * `src/`: Pipeline modules ([backends.py](src/backends.py), [schema.py](src/schema.py), [extractors/base.py](src/extractors/base.py), [extractors/llm.py](src/extractors/llm.py), [dates.py](src/dates.py), [closer.py](src/closer.py), [gate.py](src/gate.py), [redact.py](src/redact.py), [evaluate.py](src/evaluate.py), [stats.py](src/stats.py)).
 * `data/`: [messages.jsonl](data/messages.jsonl) (294 messages) and [labels.json](data/labels.json) (94 gold promises, 53 closures, 40 hard negatives).
 * `docs/`: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md) (one page), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md), [WRITEUP_BRIEF.md](docs/WRITEUP_BRIEF.md), and `docs/research/` ([hinglish_chat_research.md](docs/research/hinglish_chat_research.md), [licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md), [local_model_choice.md](docs/research/local_model_choice.md)).
-* `scripts/`: [validate_data.py](scripts/validate_data.py), [error_details.py](scripts/error_details.py), [probe_formats.py](scripts/probe_formats.py), [masking_noise.py](scripts/masking_noise.py).
+* `scripts/`: [validate_data.py](scripts/validate_data.py), [error_details.py](scripts/error_details.py), [probe_formats.py](scripts/probe_formats.py), [masking_noise.py](scripts/masking_noise.py), [closing_breakdown.py](scripts/closing_breakdown.py).
 * `results/`: Committed evaluation tables, metrics, error reports, caches, predictions, and `results/archive/`.
 * `tests/`: Unit test suite (including `tests/test_dates.py`).
 
@@ -46,7 +46,7 @@ Evaluated on 294 messages and 94 gold promises ([results.md](results/results.md)
 | gemini | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.885 | 1.000 | 0.848 | 0.978 | 0.826 | 0.750 | 0.381 | 0.800 | 0.766 [0.66, 0.85] | 0.750 | 0.72 | 1.56 | $0.4883 |
 | gemini_noredact | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.886 | 1.000 | 0.882 | 0.979 | 0.860 | 0.750 | 0.583 | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | 0.88 | 1.88 | TODO_NOREDACT |
 
-Closing precision and recall for each mode, and paired bootstrap differences between backends, are in [results.md](results/results.md). Masking emails, phones and amounts (`gemini` versus `gemini_noredact`) has no measurable extraction cost: a paired difference of -0.002 [-0.04, +0.03]; [masking_noise.md](results/masking_noise.md) compares this with rerun noise. `gemini_pseudo` (participant names masked) was not run. See [REPORT.md](REPORT.md), [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), and [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md) for full details.
+Closing precision and recall for each mode, and paired bootstrap differences between backends, are in [results.md](results/results.md); closing recall by type (kept, cancelled, moved) and for closures in a different app from the promise is in [closing_breakdown.md](results/closing_breakdown.md). Masking emails, phones and amounts (`gemini` versus `gemini_noredact`) has no measurable extraction cost: a paired difference of -0.002 [-0.04, +0.03]; [masking_noise.md](results/masking_noise.md) compares this with rerun noise. `gemini_pseudo` (participant names masked) was not run. See [REPORT.md](REPORT.md), [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), and [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md) for full details.
 
 ## Known Gaps
 
@@ -62,6 +62,7 @@ Closing precision and recall for each mode, and paired bootstrap differences bet
 * Shortlist recall is 49 / 53 (0.924), missing 4 closures (`call_041`, `wa_dm_051`, `wa_g_073`, `wa_g_084`) where the closing message uses different words and often a different speaker from the original promise.
 * `src/dates.py` returns `None` when trailing modifiers remain on an otherwise valid phrase (such as `"in 1 hour right after this call"` and `"kal 3pm se pehle"`), and `src/evaluate.py` `tokenize()` keeps only `[a-z0-9]+`, so Devanagari `source_span` matching depends on English `action` overlap.
 * Gemini at temperature 0 is not repeatable: on the 251 prompts that were identical in the `gemini` and `gemini_noredact` runs, 12 messages scored differently ([masking_noise.md](results/masking_noise.md)).
+* `gemini_noredact` closing metrics and cost are pending (`TODO_NOREDACT`), and `gemini_pseudo` was not run.
 
 ## Credits
 
