@@ -84,7 +84,11 @@ def run_backend(
         print(f"[SKIP] {backend_name}: {reason}")
         return None
 
+    def autosave() -> None:
+        save_json(cache_path, cache)
+
     extractor = LLMExtractor(backend, cache=cache["extract"])
+    extractor.after_call = autosave
     thread_histories: dict[str, list[Message]] = {}
     pred_promises: list[Promise] = []
 
@@ -98,10 +102,12 @@ def run_backend(
         # Clone gold promises so oracle closer mutations do not affect other backends
         gold_copy = [Promise.from_dict(p.to_dict()) for p in gold_promises]
         oracle_closer = Closer(backend, cache=cache["close_oracle"])
+        oracle_closer.after_call = autosave
         pred_closures_oracle = oracle_closer.find_closures(messages, gold_copy)
 
         pred_copy = [Promise.from_dict(p.to_dict()) for p in pred_promises]
         e2e_closer = Closer(backend, cache=cache["close_e2e"])
+        e2e_closer.after_call = autosave
         pred_closures_e2e = e2e_closer.find_closures(messages, pred_copy)
     except BackendUnavailableError as exc:
         print(f"[SKIP] {backend_name}: {exc}")

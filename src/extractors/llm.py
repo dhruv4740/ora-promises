@@ -88,6 +88,8 @@ class LLMExtractor(Extractor):
     ):
         self.backend = backend
         self.cache = cache if cache is not None else {}
+        # Called after every live model call so a killed run keeps its progress.
+        self.after_call = None
         self.stats: dict[str, dict[str, Any]] = {}
         self._counter = 0
 
@@ -142,6 +144,8 @@ class LLMExtractor(Extractor):
                 "output_tokens": out_tok,
                 "seconds": secs,
             }
+            if self.after_call:
+                self.after_call()
 
         self.stats[msg.id] = {
             "input_tokens": in_tok,
