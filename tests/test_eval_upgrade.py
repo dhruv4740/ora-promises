@@ -196,3 +196,39 @@ def test_hard_negatives_per_source_and_confidence_thresholds():
     assert thresh["0.5"]["f1"] == 1.0
     assert thresh["0.7"]["f1"] == 1.0
     assert thresh["0.9"]["f1"] == 0.0
+
+
+def test_ollama_fewshot_and_think_specs():
+    b = make_backend("ollama_fewshot:qwen3.5:2b")
+    assert b.name == "ollama_fewshot_qwen3_5_2b"
+    assert b.few_shot is True
+    assert b.model == "qwen3.5:2b"
+    t = make_backend("ollama_think:qwen3.5:2b")
+    assert t.name == "ollama_think_qwen3_5_2b"
+    assert t.think is True
+
+
+def test_ollama_think_payload(monkeypatch):
+    import requests
+
+    sent = []
+
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"message": {"content": "{}"}, "prompt_eval_count": 1, "eval_count": 1}
+
+    def fake_post(url, json=None, timeout=None):
+        sent.append(json)
+        return Resp()
+
+    monkeypatch.setattr(requests, "post", fake_post)
+    backend = make_backend("ollama")
+    backend._thinking = False
+    backend.complete("hi")
+    assert "think" not in sent[-1]
+    backend._thinking = True
+    backend.complete("hi")
+    assert sent[-1]["think"] is False

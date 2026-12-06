@@ -1,4 +1,7 @@
-"""One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,gemini,gemini_noredact] [--limit N] [--no-cache]."""
+"""One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,gemini,gemini_noredact] [--limit N] [--no-cache].
+
+Backend specs also accept ollama:<model>, ollama_fewshot:<model> (few-shot prompts) and
+ollama_think:<model> (thinking enabled, for models that support it)."""
 
 import argparse
 import json
@@ -67,6 +70,16 @@ def make_backend(name: str, participant_names: list[str] | None = None) -> Backe
         backend = OllamaBackend(name="ollama_fewshot")
         backend.few_shot = True
         return backend
+    if low.startswith("ollama_fewshot:") or low.startswith("ollama_think:"):
+        model = raw.split(":", 1)[1].strip()
+        if not model:
+            raise ValueError(f"Missing model name in backend spec: {name}")
+        suffix = sanitize_ollama_backend_name(model)[len("ollama_"):]
+        if low.startswith("ollama_fewshot:"):
+            backend = OllamaBackend(model=model, name="ollama_fewshot_" + suffix)
+            backend.few_shot = True
+            return backend
+        return OllamaBackend(model=model, name="ollama_think_" + suffix, think=True)
     if low.startswith("ollama:"):
         model = raw.split(":", 1)[1].strip()
         if not model:
@@ -263,7 +276,8 @@ def main() -> None:
     parser.add_argument(
         "--backends",
         default="ollama,ollama_fewshot,gemini,gemini_noredact",
-        help="Comma-separated backends to run (default: ollama,ollama_fewshot,gemini,gemini_noredact)",
+        help="Comma-separated backends to run (default: ollama,ollama_fewshot,gemini,gemini_noredact); "
+        "also ollama:<model>, ollama_fewshot:<model>, ollama_think:<model>",
     )
     parser.add_argument(
         "--limit",
