@@ -263,4 +263,4 @@ Wrong due dates:
    Model said: `"EOD"` = `2026-12-05T18:00:00+05:30`.
    Label says: `"by Tuesday EOD"` = `2026-12-08T18:00:00+05:30`.
 
-What to try next: measure this prompt on held out messages before tuning it further; run the closer before the extractor so closing and moved messages stop becoming new promises (6 of the 11 false positives); add worked examples of sarcasm with exaggerated scope or laughing emoji (3 of 11); and split a sentence with two owners into two promises (`wa_g_114`).
+What to try next: measure this prompt on held out messages before tuning it further; run the closer before the extractor so closing and moved messages stop becoming new promises (5 of the 11 false positives); add worked examples of sarcasm with exaggerated scope (3 of 11); and split a sentence with two owners into two promises (`wa_g_114`).
