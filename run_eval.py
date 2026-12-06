@@ -1,7 +1,8 @@
 """One-command evaluation runner: python run_eval.py [--backends ollama,ollama_fewshot,gemini,gemini_noredact] [--limit N] [--no-cache].
 
-Backend specs also accept ollama:<model>, ollama_fewshot:<model> (few-shot prompts) and
-ollama_think:<model> (thinking enabled, for models that support it)."""
+Backend specs also accept ollama:<model>, ollama_fewshot:<model> (few-shot prompts),
+ollama_decide[:<model>] (few-shot prompts that ask for the message category before the promise list)
+and ollama_think:<model> (thinking enabled, for models that support it)."""
 
 import argparse
 import json
@@ -70,7 +71,12 @@ def make_backend(name: str, participant_names: list[str] | None = None) -> Backe
         backend = OllamaBackend(name="ollama_fewshot")
         backend.few_shot = True
         return backend
-    if low.startswith("ollama_fewshot:") or low.startswith("ollama_think:"):
+    if low == "ollama_decide":
+        # Worked examples plus a category before the promise list (see src/extractors/llm.py).
+        backend = OllamaBackend(name="ollama_decide")
+        backend.few_shot = backend.decide = True
+        return backend
+    if low.startswith(("ollama_fewshot:", "ollama_think:", "ollama_decide:")):
         model = raw.split(":", 1)[1].strip()
         if not model:
             raise ValueError(f"Missing model name in backend spec: {name}")
@@ -78,6 +84,10 @@ def make_backend(name: str, participant_names: list[str] | None = None) -> Backe
         if low.startswith("ollama_fewshot:"):
             backend = OllamaBackend(model=model, name="ollama_fewshot_" + suffix)
             backend.few_shot = True
+            return backend
+        if low.startswith("ollama_decide:"):
+            backend = OllamaBackend(model=model, name="ollama_decide_" + suffix)
+            backend.few_shot = backend.decide = True
             return backend
         return OllamaBackend(model=model, name="ollama_think_" + suffix, think=True)
     if low.startswith("ollama:"):
@@ -277,7 +287,7 @@ def main() -> None:
         "--backends",
         default="ollama,ollama_fewshot,gemini,gemini_noredact",
         help="Comma-separated backends to run (default: ollama,ollama_fewshot,gemini,gemini_noredact); "
-        "also ollama:<model>, ollama_fewshot:<model>, ollama_think:<model>",
+        "also ollama:<model>, ollama_fewshot:<model>, ollama_decide[:<model>], ollama_think:<model>",
     )
     parser.add_argument(
         "--limit",

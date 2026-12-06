@@ -21,6 +21,8 @@ class Backend(ABC):
     pseudonymize: bool = False
     # Add worked examples to the prompts (used for the small local model ablation).
     few_shot: bool = False
+    # Ask for the message's category before the promise list (ollama_decide specs).
+    decide: bool = False
 
     @abstractmethod
     def is_available(self) -> bool:
