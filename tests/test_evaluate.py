@@ -159,7 +159,7 @@ def test_dataset_and_labels_integrity():
     labels_path = ROOT / "data" / "labels.json"
 
     messages = [json.loads(line) for line in msgs_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    assert len(messages) >= 160
+    assert len(messages) >= 240
 
     msg_by_id = {m["id"]: m for m in messages}
     assert len(msg_by_id) == len(messages)
@@ -168,15 +168,15 @@ def test_dataset_and_labels_integrity():
     assert sources == {"whatsapp_group", "whatsapp_dm", "email", "call"}
 
     call_msgs = [m for m in messages if m["source"] == "call"]
-    assert len(call_msgs) >= 50
+    assert len(call_msgs) >= 55
     call_start = datetime.fromisoformat(call_msgs[0]["ts"])
     call_end = datetime.fromisoformat(call_msgs[-1]["ts"])
-    assert (call_end - call_start).total_seconds() >= 300
+    assert (call_end - call_start).total_seconds() >= 360
 
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
     promises = labels["promises"]
     closures = labels["closures"]
-    assert 45 <= len(promises) <= 60
+    assert 70 <= len(promises) <= 80
 
     prom_by_pid = {p["pid"]: p for p in promises}
     for p in promises:
@@ -190,4 +190,4 @@ def test_dataset_and_labels_integrity():
         orig_msg = msg_by_id[prom_by_pid[c["pid"]]["msg_id"]]
         if close_msg["source"] != orig_msg["source"]:
             cross_source += 1
-    assert cross_source >= 8
+    assert cross_source >= 12

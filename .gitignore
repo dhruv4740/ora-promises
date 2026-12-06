@@ -10,3 +10,4 @@ DONE_REPORT.md
 agy-run*.log
 results/*_run.log
 results/cache_gemini_38flash_probe.json
+results_v1_old/

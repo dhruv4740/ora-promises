@@ -77,11 +77,11 @@ def resolve_due(due_text: str | None, message_time: str | datetime) -> str | Non
     # Clean common filler words while keeping 'this' and 'next'
     text = re.sub(r"[,.;!?]+$", "", raw).strip()
     text = re.sub(r"^(?:by|before|until|till|on|at|within)\s+", "", text).strip()
-    text = re.sub(r"\s+tak$", "", text).strip()
+    text = re.sub(r"\s+(?:tak|tk|ko|तक|को)$", "", text).strip()
 
-    # 1. Relative durations: "in N hours/minutes/days"
+    # 1. Relative durations: "in N hours/minutes/days" or "10 min me"
     rel_match = re.match(
-        r"^(?:in\s+)?(\d+|an?|one)\s+(minute|minutes|min|mins|hour|hours|hr|hrs|day|days)\b",
+        r"^(?:in\s+)?(\d+|an?|one)\s+(minute|minutes|min|mins|hour|hours|hr|hrs|day|days)(?:\s+(?:me|mein|mai))?$",
         text,
     )
     if rel_match and ("in " in text or "within " in raw or rel_match.group(1).isdigit()):
@@ -100,10 +100,12 @@ def resolve_due(due_text: str | None, message_time: str | datetime) -> str | Non
     explicit_time, rest = _extract_clock_time(text)
     rest = re.sub(r"\b(?:at|around|by|before|on)\b", " ", rest)
     rest = re.sub(r"\s+", " ", rest).strip()
+    rest = re.sub(r"\s+(?:tak|tk|ko|तक|को)$", "", rest).strip()
 
-    has_eod = bool(re.search(r"\beod\b", rest)) or "end of day" in rest
-    has_eow = bool(re.search(r"\beow\b", rest)) or "end of week" in rest
-    rest_no_eod = re.sub(r"\b(?:eod|eow)\b|end of day|end of week", "", rest).strip()
+    has_eod = bool(re.search(r"\beod\b", rest)) or bool(re.search(r"\bend of (?:the )?day\b", rest))
+    has_eow = bool(re.search(r"\beow\b", rest)) or bool(re.search(r"\bend of (?:the )?week\b", rest))
+    rest_no_eod = re.sub(r"\b(?:eod|eow)\b|\bend of (?:the )?(?:day|week)\b", "", rest).strip()
+    rest_no_eod = re.sub(r"\s+(?:tak|tk|ko|तक|को)$", "", rest_no_eod).strip()
 
     default_time = explicit_time
     if default_time is None:
@@ -121,23 +123,66 @@ def resolve_due(due_text: str | None, message_time: str | datetime) -> str | Non
             days_to_fri = (4 - msg_dt.weekday()) % 7
             target_date = msg_date + timedelta(days=days_to_fri)
 
-    # 3. Same day / tonight / aaj / aaj raat / EOD alone
+    # 3. Same day / tonight / aaj / aj / shaam / EOD alone
     elif (has_eod and not rest_no_eod) or rest_no_eod in {
         "aaj",
+        "aj",
         "today",
         "tonight",
+        "tonite",
         "aaj raat",
+        "aj raat",
+        "aaj rat",
+        "aj rat",
         "aaj shaam",
+        "aj shaam",
+        "aaj sham",
+        "aj sham",
+        "shaam",
+        "sham",
         "this evening",
+        "evening",
+        "आज",
+        "आज रात",
+        "आज शाम",
+        "शाम",
     }:
         target_date = msg_date
 
-    # 4. Next day: kal / tomorrow (including "kal subah")
-    elif rest_no_eod in {"kal", "tomorrow", "kal subah", "tomorrow morning", "kal shaam"}:
+    # 4. Next day: kal / kl / tmrw / tomorrow (including "kal subah")
+    elif rest_no_eod in {
+        "kal",
+        "kl",
+        "tomorrow",
+        "tmrw",
+        "tomo",
+        "kal subah",
+        "kl subah",
+        "tomorrow morning",
+        "tmrw morning",
+        "kal morning",
+        "kl morning",
+        "kal shaam",
+        "kl shaam",
+        "kal sham",
+        "kl sham",
+        "kal raat",
+        "kl raat",
+        "kal rat",
+        "kl rat",
+        "कल",
+        "कल सुबह",
+        "कल शाम",
+        "कल रात",
+    }:
         target_date = msg_date + timedelta(days=1)
 
+    # 4b. Bare "subah": next morning if sent from 10am onward, else same morning
+    elif rest_no_eod in {"subah", "सुबह"}:
+        target_date = msg_date + timedelta(days=1) if msg_dt.hour >= 10 else msg_date
+
     # 5. Two days after: parso / day after tomorrow
-    elif rest_no_eod in {"parso", "day after tomorrow"}:
+    elif rest_no_eod in {"parso", "parson", "day after tomorrow", "परसों"}:
         target_date = msg_date + timedelta(days=2)
 
     # 6. This weekend -> Sunday of current week
