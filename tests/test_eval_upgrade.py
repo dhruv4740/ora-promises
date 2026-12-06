@@ -232,3 +232,27 @@ def test_ollama_think_payload(monkeypatch):
     backend._thinking = True
     backend.complete("hi")
     assert sent[-1]["think"] is False
+    assert sent[-1]["options"] == {"temperature": 0, "num_predict": 512}
+    thinker = make_backend("ollama_think:qwen3.5:2b")
+    thinker._thinking = True
+    thinker.complete("hi")
+    assert sent[-1]["think"] is True
+    assert sent[-1]["options"]["num_ctx"] == 8192
+
+
+def test_local_sweep_subset_ids(tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    import run_eval as R
+
+    path = Path(__file__).resolve().parent.parent / "scripts" / "local_sweep.py"
+    spec = importlib.util.spec_from_file_location("local_sweep", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ids_file = tmp_path / "ids.txt"
+    ids_file.write_text("# comment\nwa_g_006\n\n  em_005  \n", encoding="utf-8")
+    assert mod.read_ids(ids_file) == ["wa_g_006", "em_005"]
+    known = {m.id for m in R.load_messages(R.DATA_DIR / "messages.jsonl")}
+    shipped = mod.read_ids(R.DATA_DIR / "hard_subset_40.txt")
+    assert len(shipped) == 40 and len(set(shipped)) == 40 and set(shipped) <= known

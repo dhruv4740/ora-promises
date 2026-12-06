@@ -86,9 +86,17 @@ class OllamaBackend(Backend):
             # array or for null answered "{}" most of the time. A schema lets it say
             # "no promise" ({"promises": []}) or "no closure" ({"pid": null, ...}).
             "format": json_schema or "json",
-            "options": {"temperature": 0},
+            # Greedy decoding; other sampling settings stay at each model's Ollama defaults.
+            # num_predict caps a runaway answer (the longest qwen2.5:3b answer was 165 tokens).
+            # A thinking run needs room for its reasoning tokens, so it gets a larger context.
+            "options": (
+                {"temperature": 0, "num_ctx": 8192, "num_predict": 4096}
+                if self.think
+                else {"temperature": 0, "num_predict": 512}
+            ),
         }
-        # Models with a thinking capability get think set explicitly (off unless the ollama_think spec), other models get the exact payload measured before.
+        # Models with a thinking capability get think set explicitly (off unless the
+        # ollama_think spec); other models get no think field.
         if self._supports_thinking():
             payload["think"] = self.think
         start = time.perf_counter()
