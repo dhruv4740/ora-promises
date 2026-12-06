@@ -1,0 +1,44 @@
+# 40 message subset for the thinking ablation (python scripts/local_sweep.py --ids data/hard_subset_40.txt SPEC).
+# Stratified sample, seed 11: 15 gold promises (7 firm, 4 tentative, 4 delegated, one promise per message),
+# 15 labelled non promises across all six categories, 5 closing messages and 5 other messages.
+# It over represents hard cases, so its scores are not comparable with the full 294 message table.
+em_021
+wa_g_098
+wa_dm_076
+wa_g_074
+em_005
+call_009
+wa_g_037
+call_041
+wa_dm_004
+call_005
+wa_g_057
+wa_g_113
+wa_g_067
+wa_g_036
+wa_g_094
+em_035
+wa_g_093
+wa_g_058
+wa_dm_029
+em_038
+wa_dm_041
+wa_g_029
+em_031
+wa_g_064
+wa_g_004
+wa_dm_062
+wa_g_015
+call_046
+wa_dm_078
+wa_g_035
+em_009
+wa_g_039
+wa_dm_034
+wa_dm_032
+call_030
+wa_g_016
+wa_g_053
+em_024
+wa_g_013
+wa_dm_037
