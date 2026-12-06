@@ -1,0 +1,190 @@
+"""Shared LLM promise extractor for local and hosted backends."""
+
+import json
+import re
+from typing import Any
+
+from src.backends import Backend
+from src.dates import resolve_due
+from src.extractors.base import Extractor
+from src.redact import redact_text, restore_obj
+from src.schema import Message, Promise
+
+EXTRACTION_PROMPT = """You extract commitments (promises) from workplace messages in English or Hinglish.
+
+A promise exists ONLY when a speaker commits a specific person (themselves or a named colleague) to a future action.
+Rules:
+- "firm": clear commitment ("I will send it tonight", "kal bhej dunga").
+- "tentative": hedged commitment ("I'll try", "shayad kal", "let me see if I can"). Include these with kind="tentative".
+- "delegated": speaker commits another named person ("Rohan will send it", "main Neha se bolta hoon"). Set owner to the person who will do the task.
+- NOT promises (return empty list []):
+  * Unassigned wishes ("someone should fix this")
+  * Questions or requests ("can you send it?", "please share")
+  * Sarcasm or jokes ("haan haan, I'll rewrite the whole backend before lunch 🙄")
+  * Past status updates ("fixed it yesterday", "sent!")
+- A message can have 0, 1, or 2+ promises.
+- "source_span" MUST be an exact substring from the target message text.
+- "due_text" MUST be the time phrase from the message (e.g. "tonight", "kal 11am", "by EOD", "in 2 hours", "next Monday"), or null if none.
+
+Return ONLY a JSON array of objects with keys:
+"owner", "counterparty", "action", "due_text", "source_span", "kind", "confidence"
+Return [] if there is no promise.
+
+Thread history (oldest to newest):
+{history_block}
+
+Target message:
+id: {msg_id}
+source: {source}
+timestamp: {ts}
+sender: {sender}
+to: {to}
+attachments: {attachments}
+text: {text}
+"""
+
+
+def _parse_json_list(raw_text: str) -> list[dict[str, Any]]:
+    """Parse model output into a list of promise dicts, tolerating wrappers or code fences."""
+    text = raw_text.strip()
+    if not text:
+        return []
+    # Strip optional markdown code fences
+    fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
+    if fence_match:
+        text = fence_match.group(1).strip()
+
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        # Fallback: extract first JSON array or object substring
+        arr_match = re.search(r"\[[\s\S]*\]", text)
+        if not arr_match:
+            return []
+        try:
+            parsed = json.loads(arr_match.group(0))
+        except json.JSONDecodeError:
+            return []
+
+    if isinstance(parsed, list):
+        return [item for item in parsed if isinstance(item, dict)]
+    if isinstance(parsed, dict):
+        for key in ("promises", "items", "results", "data"):
+            val = parsed.get(key)
+            if isinstance(val, list):
+                return [item for item in val if isinstance(item, dict)]
+        if "action" in parsed and "owner" in parsed:
+            return [parsed]
+    return []
+
+
+class LLMExtractor(Extractor):
+    """Calls a Backend with one shared prompt, parses JSON, and resolves due dates."""
+
+    def __init__(
+        self,
+        backend: Backend,
+        cache: dict[str, dict[str, Any]] | None = None,
+    ):
+        self.backend = backend
+        self.cache = cache if cache is not None else {}
+        self.stats: dict[str, dict[str, Any]] = {}
+        self._counter = 0
+
+    def _next_pid(self) -> str:
+        self._counter += 1
+        return f"PRED_{self._counter:03d}"
+
+    def _build_prompt(self, msg: Message, history: list[Message]) -> tuple[str, dict[str, str]]:
+        recent = history[-6:]
+        if recent:
+            history_lines = [
+                f"[{m.ts}] {m.sender} -> {', '.join(m.to)}: {m.text}"
+                for m in recent
+            ]
+            history_block = "\n".join(history_lines)
+        else:
+            history_block = "(no earlier messages)"
+
+        text_to_send = msg.text
+        mapping: dict[str, str] = {}
+        if self.backend.redact:
+            combined = history_block + "\n<<SPLIT>>\n" + text_to_send
+            redacted, mapping = redact_text(combined)
+            history_block, text_to_send = redacted.split("\n<<SPLIT>>\n", 1)
+
+        prompt = EXTRACTION_PROMPT.format(
+            history_block=history_block,
+            msg_id=msg.id,
+            source=msg.source,
+            ts=msg.ts,
+            sender=msg.sender,
+            to=", ".join(msg.to),
+            attachments=", ".join(msg.attachments) if msg.attachments else "none",
+            text=text_to_send,
+        )
+        return prompt, mapping
+
+    def extract(self, msg: Message, history: list[Message]) -> list[Promise]:
+        prompt, mapping = self._build_prompt(msg, history)
+
+        if msg.id in self.cache:
+            entry = self.cache[msg.id]
+            raw_text = entry["text"]
+            in_tok = int(entry.get("input_tokens", 0))
+            out_tok = int(entry.get("output_tokens", 0))
+            secs = float(entry.get("seconds", 0.0))
+        else:
+            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt)
+            self.cache[msg.id] = {
+                "text": raw_text,
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "seconds": secs,
+            }
+
+        self.stats[msg.id] = {
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
+            "seconds": secs,
+        }
+
+        items = _parse_json_list(raw_text)
+        if mapping:
+            items = restore_obj(items, mapping)
+
+        promises: list[Promise] = []
+        for item in items:
+            owner = str(item.get("owner") or "").strip()
+            action = str(item.get("action") or "").strip()
+            if not owner or not action:
+                continue
+            due_text = item.get("due_text")
+            if isinstance(due_text, str):
+                due_text = due_text.strip() or None
+            else:
+                due_text = None
+            due_iso = resolve_due(due_text, msg.ts)
+            kind = str(item.get("kind") or "firm").strip().lower()
+            if kind not in {"firm", "tentative", "delegated"}:
+                kind = "firm"
+            try:
+                confidence = float(item.get("confidence", 0.8))
+            except (TypeError, ValueError):
+                confidence = 0.8
+
+            promises.append(
+                Promise(
+                    pid=self._next_pid(),
+                    msg_id=msg.id,
+                    owner=owner,
+                    counterparty=str(item.get("counterparty") or "group").strip(),
+                    action=action,
+                    due=due_iso,
+                    due_text=due_text,
+                    source_span=str(item.get("source_span") or "").strip(),
+                    kind=kind,
+                    confidence=confidence,
+                )
+            )
+        return promises

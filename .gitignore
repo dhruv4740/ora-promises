@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+# working notes, not part of the submission
+TASK.md
+BRIEF.md
+DONE_REPORT.md
+.agy-settings.json
+agy-run*.log
+results/*_run.log
+results/cache_gemini_38flash_probe.json

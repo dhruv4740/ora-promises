@@ -1,0 +1,239 @@
+"""Promise closure detection across all conversation sources."""
+
+import json
+import re
+from typing import Any
+
+from src.backends import Backend
+from src.dates import resolve_due
+from src.redact import redact_text, restore_obj
+from src.schema import Closure, Message, Promise
+
+STOPWORDS = {
+    "the", "and", "for", "with", "this", "that", "from", "have", "has", "had",
+    "will", "can", "you", "are", "was", "were", "all", "our", "your", "hey",
+    "yes", "nahi", "hain", "hai", "kar", "ke", "ka", "ki", "ko", "se", "me",
+    "main", "bhi", "aur", "par", "tak", "ho", "gaya", "diya", "abhi", "please",
+}
+
+CLOSURE_PROMPT = """You decide whether a new message closes or updates an earlier open promise.
+
+Closure types:
+- "kept": evidence the promise is finished (even without the word "done", e.g. "sent!", "attached", "call ho gaya", "pushed", "check your inbox", or a matching attachment).
+- "cancelled": the promise is dropped or no longer needed ("scrap that", "no need", "rehne do").
+- "moved": the deadline is explicitly shifted or accepted ("push it to Monday", "tomorrow works"). Include "new_due_text".
+
+Do NOT close a promise if the message is only asking a question, chatting, or giving an in-progress update.
+
+Candidate open promises:
+{candidates_block}
+
+New message:
+id: {msg_id}
+source: {source}
+timestamp: {ts}
+sender: {sender}
+to: {to}
+attachments: {attachments}
+text: {text}
+
+Return ONLY a JSON object with keys "pid", "type", "new_due_text", "confidence" if this message closes or moves one candidate, or null if it closes none.
+"""
+
+
+def _keywords(text: str) -> set[str]:
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    out: set[str] = set()
+    for tok in tokens:
+        if len(tok) < 3 or tok in STOPWORDS:
+            continue
+        out.add(tok)
+        if len(tok) > 4 and tok.endswith("s"):
+            out.add(tok[:-1])
+    return out
+
+
+def shortlist_promises(
+    msg: Message,
+    open_promises: list[Promise],
+    msg_times: dict[str, str],
+    max_candidates: int = 5,
+) -> list[Promise]:
+    """Select up to 5 earlier open promises matching sender, attachment, or keywords."""
+    msg_kw = _keywords(msg.text + " " + " ".join(msg.attachments))
+    att_kw = _keywords(" ".join(msg.attachments))
+    sender_lower = msg.sender.strip().lower()
+
+    scored: list[tuple[int, str, Promise]] = []
+    for p in open_promises:
+        if p.msg_id == msg.id:
+            continue
+        p_ts = msg_times.get(p.msg_id, "")
+        if p_ts and p_ts > msg.ts:
+            continue
+
+        score = 0
+        if p.owner.strip().lower() == sender_lower:
+            score += 3
+        p_kw = _keywords(p.action + " " + p.source_span)
+        att_overlap = len(att_kw & p_kw)
+        kw_overlap = len(msg_kw & p_kw)
+        score += att_overlap * 3 + kw_overlap
+        if p.counterparty.strip().lower() == sender_lower and kw_overlap > 0:
+            score += 1
+
+        if score > 0:
+            scored.append((score, p_ts, p))
+
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return [item[2] for item in scored[:max_candidates]]
+
+
+def _parse_closure_json(raw_text: str) -> dict[str, Any] | None:
+    text = raw_text.strip()
+    if not text or text.lower() == "null":
+        return None
+    fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
+    if fence_match:
+        text = fence_match.group(1).strip()
+    if not text or text.lower() == "null":
+        return None
+
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        obj_match = re.search(r"\{[\s\S]*\}", text)
+        if not obj_match:
+            return None
+        try:
+            parsed = json.loads(obj_match.group(0))
+        except json.JSONDecodeError:
+            return None
+
+    if not isinstance(parsed, dict):
+        return None
+    if "closure" in parsed and (parsed["closure"] is None or isinstance(parsed["closure"], dict)):
+        parsed = parsed["closure"]
+    if not isinstance(parsed, dict) or not parsed.get("pid") or not parsed.get("type"):
+        return None
+    return parsed
+
+
+class Closer:
+    """Finds kept, cancelled, and moved closures across all messages in time order."""
+
+    def __init__(
+        self,
+        backend: Backend,
+        cache: dict[str, dict[str, Any]] | None = None,
+    ):
+        self.backend = backend
+        self.cache = cache if cache is not None else {}
+        self.stats: dict[str, dict[str, Any]] = {}
+
+    def find_closures(
+        self,
+        messages: list[Message],
+        promises: list[Promise],
+    ) -> list[Closure]:
+        ordered_msgs = sorted(messages, key=lambda m: (m.ts, m.id))
+        msg_times = {m.id: m.ts for m in ordered_msgs}
+
+        promises_by_msg: dict[str, list[Promise]] = {}
+        for p in promises:
+            promises_by_msg.setdefault(p.msg_id, []).append(p)
+
+        open_promises: list[Promise] = []
+        closures: list[Closure] = []
+
+        for msg in ordered_msgs:
+            shortlist = shortlist_promises(msg, open_promises, msg_times, max_candidates=5)
+            if shortlist:
+                closure = self._check_message(msg, shortlist)
+                if closure is not None:
+                    closures.append(closure)
+                    if closure.type in {"kept", "cancelled"}:
+                        open_promises = [p for p in open_promises if p.pid != closure.pid]
+                    elif closure.type == "moved" and closure.new_due:
+                        for p in open_promises:
+                            if p.pid == closure.pid:
+                                p.due = closure.new_due
+
+            # Add promises created in this message after checking closures for earlier ones
+            for new_p in promises_by_msg.get(msg.id, []):
+                open_promises.append(new_p)
+
+        return closures
+
+    def _check_message(self, msg: Message, shortlist: list[Promise]) -> Closure | None:
+        cand_lines = [
+            f"- pid={p.pid} | owner={p.owner} | counterparty={p.counterparty} | "
+            f"action={p.action} | due={p.due} | span={p.source_span}"
+            for p in shortlist
+        ]
+        cand_block = "\n".join(cand_lines)
+        text_to_send = msg.text
+        mapping: dict[str, str] = {}
+        if self.backend.redact:
+            combined = cand_block + "\n<<SPLIT>>\n" + text_to_send
+            redacted, mapping = redact_text(combined)
+            cand_block, text_to_send = redacted.split("\n<<SPLIT>>\n", 1)
+
+        prompt = CLOSURE_PROMPT.format(
+            candidates_block=cand_block,
+            msg_id=msg.id,
+            source=msg.source,
+            ts=msg.ts,
+            sender=msg.sender,
+            to=", ".join(msg.to),
+            attachments=", ".join(msg.attachments) if msg.attachments else "none",
+            text=text_to_send,
+        )
+
+        if msg.id in self.cache:
+            entry = self.cache[msg.id]
+            raw_text = entry["text"]
+            in_tok = int(entry.get("input_tokens", 0))
+            out_tok = int(entry.get("output_tokens", 0))
+            secs = float(entry.get("seconds", 0.0))
+        else:
+            raw_text, in_tok, out_tok, secs = self.backend.complete(prompt)
+            self.cache[msg.id] = {
+                "text": raw_text,
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "seconds": secs,
+            }
+
+        self.stats[msg.id] = {
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
+            "seconds": secs,
+        }
+
+        parsed = _parse_closure_json(raw_text)
+        if not parsed:
+            return None
+        if mapping:
+            parsed = restore_obj(parsed, mapping)
+
+        pid = str(parsed.get("pid") or "").strip()
+        ctype = str(parsed.get("type") or "").strip().lower()
+        valid_pids = {p.pid for p in shortlist}
+        if pid not in valid_pids or ctype not in {"kept", "cancelled", "moved"}:
+            return None
+
+        new_due_text = parsed.get("new_due_text")
+        new_due = resolve_due(new_due_text, msg.ts) if (ctype == "moved" and new_due_text) else None
+        try:
+            confidence = float(parsed.get("confidence", 0.8))
+        except (TypeError, ValueError):
+            confidence = 0.8
+
+        return Closure(
+            msg_id=msg.id,
+            pid=pid,
+            type=ctype,
+            new_due=new_due,
+            confidence=confidence,
+        )
