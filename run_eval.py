@@ -263,7 +263,7 @@ def main() -> None:
     parser.add_argument(
         "--backends",
         default="ollama,ollama_fewshot,gemini,gemini_noredact",
-        help="Comma-separated backends to run (default: ollama,gemini,gemini_noredact)",
+        help="Comma-separated backends to run (default: ollama,ollama_fewshot,gemini,gemini_noredact)",
     )
     parser.add_argument(
         "--limit",
