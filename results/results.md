@@ -10,14 +10,14 @@ Evaluated on 294 messages and 94 gold promises.
 
 ## Closing
 
-| Backend | Mode | P | R | F1 | TP | FP | FN |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ollama | oracle | 0.038 | 0.094 | 0.054 | 5 | 126 | 48 |
-| ollama | end to end | 0.024 | 0.019 | 0.021 | 1 | 41 | 52 |
-| ollama_fewshot | oracle | 0.079 | 0.207 | 0.114 | 11 | 129 | 42 |
-| ollama_fewshot | end to end | 0.048 | 0.075 | 0.059 | 4 | 79 | 49 |
-| gemini | oracle | 0.759 | 0.774 | 0.766 | 41 | 13 | 12 |
-| gemini | end to end | 0.765 | 0.736 | 0.750 | 39 | 12 | 14 |
+| Backend | Mode | P | R | F1 | TP | FP | FN | Checked | Closed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ollama | oracle | 0.038 | 0.094 | 0.054 | 5 | 126 | 48 | 133 | 131 |
+| ollama | end to end | 0.024 | 0.019 | 0.021 | 1 | 41 | 52 | 45 | 42 |
+| ollama_fewshot | oracle | 0.079 | 0.207 | 0.114 | 11 | 129 | 42 | 168 | 140 |
+| ollama_fewshot | end to end | 0.048 | 0.075 | 0.059 | 4 | 79 | 49 | 95 | 83 |
+| gemini | oracle | 0.759 | 0.774 | 0.766 | 41 | 13 | 12 | 280 | 54 |
+| gemini | end to end | 0.765 | 0.736 | 0.750 | 39 | 12 | 14 | 280 | 51 |
 
 ## Paired differences
 
