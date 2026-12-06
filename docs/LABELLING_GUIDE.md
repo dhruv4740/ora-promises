@@ -1,53 +1,28 @@
-# Promise Labelling Guide
+# Promise labelling guide
 
-## 1. What Counts as a Promise
-A promise exists when a speaker commits a specific person (usually themselves) to a future action, in English, Romanized Hinglish, or Devanagari.
-Example: "I will send the pitch deck tonight." / "kl subah tk bhej dunga" (Owner: Yash, Action: send the pitch deck).
+**Promise.** A message that commits a specific person, usually the speaker, to a future action, in English, Romanized Hinglish or Devanagari. Example: "kl subah tk bhej dunga" (owner Yash, action "send the pitch deck"). Spelling variants count the same (aj, kl, tk, tonite, me or mein).
 
-## 2. Fields to Label
-* **owner**: Canonical name of the person who will do the action (Yash, Priya, Arjun, Neha, Rohan, or Meera).
-* **counterparty**: Who benefits or asked for the action. Use "group" when the commitment is to the whole team.
-* **action**: Short verb phrase starting with a base verb, such as "send the pitch deck".
-* **source_span**: Exact substring from the message text that states the commitment.
-* **due_text**: Exact time phrase from the message, or null if none is stated.
-* **due**: Resolved ISO 8601 timestamp in IST (+05:30), or null if no time is stated.
-* **kind**: One of `firm`, `tentative`, or `delegated`.
-* **final_status**: One of `done`, `open`, `cancelled`, or `moved`.
+**Fields.** `owner` is the person who will act. `counterparty` is who asked or benefits ("group" for the team). `action` is a short phrase starting with a base verb. `source_span` is the exact substring that states the commitment. `due_text` is the exact time phrase and `due` its ISO 8601 time in IST, both null when absent. `kind` is firm, tentative or delegated. `final_status` is done, open, cancelled or moved.
 
-## 3. Promise Kinds
-* **firm**: Clear commitment with no hedge, including future suffixes (`karunga`, `bhej dungi`), immediate/vector forms (`kar deta hu`, `bhejta hu`, `kr lungi`), assurances (`pakka`, `ho jayega`), and email acceptances (`Noted, will revert by EOD`, `Sure, will do`).
-* **tentative**: Hedged commitment with lower certainty (`"I'll try"`, `"shayad"`, `"koshish karunga"`, `"dekhte hain"`, or `"dekh leta hu"` / `"dekh lungi"` as an uncertain check), or a conditional promise (`"agar Meera sign-off de toh..."`, `"if your team clears..."`).
-* **delegated**: Speaker commits another named person (`"Rohan will upload"`, `"Rohan bhej dega"`, `"main Neha se bolta hoon"`). Set `owner` to the person doing the task.
+**Kinds.** Firm: no hedge, including future and immediate forms (karunga, bhej dungi, kar deta hu, bhejta hu), assurances (pakka, ho jayega) and email acceptances ("Noted, will revert by EOD"). Tentative: hedged ("I'll try", shayad, koshish karunga, dekhte hain, an uncertain "dekh leta hu") or conditional ("agar Meera sign-off de toh"). Delegated: the speaker commits another named person ("Rohan will upload", "main Neha se bolta hoon"); the owner is the person doing the task.
 
-## 4. What Is Not a Promise
-* **No owner**: Unassigned suggestions (`"Someone should clean the logs"`, `"koi dekh lena"`).
-* **Requests & questions**: Asking someone else to act (`"Can you share the API keys?"`, `"deploy ho jayega aaj?"`). A direct reply committing to do it IS a promise.
-* **Sarcasm & jokes**: Insincere statements marked by tone, exaggeration, or emojis (`"Haan haan, I'll rewrite the backend before lunch 🙄"`, `"zaroor, sunday raat ko poora billing engine scratch se likh dunga"`). Dry/deadpan sarcasm without emojis is still not a promise.
-* **Refusals & declines**: Explicit inability or refusal to take on a task (`"is week main nahi kar paunga"`, `"I can't take this one"`).
-* **Past updates & noise**: Completed work (`"Fixed the login bug"`), status-only replies (`"working on it"`), `<Media omitted>`, deleted/forwarded notices, and terse/emoji-only replies (`"ok"`, `"k"`, `"👍"`).
+**Not a promise.** No owner ("Someone should clean the logs", "koi dekh lena"). Requests and questions ("deploy ho jayega aaj?"); a reply that commits to doing it is a promise. Sarcasm and jokes ("Haan haan, I'll rewrite the backend before lunch 🙄"). Refusals ("is week main nahi kar paunga"). Past updates and noise ("Fixed the login bug", "working on it", `<Media omitted>`, "ok", "👍").
 
-## 5. Due Time Rules (IST +05:30)
-Resolve from the message timestamp. If no deadline is stated, set `due_text` and `due` to `null`—never guess or invent a due date. Ignore time phrases that refer to past events or background context rather than the action's deadline (e.g., `"kal call mein jo points aaye the, main rollout notes bhej dunga"` -> `due_text: null`, `due: null`). If an explicit clock time is attached (`"kl 4pm"`, `"kal 11am"`), use that date with that time. Otherwise:
-* **aaj / aj / today / aaj raat / aj raat / tonight / tonite / आज / आज रात**: Same calendar day at 23:59.
-* **kal / kl / tmrw / tomorrow / कल**: Next calendar day at 23:59.
-* **kal subah / kl subah / कल सुबह / कल सुबह तक**: Next calendar day at 12:00.
-* **subah / subah tak / सुबह**: Next calendar day at 12:00 if sent from 10:00 onward, else same calendar day at 12:00.
-* **shaam / shaam tak / aaj shaam tak / आज शाम तक / शाम**: Same calendar day at 19:00 (or stated day at 19:00, e.g. `"kal shaam"`).
-* **parso / day after tomorrow / परसों**: Two calendar days after message date at 23:59.
-* **EOD / EOD tak / EOD tk / end of day**: Same calendar day at 18:00 (or stated day at 18:00, e.g. `"tomorrow EOD"`).
-* **EOW**: Friday of the current week at 18:00 (or same day at 18:00 if sent on Saturday).
-* **in N hours / minutes / days** (including `"10 min me"`, `"30 mins mein"`): Message timestamp plus N units.
-* **by / before <weekday> / <weekday> ko** (e.g. `"monday ko"`): Upcoming occurrence of that weekday at 23:59 (18:00 with EOD; or explicit clock time).
-* **next <weekday>** / **next week** / **this weekend** / **end of month**: Following week's weekday at 23:59 / following Monday at 23:59 / current week's Sunday at 23:59 / month's last calendar day at 23:59.
+**Due time.** Resolve from the message timestamp in IST. With no stated deadline, `due_text` and `due` are null; never guess one. Ignore time phrases about past events ("kal call mein jo points aaye the" sets no due). A clock time ("kl 4pm") sets that time on that day. Otherwise:
 
-## 6. Closures (Kept, Cancelled, Moved)
-Link a later message (from any source or thread) to an earlier open promise:
-* **kept**: Evidence the action is done, even without `"done"` (`"sent!"`, `"bhej diya"`, `"push kr diya"`, `"PFA"`, `"attached"`, `"call ho gya"`, `"check inbox"`, or carrying the promised attachment).
-* **cancelled**: Commitment dropped (`"Scrap that"`, `"rehne de"`, `"chhod do"`, `"zarurat nahi"`).
-* **moved**: New deadline proposed and accepted, or announced/corrected by the owner (`"Can I send it Monday instead?"` -> `"Works for me"` or `"👍"`). Set `new_due` to the resolved new time.
+| Phrase | Resolves to |
+| --- | --- |
+| aaj, today, aaj raat, tonight, आज, आज रात | same day 23:59 |
+| kal, tmrw, tomorrow, कल | next day 23:59 |
+| subah, subah tak, सुबह | same day 12:00 if sent before 10:00, else next day 12:00; kal subah is next day 12:00 |
+| shaam, shaam tak, शाम | same day 19:00, or the stated day ("kal shaam") |
+| parso, day after tomorrow, परसों | two days later 23:59 |
+| EOD, EOD tak, end of day | same day 18:00, or the stated day ("tomorrow EOD") |
+| EOW | Friday of this week 18:00 (same day 18:00 if sent on Saturday) |
+| in N minutes, hours or days ("10 min me") | timestamp plus N units |
+| by or before a weekday, "monday ko" | the coming weekday 23:59 (18:00 with EOD, or the clock time) |
+| next weekday; next week; this weekend; end of month | that weekday next week; next Monday; this Sunday; last day of the month; all 23:59 |
 
-## 7. Multiple Promises & Closures, Bursts, and Ties
-* **Two promises in one message**: One promise entry per distinct action, each with its own `source_span`.
-* **One message closing two promises**: Emit one closure entry per resolved promise, each referencing the same `msg_id`.
-* **Message bursts**: When a speaker splits one thought across 2–4 consecutive messages, label the promise on the message containing the commitment words and resolve `due` from that message's timestamp.
-* **Ties**: Link a closing message to the earliest matching open promise; ignore in-progress updates (`"checking"`, `"working on it"`).
+**Closures.** Link a later message, from any source or thread, to an earlier open promise. Kept: evidence it is done ("sent!", "bhej diya", "PFA", "call ho gya", "check inbox", or the promised attachment). Cancelled: the commitment is dropped ("Scrap that", "rehne de", "zarurat nahi"). Moved: a new deadline proposed and accepted ("Can I send it Monday instead?" then "👍"), or announced by the owner; set `new_due` to the resolved new time.
+
+**Edge cases.** Two actions in one message: one promise each, with its own `source_span`. One message closing two promises: one closure each. A thought split over several messages: label the one with the commitment words. Ties go to the earliest matching open promise. Progress updates ("checking", "working on it") close nothing.
