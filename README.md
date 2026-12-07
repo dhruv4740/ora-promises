@@ -42,6 +42,7 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
   * [early_closures.py](scripts/early_closures.py): How often a wrong early closure removed a promise before its real closing message (oracle run).
   * [error_details.py](scripts/error_details.py): Join every scored error with its message text and gold label, and count errors by type.
   * [local_sweep.py](scripts/local_sweep.py): Extraction only comparison of local models, from caches (live calls only for missing messages).
+  * [threshold_sweep.py](scripts/threshold_sweep.py): Extraction F1 of each backend at match thresholds from 0.3 to 0.8, from caches with no model calls.
   * [masking_noise.py](scripts/masking_noise.py): Separate the cost of masking from run to run noise, using the cached extraction runs only.
   * [probe_formats.py](scripts/probe_formats.py): Compare Ollama output constraints on the same prompts.
   * [try_message.py](scripts/try_message.py): Run one message through one backend and print the raw reply and parsed promises.
@@ -68,6 +69,7 @@ Closing precision and recall for each mode, and paired bootstrap differences bet
 Additional breakdowns:
 * [due_breakdown.md](results/due_breakdown.md): Extraction due accuracy by relative date phrase family (`ollama_fewshot`, `ollama_decide`, `gemini`) and matched promises with wrong due dates.
 * [local_sweep.md](results/local_sweep.md): Extraction only comparison of local models (`qwen2.5:3b` and `qwen3.5:2b`) across prompts, with precision, recall, F1, licence, and latency.
+* [threshold_sweep.md](results/threshold_sweep.md): Extraction F1 of each backend at match thresholds from 0.3 to 0.8.
 * [early_closures.md](results/early_closures.md): How often a wrong early `kept` or `cancelled` closure removed a promise before its real closing message in the oracle run (`44 / 53` for `ollama`, `42 / 53` for `ollama_fewshot`, `3 / 53` for `gemini`).
 
 ## Known Gaps
@@ -88,7 +90,7 @@ Additional breakdowns:
 * The `ollama_decide` prompt (category first) was written after reading errors on this same evaluation set, so its row is tuned on the evaluation set. The untuned rows are the headline numbers.
 * The caches are keyed by message id only. After a prompt change, old answers are reused unless you pass `--no-cache` or use a new spec name.
 * `wa_g_039` is a label ambiguity: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md) treats an uncertain `"dekh leta hu"` as `tentative`, while the label marks it as a hedge on P12. It is reported as is, not relabelled.
-* A predicted promise matches a gold one in the same message when its `source_span` or `action` has token Jaccard 0.5 or more. Ext F1 does not check the owner; Strict F1 in [results.md](results/results.md) does (`ollama_decide`: 0.833 against 0.711), and due and kind are scored as accuracies on matched pairs. A `moved` closure counts when its promise and type are right; whether its new deadline is right is reported separately in [closing_breakdown.md](results/closing_breakdown.md).
+* A predicted promise matches a gold one in the same message when its `source_span` or `action` has token Jaccard 0.5 or more. Ext F1 does not check the owner; Strict F1 in [results.md](results/results.md) does (`ollama_decide`: 0.833 against 0.711), and due and kind are scored as accuracies on matched pairs (a due counts as right within 1 hour of the gold time). From 0.3 to 0.8 the three local prompts keep their order and stay below both Gemini rows; `gemini` goes from 0.894 to 0.837 and `ollama_decide` from 0.844 to 0.733 ([threshold_sweep.md](results/threshold_sweep.md)). A `moved` closure counts when its promise and type are right; whether its new deadline is right is reported separately in [closing_breakdown.md](results/closing_breakdown.md).
 * Confidence intervals resample messages, not threads. Messages in one thread share context and closer state, so the intervals are likely too narrow.
 * The keyword gate is a simulation on the cached `gemini` answers (`simulate_privacy_cascade` in [gate.py](src/gate.py)); it is not wired into the extractor, and its keywords were not tested on held out messages. Its F1 (0.929) is above the ungated run (0.885) because messages it does not send cannot be false alarms; recall is unchanged (0.979).
 * [redact.py](src/redact.py) masks emails, phone numbers and amounts written with a currency marker (Rs, INR, USD, EUR, ₹, $). It does not mask URLs, shorthand amounts such as `45k`, or names (only `gemini_pseudo` masks names, and it was not run).

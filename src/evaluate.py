@@ -78,10 +78,11 @@ def dues_match(pred_due: str | None, gold_due: str | None) -> bool:
 def match_promises(
     predicted: list[Promise],
     gold: list[Promise],
+    threshold: float = 0.5,
 ) -> tuple[list[tuple[Promise, Promise, float]], list[Promise], list[Promise]]:
     """Greedy one-to-one matching between predicted and gold promises.
 
-    A pair matches if same msg_id and max(source_span Jaccard, action Jaccard) >= 0.5.
+    A pair matches if same msg_id and max(source_span Jaccard, action Jaccard) >= threshold.
     Owner is NOT required to match so owner accuracy can be measured honestly.
     """
     candidates: list[tuple[float, int, int]] = []
@@ -92,7 +93,7 @@ def match_promises(
             span_j = token_jaccard(p.source_span, g.source_span)
             act_j = token_jaccard(p.action, g.action)
             score = max(span_j, act_j)
-            if score >= 0.5:
+            if score >= threshold:
                 candidates.append((score, pi, gi))
 
     candidates.sort(key=lambda item: -item[0])
