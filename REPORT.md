@@ -40,10 +40,10 @@ Simulated on the cached `gemini` answers, a local keyword gate ([gate.py](src/ga
 
 ## 4. Errors
 
-[ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) has 3 real examples per type. **Over closing:** 115 oracle (65 end to end) false closures for `ollama_fewshot`, 12 (11) for `gemini`. **Missed promises:** 42 for `ollama_fewshot` (32 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm). **Promises found where there are none:** 20 for `gemini`, mostly deadline moves and closures read as new promises, plus 1 sarcasm and 1 hedge.
+[ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) has up to 3 real examples per type. **Over closing:** 115 oracle (65 end to end) false closures for `ollama_fewshot`, 12 (11) for `gemini`. **Missed promises:** 42 for `ollama_fewshot` (32 firm, 7 tentative, 3 delegated), 2 for `gemini` (both firm). **Promises found where there are none:** 20 for `gemini`, mostly deadline moves and closures read as new promises, plus 1 sarcasm and 1 hedge.
 ## 5. Limitations
 
-Synthetic data, one annotator, no agreement score. Gemini drafted the data and labels and is also the hosted model under test, so its recall (0.979) is likely inflated. Hard case subsets are small. The closer returns one closure per message, so it misses the second one in `wa_g_107` and `wa_dm_072`. `qwen2.5:3b` is under the Qwen Research License (research and evaluation only), so it cannot ship as is; the Apache 2.0 `qwen3.5:2b` reaches extraction F1 0.783 ([local_sweep.md](results/local_sweep.md)).
+Synthetic data, one annotator, no agreement score. Gemini drafted the data and labels and is also the hosted model under test, so its recall (0.979) is likely inflated. Hard case subsets are small. The closer parser expects one closure, so it rejected Gemini's lists of two on `wa_g_107` and `wa_dm_072`. `qwen2.5:3b` is under the Qwen Research License (research and evaluation only), so it cannot ship as is; the Apache 2.0 `qwen3.5:2b` reaches extraction F1 0.783 ([local_sweep.md](results/local_sweep.md)).
 
 ## 6. With 4 more weeks
 

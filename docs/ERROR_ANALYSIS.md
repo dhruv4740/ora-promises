@@ -59,13 +59,13 @@ Examples:
    Model said: Arjun to group: `"verify the database backup cron"` (firm, due `"Friday EOW"`), confidence 0.95.
    Label says: no new promise (this message is a `moved` closure for P70).
 2. `wa_g_110` (whatsapp_group, Arjun, `gemini`): `"zaroor, sunday raat ko poora billing engine scratch se likh dunga"`
-   Model said: Arjun to group: `"poora billing engine scratch se likh dunga"` (firm, due `"sunday raat ko"`), confidence 0.95.
+   Model said: Arjun to group: `"poora billing engine scratch se likh dunga"` (kind `sarcastic`, which the parser reads as `firm`; due `"sunday raat ko"`), confidence 0.95.
    Label says: not a promise (sarcasm, deadpan exaggerated claim).
 3. `em_005` (email, Meera, `ollama_fewshot`): `"Subject: Onboarding Checklist & Test Account / Hi Yash and Rohan, / Kindly send the onboarding checklist and a sample invoice for Rs 45,000 so finance can whitelist the payout. Please do the needful. / Thanks, / Meera"`
    Model said: Meera to group: `"send the onboarding checklist and a sample invoice"` (tentative), confidence 0.9.
    Label says: not a promise (client request, no commitment).
 
-What to try next: Pass currently open promises (or run closure detection first) so deadline shifts are treated as updates rather than new promises, and calibrate a confidence cutoff on a separate dev split.
+What to try next: Pass currently open promises (or run closure detection first) so deadline shifts are treated as updates rather than new promises, and calibrate a confidence cutoff on a separate dev split. Gemini itself marked `wa_g_110` as `sarcastic`, so dropping items whose kind is outside the schema would remove that false alarm; it is the only such answer in the `gemini` caches.
 
 ## 4. Delegated promises mislabelled as firm or given the wrong owner
 
@@ -104,7 +104,7 @@ Examples:
    Model said: Rohan to group: `"bhej dunga rollout notes"` (`firm`, due `"kal"`), confidence 0.95.
    Label says: Rohan to group: `"send rollout notes"` (`firm`, no due date).
 
-Only these 2 cases occurred. Until 7 Dec a third was listed here, `wa_g_046` for `ollama_fewshot` (`"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`): the scorer's tokenizer kept only Latin letters, so a Devanagari span could not match. With the tokenizer fixed it matches the gold promise (its kind is still wrong, `tentative` for `firm`), which moved `ollama_fewshot` extraction F1 from 0.685 to 0.698; no other backend changed.
+Only these 2 cases occurred. Until 7 Dec a third was listed here, `wa_g_046` for `ollama_fewshot` (`"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`): the scorer's tokenizer kept only Latin letters, so a Devanagari span could not match. With the tokenizer fixed it matches the gold promise (its kind is still wrong, `tentative` for `firm`), which added one extraction match to `ollama_fewshot` (F1 0.685 to 0.698) and one to `ollama_decide`, added after the fix (0.822 to 0.833), plus one end to end closing match to each; no other backend changed.
 
 What to try next: Normalize extracted `action` verbs to base English in the prompt.
 
@@ -159,11 +159,11 @@ Counts:
 * `gemini`: 12 oracle false negatives (6 `kept`, 4 `moved`, 2 `cancelled`; 4 cross source, 1 with another closure predicted on that message); 14 end to end false negatives (8 `kept`, 4 `moved`, 2 `cancelled`; 4 cross source).
 
 Examples:
-1. `call_041` (call, Yash, missed by shortlist in both backends): `"Haan chalega, Thursday ko bhej dena."`
-   Model said: nothing (P68 was not in the 5-candidate shortlist).
+1. `call_041` (call, Yash, `gemini`, missed by the shortlist): `"Haan chalega, Thursday ko bhej dena."`
+   Model said: nothing (P68 was not among the 5 candidates Gemini was shown; `ollama_fewshot` was shown only P68 and closed it correctly).
    Label says: moved P68 (Rohan: `"send updated NDA PDF to Meera"`), new due `2026-12-03T23:59:00+05:30`.
 2. `wa_dm_039` (whatsapp_dm, Yash, `ollama_fewshot` and `gemini` oracle): `"demo video abhi busy hu, kal tak shift krte h"`
-   Model said: nothing.
+   Model said: `gemini` nothing; `ollama_fewshot` moved the wrong promise, P74 (Neha: `"finalize onboarding tooltips"`). P67 was not among the candidates either model was shown.
    Label says: moved P67 (Yash: `"record a walkthrough video"`), new due `2026-12-03T23:59:00+05:30` (cross source).
 3. `wa_g_021` (whatsapp_group, Yash, `gemini` oracle): `"rehne de bhai pricing slide, meera ne old rates approve kr diye"`
    Model said: nothing.
@@ -174,14 +174,14 @@ What to try next: Pass the previous 2 to 3 thread messages to the closer so shor
 ## Known closer limits (two closures in one message and move vs cancel confusion)
 
 Two remaining closure failure patterns occur on fewer than 3 messages in the dataset:
-* Two closures in one message: `Closer._check_message` returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107` closes P19 and P63; `wa_dm_072` closes P38 and P26). Both `gemini` and `ollama_fewshot` missed all 4 of those closures in oracle and end to end evaluation (4 of Gemini's 12 oracle false negatives). Changing the closer output from a single object to a list of closures removes this limit.
+* Two closures in one message: `Closer._check_message` returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107` closes P19 and P63; `wa_dm_072` closes P38 and P26). Both `gemini` and `ollama_fewshot` missed all 4 of those closures in oracle and end to end evaluation (4 of Gemini's 12 oracle false negatives). In oracle mode Gemini in fact answered each of the two with a list of both right closures (`wa_g_107`: P19 and P63 kept; `wa_dm_072`: P38 and P26 kept), which `_parse_closure_json` in `src/closer.py` rejects because it expects one object. Changing the closer output from a single object to a list of closures removes this limit.
 * Right promise, wrong type: On `wa_g_085` (`"aur staging api key rotation rehne de aaj, monday tak purani keys chalengi"`), `gemini` oracle picked the right promise P65 (`"rotate the staging API keys"`) but labelled it `moved` (`2026-12-07T23:59:00+05:30`) instead of `cancelled` (1 oracle false positive for `gemini`; 0 for `ollama_fewshot`). Clearer prompt contrast between dropping today's task (`rehne de aaj`) and moving a deadline would address this.
 
 ## The local model run history
 
 The first local run used Ollama's plain JSON mode on the first 258 messages only ([jsonmode_258msgs_results.md](../results/archive/jsonmode_258msgs_results.md) and [format_probe.md](../results/archive/format_probe.md)). Extraction recall was `0.284` because most extraction answers were `{}`, and the closer, which could not answer `null` in plain JSON mode, closed something on `111` of `113` calls.
 
-We replaced plain JSON mode with a JSON schema (`EXTRACTION_SCHEMA` and `CLOSURE_SCHEMA`) that allows an empty `"promises": []` list and `null` for `"pid"` and `"type"`. A probe (`scripts/probe_formats.py`, `qwen2.5:3b`, temperature 0) on 9 messages showed `5 of 9` correct promise/no-promise calls across free text (`[]`), plain JSON mode (`{}`), and JSON schema (`{"promises": []}`), returning empty on clear promises like `wa_g_010` (`"I will share the Figma link by tonight."`). Follow-up probes with the schema on a span with 6 gold closures still produced 17 closures in 19 calls zero shot and 13 closures in 15 calls few shot. In the full `ollama_fewshot` run, all 42 missed promises were empty `{"promises": []}` answers.
+We replaced plain JSON mode with a JSON schema (`EXTRACTION_SCHEMA` and `CLOSURE_SCHEMA`) that allows an empty `"promises": []` list and `null` for `"pid"` and `"type"`. A probe (`scripts/probe_formats.py`, `qwen2.5:3b`, temperature 0) on 9 messages showed `5 of 9` correct promise/no-promise calls across free text (`[]`), plain JSON mode (`{}`), and JSON schema (`{"promises": []}`), returning empty on clear promises like `wa_g_010` (`"... I will share the Figma link by tonight."`). Follow-up probes with the schema on a span with 6 gold closures still produced 17 closures in 19 calls zero shot and 13 closures in 15 calls few shot. In the full `ollama_fewshot` run, all 42 missed promises were empty `{"promises": []}` answers.
 
 Comparing the final zero shot local run (`ollama`) against the worked-example run (`ollama_fewshot`) across all 294 messages shows large extraction gains but persistent over closing:
 * Extraction F1 rose from `0.417 [0.30, 0.52]` (`P 0.962`, `R 0.266`) to `0.698 [0.61, 0.78]` (`P 0.946`, `R 0.553`). The paired bootstrap difference `ollama` minus `ollama_fewshot` is `-0.282 [-0.39, -0.18]` for extraction F1 and `-0.059 [-0.12, -0.01]` for oracle closing F1.
