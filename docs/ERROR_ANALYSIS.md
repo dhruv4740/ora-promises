@@ -44,7 +44,7 @@ Examples:
    Model said: nothing.
    Label says: Meera to Yash: `"share signed pilot addendum"` (firm, no due date).
 
-What to try next: The category first prompt (`ollama_decide`, written after reading these errors) was tried and moved extraction F1 from `0.698` (`ollama_fewshot`) to `0.833` ([results.md](../results/results.md)); 17 of its 19 misses are still empty answers. The same prompt on the Apache 2.0 model `qwen3.5:2b` reached `0.783` ([local_sweep.md](../results/local_sweep.md)), so switching models alone does not close the gap. Still to try: a worked example of a promise with no deadline.
+What to try next: The category first prompt (`ollama_decide`, written after reading these errors) was tried and moved extraction F1 from `0.698` (`ollama_fewshot`) to `0.833` ([results.md](../results/results.md)); 17 of its 19 misses are still empty answers. The same prompt on the Apache 2.0 model `qwen3.5:2b` reached `0.783`, against `0.390` with the 8 examples alone ([local_sweep.md](../results/local_sweep.md)), so the category first step helped that model even more, and switching models alone does not close the gap. Still to try: a worked example of a promise with no deadline.
 
 ## 3. Promises extracted from non-promise messages (moves, closures, requests, and sarcasm)
 
