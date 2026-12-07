@@ -75,7 +75,7 @@ Additional breakdowns:
 
 ## Known Gaps
 
-* Circularity: the hosted model under test (Gemini) also drafted the dataset messages and labels, so its recall (0.979) and F1 (0.885) are likely inflated.
+* Circularity: the hosted model under test (Gemini) also drafted the dataset messages and labels, so a non Gemini hosted model is the first comparison to add.
 * The privacy cascade gates extraction only (flagging 131 / 294 messages, exposing 292 / 294 with up to 6 context turns, cascade F1 0.929, extraction cost $0.1766 per 1,000 messages), not the closer (`closer_e2e_calls` is 280 for `gemini`, 95 for `ollama_fewshot`, 45 for `ollama`).
 * The dataset is synthetic, written with Gemini from a research based specification, with labels drafted with Gemini, reviewed by Claude, and checked by `scripts/validate_data.py` (0 problems). I labelled 30 hard items blind as a check and agreed with the gold labels on 30 of 30 (Cohen's kappa 1.00, [LABEL_CHECK.md](docs/LABEL_CHECK.md)); that covers only the hardest items, not a full second annotation.
 * Hard case subsets are small: 17 no due date, 12 `tentative`, 17 `delegated`, 10 `cancelled`, 10 `moved`, 10 `someone_should`, 13 `sarcasm`, 13 `request_or_question`, 2 `refusal`, 1 `past_update`, and 1 `hedge_on_assigned_task`.
