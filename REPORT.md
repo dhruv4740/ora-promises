@@ -30,11 +30,11 @@ Paired bootstrap differences: `gemini` minus `ollama_fewshot` is +0.187 [+0.09, 
 
 **Relative dates.** A matched promise got the right due 90 of 92 times for `gemini`, 51 of 52 for `ollama_fewshot` and 68 of 75 for `ollama_decide`, across kal, parso, EOD, next Monday and in 2 hrs ([due_breakdown.md](results/due_breakdown.md)).
 
-**Category first.** All 42 promises `ollama_fewshot` missed were empty answers. `ollama_decide` keeps the model, examples and closer but first asks for the message's category: extraction F1 0.833, +0.136 [+0.06, +0.22] over `ollama_fewshot`, and `gemini` minus `ollama_decide` is +0.051 [-0.02, +0.12]. It was designed after reading errors on this set, so the gain is optimistic; it adds 3 sarcasm false alarms and raises the median call from 7.13 s to 9.66 s.
+**Category first.** All 42 promises `ollama_fewshot` missed were empty answers. `ollama_decide` keeps the model, examples and closer but first asks for the message's category: extraction F1 0.833, +0.136 [+0.06, +0.22] over `ollama_fewshot`, and `gemini` minus `ollama_decide` is +0.051 [-0.02, +0.12]. It was designed after reading errors on this set, so the gain is optimistic; it adds 3 sarcasm false alarms.
 
 ## 3. Privacy step and its cost
 
-Before text goes to Gemini, [redact.py](src/redact.py) masks emails, phone numbers and amounts and restores them locally; this changed 43 of 294 prompts. Extraction F1 is 0.885 masked and 0.886 unmasked, a paired difference of -0.002 [-0.04, +0.03]: no measurable cost. Changed prompts scored differently between runs no more often than unchanged ones at temperature 0 (2 of 43 against 12 of 251, [masking_noise.md](results/masking_noise.md)). Oracle closing F1 is 0.766 masked and 0.785 unmasked, a paired difference of -0.019 [-0.06, +0.01]: no measurable cost either. Masking names (`gemini_pseudo`) is built but was not run.
+Before text goes to Gemini, [redact.py](src/redact.py) masks emails, phone numbers and amounts and restores them locally; this changed 43 of 294 prompts. Extraction F1 is 0.885 masked and 0.886 unmasked, a paired difference of -0.002 [-0.04, +0.03]: no measurable cost. Changed prompts scored differently between runs no more often than unchanged ones at temperature 0 (2 of 43 against 12 of 251, [masking_noise.md](results/masking_noise.md)). Oracle closing F1 is 0.766 masked and 0.785 unmasked, a paired difference of -0.019 [-0.06, +0.01]: no measurable cost either. Masking participant names too (`gemini_pseudo`) gives extraction F1 0.894 and oracle closing F1 0.762; `gemini` minus `gemini_pseudo` is -0.010 [-0.05, +0.03] and +0.004 [-0.03, +0.05] ([pseudo_results.md](results/pseudo_results.md)).
 
 Simulated on the cached `gemini` answers, a local keyword gate ([gate.py](src/gate.py)) would send 131 / 294 messages for cloud extraction and keep all 91 that hold a gold promise: F1 0.929 (P 0.885, R 0.979) at $0.1766 per 1,000 messages, not counting the 6 earlier messages sent as context (292 / 294 still leave the device) or the closer (280 calls). Google's free tier may use prompts for product improvement and human review and the paid tier does not ([licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md)), so Ora should gate on the device and send only flagged messages, masked, with less history, on the paid tier.
 
@@ -47,7 +47,7 @@ Synthetic data, one annotator, no agreement score. Gemini drafted the data and l
 
 ## 6. With 4 more weeks
 
-1. Week 1: test the category first prompt on fresh held out messages; run `gemini_pseudo` and a non Gemini hosted model to measure the circularity.
+1. Week 1: test the category first prompt on fresh held out messages; run a non Gemini hosted model to measure the circularity.
 2. Week 2: look for closures before extracting, so deadline moves stop becoming new promises; mark promises delegated when the owner is not the sender; allow several closures per message; parse trailing words in time phrases ("kal 3pm se pehle").
 3. Week 3: replace keyword shortlisting (49 / 53 recall) with local embeddings, plus a small on device "closes nothing" filter against over closing.
 4. Week 4: label consented real messages with two people (Cohen's kappa) and test the on device gate plus masked paid tier pipeline.
