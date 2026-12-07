@@ -66,6 +66,43 @@ def test_match_promises_greedy_one_to_one():
     assert fns[0].pid == "P10"
 
 
+def test_match_threshold_parameter():
+    gold = [
+        Promise(
+            pid="P01",
+            msg_id="wa_g_004",
+            owner="Yash",
+            counterparty="Priya",
+            action="deliver something else",
+            due=None,
+            due_text=None,
+            source_span="send the updated deck tonight",
+        )
+    ]
+    pred = [
+        Promise(
+            pid="PRED_1",
+            msg_id="wa_g_004",
+            owner="Yash",
+            counterparty="Priya",
+            action="unrelated task description",
+            due=None,
+            due_text=None,
+            source_span="send the updated deck tomorrow morning",
+        )
+    ]
+    matched_default, fps_default, fns_default = match_promises(pred, gold)
+    assert len(matched_default) == 1
+    assert 0.5 < matched_default[0][2] < 0.6
+    assert fps_default == []
+    assert fns_default == []
+
+    matched_high, fps_high, fns_high = match_promises(pred, gold, threshold=0.6)
+    assert matched_high == []
+    assert len(fps_high) == 1
+    assert len(fns_high) == 1
+
+
 def test_dues_match_within_one_hour_and_nulls():
     assert dues_match(None, None) is True
     assert dues_match(None, "2026-11-30T18:00:00+05:30") is False
