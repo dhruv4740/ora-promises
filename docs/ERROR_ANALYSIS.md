@@ -104,7 +104,7 @@ Examples:
    Model said: Rohan to group: `"bhej dunga rollout notes"` (`firm`, due `"kal"`), confidence 0.95.
    Label says: Rohan to group: `"send rollout notes"` (`firm`, no due date).
 
-Only these 2 cases occurred. Until 7 Dec a third was listed here, `wa_g_046` for `ollama_fewshot` (`"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`): the scorer's tokenizer kept only Latin letters, so a Devanagari span could not match. With the tokenizer fixed it matches the gold promise (its kind is still wrong, `tentative` for `firm`), which added one extraction match to `ollama_fewshot` (F1 0.685 to 0.698) and one to `ollama_decide`, added after the fix (0.822 to 0.833), plus one end to end closing match to each; no other backend changed.
+Only these 2 cases occurred. Until 7 Dec a third was listed here, `wa_g_046` for `ollama_fewshot` (`"हाँ भाई, कल सुबह तक सारा डेक डेटा चेक कर लूँगा"`): the scorer's tokenizer kept only Latin letters, so a Devanagari span could not match. With the tokenizer fixed it matches the gold promise (its kind is still wrong, `tentative` for `firm`), which added one extraction match to `ollama_fewshot` (F1 0.685 to 0.698) and one to `ollama_decide` (0.822 to 0.833; `ollama_decide` was built after the fix, so 0.822 is its score under the old tokenizer), plus one end to end closing match to each; no other backend changed.
 
 What to try next: Normalize extracted `action` verbs to base English in the prompt.
 
