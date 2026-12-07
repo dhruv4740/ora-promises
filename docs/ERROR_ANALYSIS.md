@@ -23,6 +23,8 @@ Examples:
 
 What to try next: Add a calibrated no-closure gate before selecting a candidate so routine acknowledgments and "ready" status notes return `null` instead of closing a promise.
 
+Tried on 7 Dec: a category first closer (`ollama_decide_close`, [closer.py](../src/closer.py)) first asks what the new message does (kept, cancelled, moved, in progress, question, new promise or other) and names a promise only for the first three. On the same extraction answers as `ollama_decide`, in oracle mode `closed something when the message closes nothing` fell from 115 to 76 and missed `kept` closures from 28 to 24 (missed `cancelled` and `moved` stayed at 7 each), so oracle closing F1 went from 0.114 to 0.186 (paired +0.073 [+0.01, +0.15]). Gemini reaches 0.766, so the local closer still over closes. The prompt was written after reading these errors, so the gain is optimistic ([closer_experiment.md](../results/closer_experiment.md)).
+
 ## 2. Missed promises (extraction false negatives)
 
 One line definition: The extractor returns nothing (or an unmatched span) for a message that contains a gold promise in English, Hinglish, or Devanagari.

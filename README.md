@@ -70,6 +70,7 @@ Additional breakdowns:
 * [due_breakdown.md](results/due_breakdown.md): Extraction due accuracy by relative date phrase family (`ollama_fewshot`, `ollama_decide`, `gemini`) and matched promises with wrong due dates.
 * [local_sweep.md](results/local_sweep.md): Extraction only comparison of local models (`qwen2.5:3b` and `qwen3.5:2b`) across prompts, with precision, recall, F1, licence, and latency.
 * [threshold_sweep.md](results/threshold_sweep.md): Extraction F1 of each backend at match thresholds from 0.3 to 0.8.
+* [closer_experiment.md](results/closer_experiment.md): Closing with the category first closer (`ollama_decide_close`) and with `qwen3.5:2b`, rebuilt from caches.
 * [early_closures.md](results/early_closures.md): How often a wrong early `kept` or `cancelled` closure removed a promise before its real closing message in the oracle run (`44 / 53` for `ollama`, `42 / 53` for `ollama_fewshot`, `3 / 53` for `gemini`).
 
 ## Known Gaps
