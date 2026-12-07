@@ -41,7 +41,7 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
   * [due_breakdown.py](scripts/due_breakdown.py): Break down extraction due accuracy by relative date phrase family from committed predictions.
   * [early_closures.py](scripts/early_closures.py): How often a wrong early closure removed a promise before its real closing message (oracle run).
   * [error_details.py](scripts/error_details.py): Join every scored error with its message text and gold label, and count errors by type.
-  * [local_sweep.py](scripts/local_sweep.py): Extraction only comparison of local models, from caches (live calls only for missing messages).
+  * [local_sweep.py](scripts/local_sweep.py): Extraction only comparison of local models, from caches (live calls only for missing messages). The Params, Quant and License columns come from the running Ollama server, so run it with `ollama serve` up; without the server those cells read `?`.
   * [threshold_sweep.py](scripts/threshold_sweep.py): Extraction F1 of each backend at match thresholds from 0.3 to 0.8, from caches with no model calls.
   * [masking_noise.py](scripts/masking_noise.py): Separate the cost of masking from run to run noise, using the cached extraction runs only.
   * [probe_formats.py](scripts/probe_formats.py): Compare Ollama output constraints on the same prompts.
