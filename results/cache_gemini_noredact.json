@@ -3391,6 +3391,54 @@
       "input_tokens": 636,
       "output_tokens": 1,
       "seconds": 1.125
+    },
+    "wa_g_112": {
+      "text": "null",
+      "input_tokens": 606,
+      "output_tokens": 1,
+      "seconds": 0.5149999999994179
+    },
+    "wa_dm_076": {
+      "text": "{\n  \"pid\": \"P65\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 606,
+      "output_tokens": 42,
+      "seconds": 0.6089999999967404
+    },
+    "wa_dm_077": {
+      "text": "null",
+      "input_tokens": 599,
+      "output_tokens": 1,
+      "seconds": 0.46899999999732245
+    },
+    "wa_g_113": {
+      "text": "null",
+      "input_tokens": 603,
+      "output_tokens": 1,
+      "seconds": 0.43699999999807915
+    },
+    "em_041": {
+      "text": "{\n  \"pid\": \"P58\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.98\n}",
+      "input_tokens": 641,
+      "output_tokens": 42,
+      "seconds": 0.5
+    },
+    "wa_g_114": {
+      "text": "null",
+      "input_tokens": 577,
+      "output_tokens": 1,
+      "seconds": 0.43699999999807915
+    },
+    "wa_dm_078": {
+      "text": "null",
+      "input_tokens": 583,
+      "output_tokens": 1,
+      "seconds": 0.5
+    },
+    "em_042": {
+      "text": "null",
+      "input_tokens": 659,
+      "output_tokens": 1,
+      "seconds": 0.4529999999940628
     }
   },
   "close_e2e": {
@@ -4851,6 +4899,222 @@
       "input_tokens": 637,
       "output_tokens": 1,
       "seconds": 0.5470000000059372
+    },
+    "wa_g_097": {
+      "text": "null",
+      "input_tokens": 647,
+      "output_tokens": 1,
+      "seconds": 0.5939999999973224
+    },
+    "wa_dm_067": {
+      "text": "null",
+      "input_tokens": 599,
+      "output_tokens": 1,
+      "seconds": 0.43699999999807915
+    },
+    "wa_dm_068": {
+      "text": "null",
+      "input_tokens": 612,
+      "output_tokens": 1,
+      "seconds": 0.5
+    },
+    "wa_g_098": {
+      "text": "null",
+      "input_tokens": 636,
+      "output_tokens": 1,
+      "seconds": 0.4059999999954016
+    },
+    "wa_g_099": {
+      "text": "{\n  \"pid\": \"PRED_061\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 637,
+      "output_tokens": 45,
+      "seconds": 0.5309999999954016
+    },
+    "wa_g_100": {
+      "text": "null",
+      "input_tokens": 629,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "em_037": {
+      "text": "null",
+      "input_tokens": 648,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_dm_069": {
+      "text": "null",
+      "input_tokens": 643,
+      "output_tokens": 1,
+      "seconds": 0.4059999999954016
+    },
+    "wa_g_101": {
+      "text": "{\n  \"pid\": \"PRED_092\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 647,
+      "output_tokens": 45,
+      "seconds": 0.48399999999674037
+    },
+    "wa_g_102": {
+      "text": "null",
+      "input_tokens": 635,
+      "output_tokens": 1,
+      "seconds": 0.3899999999994179
+    },
+    "wa_g_103": {
+      "text": "null",
+      "input_tokens": 638,
+      "output_tokens": 1,
+      "seconds": 0.4850000000005821
+    },
+    "wa_g_104": {
+      "text": "null",
+      "input_tokens": 654,
+      "output_tokens": 1,
+      "seconds": 0.4069999999992433
+    },
+    "wa_g_105": {
+      "text": "null",
+      "input_tokens": 594,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_dm_070": {
+      "text": "null",
+      "input_tokens": 639,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_g_106": {
+      "text": "null",
+      "input_tokens": 626,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_dm_071": {
+      "text": "null",
+      "input_tokens": 597,
+      "output_tokens": 1,
+      "seconds": 0.5469999999986612
+    },
+    "wa_dm_072": {
+      "text": "[\n  {\n    \"pid\": \"PRED_048\",\n    \"type\": \"kept\",\n    \"new_due_text\": null,\n    \"confidence\": 0.95\n  },\n  {\n    \"pid\": \"PRED_033\",\n    \"type\": \"kept\",\n    \"new_due_text\": null,\n    \"confidence\": 0.95\n  }\n]",
+      "input_tokens": 630,
+      "output_tokens": 99,
+      "seconds": 0.5789999999979045
+    },
+    "wa_g_107": {
+      "text": "[\n  {\n    \"pid\": \"PRED_076\",\n    \"type\": \"kept\",\n    \"new_due_text\": null,\n    \"confidence\": 0.98\n  },\n  {\n    \"pid\": \"PRED_022\",\n    \"type\": \"kept\",\n    \"new_due_text\": null,\n    \"confidence\": 0.98\n  }\n]",
+      "input_tokens": 594,
+      "output_tokens": 99,
+      "seconds": 0.5629999999946449
+    },
+    "wa_dm_073": {
+      "text": "{\n  \"pid\": \"PRED_060\",\n  \"type\": \"moved\",\n  \"new_due_text\": \"Wednesday\",\n  \"confidence\": 0.95\n}",
+      "input_tokens": 630,
+      "output_tokens": 46,
+      "seconds": 0.4850000000005821
+    },
+    "em_038": {
+      "text": "null",
+      "input_tokens": 673,
+      "output_tokens": 1,
+      "seconds": 0.5159999999959837
+    },
+    "wa_g_108": {
+      "text": "null",
+      "input_tokens": 601,
+      "output_tokens": 1,
+      "seconds": 0.5159999999959837
+    },
+    "em_039": {
+      "text": "null",
+      "input_tokens": 588,
+      "output_tokens": 1,
+      "seconds": 0.375
+    },
+    "wa_g_109": {
+      "text": "null",
+      "input_tokens": 613,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_g_110": {
+      "text": "null",
+      "input_tokens": 620,
+      "output_tokens": 1,
+      "seconds": 0.34399999999732245
+    },
+    "wa_dm_074": {
+      "text": "null",
+      "input_tokens": 601,
+      "output_tokens": 1,
+      "seconds": 0.4069999999992433
+    },
+    "wa_dm_075": {
+      "text": "null",
+      "input_tokens": 654,
+      "output_tokens": 1,
+      "seconds": 0.39099999999598367
+    },
+    "wa_g_111": {
+      "text": "null",
+      "input_tokens": 632,
+      "output_tokens": 1,
+      "seconds": 0.4539999999979045
+    },
+    "em_040": {
+      "text": "null",
+      "input_tokens": 672,
+      "output_tokens": 1,
+      "seconds": 0.5319999999992433
+    },
+    "wa_g_112": {
+      "text": "null",
+      "input_tokens": 619,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "wa_dm_076": {
+      "text": "{\n  \"pid\": \"PRED_015\",\n  \"type\": \"cancelled\",\n  \"new_due_text\": null,\n  \"confidence\": 0.95\n}",
+      "input_tokens": 624,
+      "output_tokens": 45,
+      "seconds": 0.8600000000005821
+    },
+    "wa_dm_077": {
+      "text": "null",
+      "input_tokens": 616,
+      "output_tokens": 1,
+      "seconds": 0.4069999999992433
+    },
+    "wa_g_113": {
+      "text": "null",
+      "input_tokens": 585,
+      "output_tokens": 1,
+      "seconds": 0.4219999999986612
+    },
+    "em_041": {
+      "text": "{\n  \"pid\": \"PRED_071\",\n  \"type\": \"kept\",\n  \"new_due_text\": null,\n  \"confidence\": 0.98\n}",
+      "input_tokens": 651,
+      "output_tokens": 45,
+      "seconds": 0.5159999999959837
+    },
+    "wa_g_114": {
+      "text": "null",
+      "input_tokens": 608,
+      "output_tokens": 1,
+      "seconds": 0.4069999999992433
+    },
+    "wa_dm_078": {
+      "text": "null",
+      "input_tokens": 580,
+      "output_tokens": 1,
+      "seconds": 0.4850000000005821
+    },
+    "em_042": {
+      "text": "null",
+      "input_tokens": 667,
+      "output_tokens": 1,
+      "seconds": 0.625
     }
   }
 }

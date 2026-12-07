@@ -11,3 +11,5 @@ WhatsApp group to WhatsApp one to one; different app counts WhatsApp, email and 
 | ollama_fewshot | end to end | 2 / 33 | 2 / 10 | 1 / 10 | 5 / 31 | 0 / 22 | 0 / 20 | 1 / 1 |
 | gemini | oracle | 27 / 33 | 8 / 10 | 6 / 10 | 23 / 31 | 18 / 22 | 17 / 20 | 6 / 6 |
 | gemini | end to end | 25 / 33 | 8 / 10 | 6 / 10 | 21 / 31 | 18 / 22 | 17 / 20 | 6 / 6 |
+| gemini_noredact | oracle | 27 / 33 | 9 / 10 | 6 / 10 | 24 / 31 | 18 / 22 | 17 / 20 | 6 / 6 |
+| gemini_noredact | end to end | 27 / 33 | 6 / 10 | 6 / 10 | 21 / 31 | 18 / 22 | 17 / 20 | 6 / 6 |

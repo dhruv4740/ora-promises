@@ -8,6 +8,7 @@ Evaluated on 294 messages and 94 gold promises.
 | ollama_fewshot | 0.946 | 0.553 | 0.698 [0.61, 0.78] | 0.644 | 0.923 | 0.538 | 0.981 | 0.673 | 0.231 | 0.435 | 0.080 | 0.114 [0.05, 0.18] | 0.073 | 7.13 | 12.63 | $0.0000 |
 | ollama_decide | 0.872 | 0.798 | 0.833 [0.77, 0.89] | 0.711 | 0.853 | 0.627 | 0.907 | 0.800 | 0.579 | 0.743 | 0.080 | 0.114 [0.05, 0.18] | 0.091 | 9.66 | 16.11 | $0.0000 |
 | gemini | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.885 | 1.000 | 0.848 | 0.978 | 0.826 | 0.750 | 0.381 | 0.800 | 0.766 [0.66, 0.85] | 0.750 | 0.72 | 1.56 | $0.4883 |
+| gemini_noredact | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.886 | 1.000 | 0.882 | 0.979 | 0.860 | 0.750 | 0.583 | 0.857 | 0.785 [0.67, 0.87] | 0.743 | 0.88 | 1.88 | $0.4943 |
 
 ## Closing
 
@@ -21,14 +22,20 @@ Evaluated on 294 messages and 94 gold promises.
 | ollama_decide | end to end | 0.066 | 0.151 | 0.091 | 8 | 114 | 45 | 138 | 122 |
 | gemini | oracle | 0.759 | 0.774 | 0.766 | 41 | 13 | 12 | 280 | 54 |
 | gemini | end to end | 0.765 | 0.736 | 0.750 | 39 | 12 | 14 | 280 | 51 |
+| gemini_noredact | oracle | 0.778 | 0.792 | 0.785 | 42 | 12 | 11 | 279 | 54 |
+| gemini_noredact | end to end | 0.750 | 0.736 | 0.743 | 39 | 13 | 14 | 279 | 52 |
 
 ## Paired differences
 
 | Pair | Ext F1 Diff (95% CI) | Close Oracle F1 Diff (95% CI) |
 | --- | --- | --- |
+| gemini - gemini_noredact | -0.002 [-0.04, +0.03] | -0.019 [-0.06, +0.01] |
 | gemini - ollama | +0.469 [+0.35, +0.60] | +0.711 [+0.60, +0.81] |
 | gemini - ollama_decide | +0.051 [-0.02, +0.12] | +0.652 [+0.54, +0.75] |
 | gemini - ollama_fewshot | +0.187 [+0.09, +0.28] | +0.652 [+0.54, +0.75] |
+| gemini_noredact - ollama | +0.471 [+0.35, +0.60] | +0.730 [+0.63, +0.82] |
+| gemini_noredact - ollama_decide | +0.053 [-0.02, +0.13] | +0.672 [+0.57, +0.77] |
+| gemini_noredact - ollama_fewshot | +0.189 [+0.09, +0.28] | +0.672 [+0.57, +0.77] |
 | ollama - ollama_decide | -0.418 [-0.53, -0.31] | -0.059 [-0.12, -0.01] |
 | ollama - ollama_fewshot | -0.282 [-0.39, -0.18] | -0.059 [-0.12, -0.01] |
 | ollama_decide - ollama_fewshot | +0.136 [+0.06, +0.22] | +0.000 [+0.00, +0.00] |
@@ -53,17 +60,21 @@ Evaluated on 294 messages and 94 gold promises.
 | gemini | whatsapp_dm | 0.758 | 1.000 | 0.862 | 25 | 8 | 0 |
 | gemini | email | 0.947 | 0.947 | 0.947 | 18 | 1 | 1 |
 | gemini | call | 0.867 | 1.000 | 0.929 | 13 | 2 | 0 |
+| gemini_noredact | whatsapp_group | 0.766 | 0.973 | 0.857 | 36 | 11 | 1 |
+| gemini_noredact | whatsapp_dm | 0.758 | 1.000 | 0.862 | 25 | 8 | 0 |
+| gemini_noredact | email | 1.000 | 1.000 | 1.000 | 19 | 0 | 0 |
+| gemini_noredact | call | 0.765 | 1.000 | 0.867 | 13 | 4 | 0 |
 
 ## Hard negatives
 
-| Category | Messages | ollama False Alarms | ollama_fewshot False Alarms | ollama_decide False Alarms | gemini False Alarms |
-| --- | --- | --- | --- | --- | --- |
-| hedge_on_assigned_task | 1 | 0 | 0 | 1 | 1 |
-| past_update | 1 | 0 | 0 | 0 | 0 |
-| refusal | 2 | 0 | 0 | 0 | 0 |
-| request_or_question | 13 | 0 | 1 | 0 | 0 |
-| sarcasm | 13 | 0 | 0 | 3 | 1 |
-| someone_should | 10 | 0 | 0 | 0 | 0 |
+| Category | Messages | ollama False Alarms | ollama_fewshot False Alarms | ollama_decide False Alarms | gemini False Alarms | gemini_noredact False Alarms |
+| --- | --- | --- | --- | --- | --- | --- |
+| hedge_on_assigned_task | 1 | 0 | 0 | 1 | 1 | 1 |
+| past_update | 1 | 0 | 0 | 0 | 0 | 1 |
+| refusal | 2 | 0 | 0 | 0 | 0 | 0 |
+| request_or_question | 13 | 0 | 1 | 0 | 0 | 1 |
+| sarcasm | 13 | 0 | 0 | 3 | 1 | 2 |
+| someone_should | 10 | 0 | 0 | 0 | 0 | 0 |
 
 ## Closing shortlist recall
 
@@ -87,6 +98,9 @@ Missed by shortlist: call_041 (P68, moved), wa_dm_051 (P42, cancelled), wa_g_073
 | gemini | >= 0.5 | 108 | 0.852 | 0.979 | 0.911 |
 | gemini | >= 0.7 | 108 | 0.852 | 0.979 | 0.911 |
 | gemini | >= 0.9 | 108 | 0.852 | 0.979 | 0.911 |
+| gemini_noredact | >= 0.5 | 111 | 0.838 | 0.989 | 0.907 |
+| gemini_noredact | >= 0.7 | 110 | 0.846 | 0.989 | 0.912 |
+| gemini_noredact | >= 0.9 | 110 | 0.846 | 0.989 | 0.912 |
 
 ## Privacy cascade
 
@@ -102,3 +116,4 @@ Missed by shortlist: call_041 (P68, moved), wa_dm_051 (P42, cancelled), wa_g_073
 | ollama_fewshot | 7.1258 | 12.6268 | 2366.64 | 6.6576 | 640.75 | 10.2292 |
 | ollama_decide | 9.6559 | 16.1060 | 3303.71 | 7.7945 | 1099.36 | 14.9764 |
 | gemini | 0.7190 | 1.5620 | 271.76 | 0.6955 | 201.65 | 1.6102 |
+| gemini_noredact | 0.8750 | 1.8750 | 318.80 | 0.5630 | 175.74 | 1.6821 |

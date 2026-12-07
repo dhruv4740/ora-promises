@@ -14,7 +14,7 @@
 | ollama_fewshot (8 examples) | 0.946 | 0.553 | 0.698 [0.61, 0.78] | 7.13 | 10.2292 | 0.0000 |
 | ollama_decide (category first, tuned here) | 0.872 | 0.798 | 0.833 [0.77, 0.89] | 9.66 | 14.9764 | 0.0000 |
 | gemini (masked) | 0.807 | 0.979 | 0.885 [0.84, 0.93] | 0.72 | 1.6102 | 0.4883 |
-| gemini_noredact (no masking) | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.88 | TODO_NOREDACT | TODO_NOREDACT |
+| gemini_noredact (no masking) | 0.802 | 0.989 | 0.886 [0.84, 0.93] | 0.88 | 1.6821 | 0.4943 |
 
 | Closing | Oracle P | Oracle R | Oracle F1 [95%] | E2E P | E2E R | E2E F1 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@
 | ollama_fewshot | 0.079 | 0.207 | 0.114 [0.05, 0.18] | 0.060 | 0.094 | 0.073 |
 | ollama_decide | 0.079 | 0.207 | 0.114 [0.05, 0.18] | 0.066 | 0.151 | 0.091 |
 | gemini | 0.759 | 0.774 | 0.766 [0.66, 0.85] | 0.765 | 0.736 | 0.750 |
-| gemini_noredact | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT | TODO_NOREDACT |
+| gemini_noredact | 0.778 | 0.792 | 0.785 [0.67, 0.87] | 0.750 | 0.736 | 0.743 |
 
 Local rows run `qwen2.5:3b` (3.09B parameters, Q4_K_M) on a laptop CPU (16 GB RAM, no GPU); `gemini` rows run `gemini-3.5-flash-lite`. Median latency is per extraction call; pipeline time adds closing. Cost uses the paid list price; the actual runs were free. More detail: [results.md](results/results.md).
 
@@ -34,7 +34,7 @@ Paired bootstrap differences: `gemini` minus `ollama_fewshot` is +0.187 [+0.09, 
 
 ## 3. Privacy step and its cost
 
-Before text goes to Gemini, [redact.py](src/redact.py) masks emails, phone numbers and amounts and restores them locally; this changed 43 of 294 prompts. Extraction F1 is 0.885 masked and 0.886 unmasked, a paired difference of -0.002 [-0.04, +0.03]: no measurable cost. Changed prompts scored differently between runs no more often than unchanged ones at temperature 0 (2 of 43 against 12 of 251, [masking_noise.md](results/masking_noise.md)). Closing with and without masking: TODO_NOREDACT. Masking names (`gemini_pseudo`) is built but was not run.
+Before text goes to Gemini, [redact.py](src/redact.py) masks emails, phone numbers and amounts and restores them locally; this changed 43 of 294 prompts. Extraction F1 is 0.885 masked and 0.886 unmasked, a paired difference of -0.002 [-0.04, +0.03]: no measurable cost. Changed prompts scored differently between runs no more often than unchanged ones at temperature 0 (2 of 43 against 12 of 251, [masking_noise.md](results/masking_noise.md)). Oracle closing F1 is 0.766 masked and 0.785 unmasked, a paired difference of -0.019 [-0.06, +0.01]: no measurable cost either. Masking names (`gemini_pseudo`) is built but was not run.
 
 Simulated on the cached `gemini` answers, a local keyword gate ([gate.py](src/gate.py)) would send 131 / 294 messages for cloud extraction and keep all 91 that hold a gold promise: F1 0.929 (P 0.885, R 0.979) at $0.1766 per 1,000 messages, not counting the 6 earlier messages sent as context (292 / 294 still leave the device) or the closer (280 calls). Google's free tier may use prompts for product improvement and human review and the paid tier does not ([licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md)), so Ora should gate on the device and send only flagged messages, masked, with less history, on the paid tier.
 
