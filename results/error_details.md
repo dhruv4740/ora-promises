@@ -818,3 +818,200 @@ Closing end to end (on predicted promises): 12 false positives, 14 false negativ
 - `wa_g_073` (whatsapp_group, Yash): "chhod do analytics dashboard abhi, launch ke baad dekhenge"  
   label: cancelled P20 (Arjun: "fix the analytics dashboard")
 
+## gemini_noredact
+
+Extraction: 23 false positives (5 with confidence below 0.5), 1 false negatives, 2 wrong dates on matched promises.
+
+### Extraction false positives
+
+| Type | Count |
+| --- | --- |
+| promise found in a message with no promise | 16 |
+| extra promise on a message that has a gold promise (split, duplicate or wrong owner) | 2 |
+| hard negative counted as a promise: sarcasm | 2 |
+| hard negative counted as a promise: hedge_on_assigned_task | 1 |
+| hard negative counted as a promise: past_update | 1 |
+| hard negative counted as a promise: request_or_question | 1 |
+
+**promise found in a message with no promise** (16); first 3 by message id:
+
+- `call_021` (call, Priya): "Please don't 😂 Anyway, API egress IP list email ke liye ready hai."  
+  model: Priya to group: "API egress IP list email ke liye ready hai" (firm), confidence 0.4; label: no promise
+- `call_032` (call, Priya): "Yash, Meera ki ops team ke liye ek walkthrough video record kar rahe hain kya?"  
+  model: Priya to Yash: "record a walkthrough video for Meera's ops team" (tentative), confidence 0.3; label: no promise
+- `call_042` (call, Rohan): "Got it bhai, Thursday ko bhejta hu."  
+  model: Rohan to group: "bhejta hu" (firm, due "Thursday ko"), confidence 0.95; label: no promise
+
+**extra promise on a message that has a gold promise (split, duplicate or wrong owner)** (2); first 3 by message id:
+
+- `wa_dm_049` (whatsapp_dm, Priya): "Haan, main usse launch checklist le lungi. I'll send the QA signoff by Friday 2pm."  
+  model: Priya to Yash: "usse launch checklist le lungi" (firm), confidence 0.95; label: Priya to Yash: "send the QA signoff" (firm, due "by Friday 2pm")
+- `wa_g_097` (whatsapp_group, Rohan): "kal meera ke saath jo call hui thi, main rollout notes bhej dunga"  
+  model: Rohan to group: "rollout notes bhej dunga" (firm), confidence 0.95; label: Rohan to group: "send rollout notes" (firm)
+
+**hard negative counted as a promise: sarcasm** (2); first 3 by message id:
+
+- `wa_g_071` (whatsapp_group, Arjun): "haan haan main hi linkedin bio, SEO aur press release sb aj raat likh dunga 😎"  
+  model: Arjun to group: "linkedin bio, SEO aur press release likhna" (firm, due "aj raat"), confidence 0.5; label: not a promise (sarcasm)
+- `wa_g_110` (whatsapp_group, Arjun): "zaroor, sunday raat ko poora billing engine scratch se likh dunga"  
+  model: Arjun to group: "poora billing engine scratch se likh dunga" (firm, due "sunday raat ko"), confidence 0.95; label: not a promise (sarcasm, deadpan exaggerated claim)
+
+**hard negative counted as a promise: hedge_on_assigned_task** (1); first 3 by message id:
+
+- `wa_g_039` (whatsapp_group, Priya): "Wait Rohan, my bandwidth is tight, main shaam tak dekh leti hu if I can take that."  
+  model: Priya to Rohan: "check if she can take the investor metrics sheet task" (tentative, due "shaam tak"), confidence 0.9; label: not a promise (hedge on a task assigned to her in wa_g_038, already labelled as P12)
+
+**hard negative counted as a promise: past_update** (1); first 3 by message id:
+
+- `wa_g_036` (whatsapp_group, Arjun): "staging db backup script was broken, fixd it just now"  
+  model: Arjun to group: "fix staging db backup script" (firm), confidence 0.95; label: not a promise (past update, already done)
+
+**hard negative counted as a promise: request_or_question** (1); first 3 by message id:
+
+- `wa_dm_031` (whatsapp_dm, Yash): "standup se pehle ek baar deck dekh lena"  
+  model: Priya to Yash: "deck dekh lena standup se pehle" (tentative, due "standup se pehle"), confidence 0.4; label: not a promise (request asking someone else)
+
+### Extraction false negatives
+
+| Type | Count |
+| --- | --- |
+| missed firm promise | 1 |
+
+**missed firm promise** (1); first 3 by message id:
+
+- `wa_g_097` (whatsapp_group, Rohan): "kal meera ke saath jo call hui thi, main rollout notes bhej dunga"  
+  label: Rohan to group: "send rollout notes" (firm); model on this message: Rohan to group: "rollout notes bhej dunga" (firm)
+
+False negatives by source: {'whatsapp_group': 1}
+
+### Wrong due dates on matched promises
+
+| Type | Count |
+| --- | --- |
+| deadline invented where the label has none | 1 |
+| time phrase not resolved by the date code | 1 |
+
+**deadline invented where the label has none** (1); first 3 by message id:
+
+- `wa_dm_074` (whatsapp_dm, Priya): "Main weekend escalation runbook Notion pe daal dungi."  
+  label: "None" = None; model: "weekend" = 2026-12-06T23:59:00+05:30
+
+**time phrase not resolved by the date code** (1); first 3 by message id:
+
+- `wa_dm_008` (whatsapp_dm, Priya): "Sure, main billing flow kal 3pm se pehle test kar lungi."  
+  label: "kal 3pm" = 2026-12-01T15:00:00+05:30; model: "kal 3pm se pehle" = None
+
+Closing oracle (gold promises given): 12 false positives, 11 false negatives; 4 of the misses are cross source, and on 1 of the missed messages the model predicted a different closure.
+
+### Closing oracle false positives
+
+| Type | Count |
+| --- | --- |
+| closed something when the message closes nothing | 11 |
+| right promise, wrong type | 1 |
+
+**closed something when the message closes nothing** (11); first 3 by message id:
+
+- `call_021` (call, Priya): "Please don't 😂 Anyway, API egress IP list email ke liye ready hai."  
+  model: kept P51 (Priya: "send static egress IP list for allowlisting"); label: no closure
+- `call_040` (call, Rohan): "Oh right haan, ek din aur manga unhone. Can I send the NDA PDF tomorrow instead?"  
+  model: moved P68 (Rohan: "send updated NDA PDF to Meera"), new due 2026-12-03T23:59:00+05:30; label: no closure
+- `call_042` (call, Rohan): "Got it bhai, Thursday ko bhejta hu."  
+  model: moved P07 (Rohan: "share support escalation playbook"), new due 2026-12-03T23:59:00+05:30; label: no closure
+
+**right promise, wrong type** (1); first 3 by message id:
+
+- `wa_g_085` (whatsapp_group, Yash): "aur staging api key rotation rehne de aaj, monday tak purani keys chalengi"  
+  model: moved P65 (Priya: "rotate the staging API keys"), new due 2026-12-07T23:59:00+05:30; label: cancelled P65 (Priya: "rotate the staging API keys")
+
+### Closing oracle false negatives
+
+| Type | Count |
+| --- | --- |
+| missed kept | 6 |
+| missed moved | 4 |
+| missed cancelled | 1 |
+
+**missed kept** (6); first 3 by message id:
+
+- `em_015` (email, Priya): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the static egress IP list. Kindly revert once added.  Best, Priya"  
+  label: kept P51 (Priya: "send static egress IP list for allowlisting")
+- `wa_dm_016` (whatsapp_dm, Priya): "Haan, migration ho gaya, zero downtime tha 🙌"  
+  label: kept P31 (Arjun: "run the database migration")
+- `wa_dm_072` (whatsapp_dm, Priya): "Contract PDF verify kar liya hai, aur feature flags bhi clean up kar diye."  
+  label: kept P38 (Priya: "verify the contract PDF")
+
+**missed moved** (4); first 3 by message id:
+
+- `call_041` (call, Yash): "Haan chalega, Thursday ko bhej dena."  
+  label: moved P68 (Rohan: "send updated NDA PDF to Meera"), new due 2026-12-03T23:59:00+05:30
+- `wa_dm_039` (whatsapp_dm, Yash): "demo video abhi busy hu, kal tak shift krte h"  
+  label: moved P67 (Yash: "record a walkthrough video"), new due 2026-12-03T23:59:00+05:30 (cross source)
+- `wa_dm_052` (whatsapp_dm, Priya): "Redis alerts next Monday pe shift kar rahi hu launch ke baad."  
+  label: moved P39 (Priya: "set up staging Redis alerts"), new due 2026-12-07T23:59:00+05:30
+
+**missed cancelled** (1); first 3 by message id:
+
+- `wa_g_085` (whatsapp_group, Yash): "aur staging api key rotation rehne de aaj, monday tak purani keys chalengi"  
+  label: cancelled P65 (Priya: "rotate the staging API keys") (cross source)
+
+Closing end to end (on predicted promises): 13 false positives, 14 false negatives; 4 of the misses are cross source, and on 2 of the missed messages the model predicted a different closure.
+
+### Closing e2e false positives
+
+| Type | Count |
+| --- | --- |
+| closed something when the message closes nothing | 11 |
+| closure on a message that has a gold closure (predicted promise did not match) | 2 |
+
+**closed something when the message closes nothing** (11); first 3 by message id:
+
+- `call_021` (call, Priya): "Please don't 😂 Anyway, API egress IP list email ke liye ready hai."  
+  model: kept PRED_064; label: no closure
+- `call_040` (call, Rohan): "Oh right haan, ek din aur manga unhone. Can I send the NDA PDF tomorrow instead?"  
+  model: moved PRED_083, new due 2026-12-03T23:59:00+05:30; label: no closure
+- `call_042` (call, Rohan): "Got it bhai, Thursday ko bhejta hu."  
+  model: moved PRED_008, new due 2026-12-03T23:59:00+05:30; label: no closure
+
+**closure on a message that has a gold closure (predicted promise did not match)** (2); first 3 by message id:
+
+- `em_015` (email, Priya): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the static egress IP list. Kindly revert once added.  Best, Priya"  
+  model: kept PRED_077; label: kept P51 (Priya: "send static egress IP list for allowlisting")
+- `wa_g_085` (whatsapp_group, Yash): "aur staging api key rotation rehne de aaj, monday tak purani keys chalengi"  
+  model: moved PRED_079, new due 2026-12-07T23:59:00+05:30; label: cancelled P65 (Priya: "rotate the staging API keys")
+
+### Closing e2e false negatives
+
+| Type | Count |
+| --- | --- |
+| missed kept | 6 |
+| missed cancelled | 4 |
+| missed moved | 4 |
+
+**missed kept** (6); first 3 by message id:
+
+- `em_015` (email, Priya): "Subject: Re: FinBridge Pilot Kickoff & Week Plan  Hi Meera,  PFA the static egress IP list. Kindly revert once added.  Best, Priya"  
+  label: kept P51 (Priya: "send static egress IP list for allowlisting")
+- `wa_dm_016` (whatsapp_dm, Priya): "Haan, migration ho gaya, zero downtime tha 🙌"  
+  label: kept P31 (Arjun: "run the database migration")
+- `wa_dm_072` (whatsapp_dm, Priya): "Contract PDF verify kar liya hai, aur feature flags bhi clean up kar diye."  
+  label: kept P38 (Priya: "verify the contract PDF")
+
+**missed cancelled** (4); first 3 by message id:
+
+- `wa_dm_051` (whatsapp_dm, Yash): "faq page ki zarurat nahi h ab, meera ne bola baad me dekhenge"  
+  label: cancelled P42 (Priya: "check onboarding FAQ page")
+- `wa_g_021` (whatsapp_group, Yash): "rehne de bhai pricing slide, meera ne old rates approve kr diye"  
+  label: cancelled P05 (Neha: "update the pricing slide")
+- `wa_g_073` (whatsapp_group, Yash): "chhod do analytics dashboard abhi, launch ke baad dekhenge"  
+  label: cancelled P20 (Arjun: "fix the analytics dashboard")
+
+**missed moved** (4); first 3 by message id:
+
+- `call_041` (call, Yash): "Haan chalega, Thursday ko bhej dena."  
+  label: moved P68 (Rohan: "send updated NDA PDF to Meera"), new due 2026-12-03T23:59:00+05:30
+- `wa_dm_039` (whatsapp_dm, Yash): "demo video abhi busy hu, kal tak shift krte h"  
+  label: moved P67 (Yash: "record a walkthrough video"), new due 2026-12-03T23:59:00+05:30 (cross source)
+- `wa_dm_052` (whatsapp_dm, Priya): "Redis alerts next Monday pe shift kar rahi hu launch ke baad."  
+  label: moved P39 (Priya: "set up staging Redis alerts"), new due 2026-12-07T23:59:00+05:30
+

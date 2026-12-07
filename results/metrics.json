@@ -638,9 +638,183 @@
         "output_tokens": 13436,
         "usd_per_1000_msgs": 0.4883
       }
+    },
+    {
+      "backend": "gemini_noredact",
+      "num_messages": 294,
+      "extraction": {
+        "precision": 0.8017,
+        "recall": 0.9894,
+        "f1": 0.8857,
+        "strict_f1": 0.8857,
+        "tp": 93,
+        "fp": 23,
+        "fn": 1,
+        "owner_accuracy": 1.0,
+        "counterparty_accuracy": 0.8817,
+        "due_accuracy": 0.9785,
+        "kind_accuracy": 0.8602,
+        "subsets": {
+          "tentative": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "delegated": {
+            "precision": 1.0,
+            "recall": 0.4118,
+            "f1": 0.5833
+          },
+          "cancelled_related": {
+            "extraction_recall": 1.0,
+            "oracle_closure_f1": 0.8571,
+            "f1": 0.8571
+          }
+        },
+        "confidence_thresholds": {
+          "0.5": {
+            "threshold": 0.5,
+            "precision": 0.8378,
+            "recall": 0.9894,
+            "f1": 0.9073,
+            "predicted_count": 111
+          },
+          "0.7": {
+            "threshold": 0.7,
+            "precision": 0.8455,
+            "recall": 0.9894,
+            "f1": 0.9118,
+            "predicted_count": 110
+          },
+          "0.9": {
+            "threshold": 0.9,
+            "precision": 0.8455,
+            "recall": 0.9894,
+            "f1": 0.9118,
+            "predicted_count": 110
+          }
+        },
+        "ci_95": {
+          "low": 0.8367,
+          "high": 0.9271,
+          "mean": 0.8865
+        },
+        "per_source": {
+          "whatsapp_group": {
+            "precision": 0.766,
+            "recall": 0.973,
+            "f1": 0.8571,
+            "tp": 36,
+            "fp": 11,
+            "fn": 1
+          },
+          "whatsapp_dm": {
+            "precision": 0.7576,
+            "recall": 1.0,
+            "f1": 0.8621,
+            "tp": 25,
+            "fp": 8,
+            "fn": 0
+          },
+          "email": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "call": {
+            "precision": 0.7647,
+            "recall": 1.0,
+            "f1": 0.8667,
+            "tp": 13,
+            "fp": 4,
+            "fn": 0
+          }
+        },
+        "hard_negatives": {
+          "hedge_on_assigned_task": {
+            "total": 1,
+            "false_alarms": 1
+          },
+          "past_update": {
+            "total": 1,
+            "false_alarms": 1
+          },
+          "refusal": {
+            "total": 2,
+            "false_alarms": 0
+          },
+          "request_or_question": {
+            "total": 13,
+            "false_alarms": 1
+          },
+          "sarcasm": {
+            "total": 13,
+            "false_alarms": 2
+          },
+          "someone_should": {
+            "total": 10,
+            "false_alarms": 0
+          }
+        }
+      },
+      "closing_oracle": {
+        "precision": 0.7778,
+        "recall": 0.7925,
+        "f1": 0.785,
+        "tp": 42,
+        "fp": 12,
+        "fn": 11,
+        "checked": 279,
+        "ci_95": {
+          "low": 0.6747,
+          "high": 0.8718,
+          "mean": 0.7838
+        }
+      },
+      "closing_e2e": {
+        "precision": 0.75,
+        "recall": 0.7358,
+        "f1": 0.7429,
+        "tp": 39,
+        "fp": 13,
+        "fn": 14,
+        "checked": 279
+      },
+      "latency": {
+        "median_s": 0.875,
+        "p90_s": 1.875,
+        "total_extract_s": 318.8,
+        "closer_e2e_median_s": 0.563,
+        "closer_e2e_calls": 279,
+        "total_closer_e2e_s": 175.74,
+        "pipeline_s_per_msg": 1.6821
+      },
+      "cost": {
+        "input_tokens": 370012,
+        "output_tokens": 13724,
+        "usd_per_1000_msgs": 0.4943
+      }
     }
   ],
   "paired_differences": [
+    {
+      "pair": "gemini - gemini_noredact",
+      "backend_a": "gemini",
+      "backend_b": "gemini_noredact",
+      "extraction_f1": {
+        "mean_diff": -0.0023,
+        "low": -0.0365,
+        "high": 0.0307
+      },
+      "closing_oracle_f1": {
+        "mean_diff": -0.0191,
+        "low": -0.06,
+        "high": 0.009
+      }
+    },
     {
       "pair": "gemini - ollama",
       "backend_a": "gemini",
@@ -684,6 +858,51 @@
         "mean_diff": 0.6525,
         "low": 0.5412,
         "high": 0.7513
+      }
+    },
+    {
+      "pair": "gemini_noredact - ollama",
+      "backend_a": "gemini_noredact",
+      "backend_b": "ollama",
+      "extraction_f1": {
+        "mean_diff": 0.471,
+        "low": 0.3517,
+        "high": 0.598
+      },
+      "closing_oracle_f1": {
+        "mean_diff": 0.7303,
+        "low": 0.6253,
+        "high": 0.8245
+      }
+    },
+    {
+      "pair": "gemini_noredact - ollama_decide",
+      "backend_a": "gemini_noredact",
+      "backend_b": "ollama_decide",
+      "extraction_f1": {
+        "mean_diff": 0.0531,
+        "low": -0.0181,
+        "high": 0.1266
+      },
+      "closing_oracle_f1": {
+        "mean_diff": 0.6716,
+        "low": 0.5668,
+        "high": 0.7694
+      }
+    },
+    {
+      "pair": "gemini_noredact - ollama_fewshot",
+      "backend_a": "gemini_noredact",
+      "backend_b": "ollama_fewshot",
+      "extraction_f1": {
+        "mean_diff": 0.1893,
+        "low": 0.0918,
+        "high": 0.285
+      },
+      "closing_oracle_f1": {
+        "mean_diff": 0.6716,
+        "low": 0.5668,
+        "high": 0.7694
       }
     },
     {
