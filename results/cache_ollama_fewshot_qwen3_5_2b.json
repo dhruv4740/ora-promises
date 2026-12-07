@@ -1,0 +1,1770 @@
+{
+  "extract": {
+    "wa_g_001": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 855,
+      "output_tokens": 7,
+      "seconds": 16.225229100000433
+    },
+    "wa_g_002": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 889,
+      "output_tokens": 6,
+      "seconds": 8.916451600000073
+    },
+    "wa_g_003": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 937,
+      "output_tokens": 6,
+      "seconds": 9.287630000000718
+    },
+    "wa_g_004": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 981,
+      "output_tokens": 7,
+      "seconds": 9.957281099999818
+    },
+    "wa_g_005": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1019,
+      "output_tokens": 7,
+      "seconds": 8.965896499999872
+    },
+    "wa_g_006": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1069,
+      "output_tokens": 7,
+      "seconds": 9.22893920000024
+    },
+    "wa_g_007": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1104,
+      "output_tokens": 11,
+      "seconds": 10.66093439999895
+    },
+    "wa_g_008": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1105,
+      "output_tokens": 7,
+      "seconds": 9.645372799999677
+    },
+    "wa_g_009": {
+      "text": "{\"promises\": [{\"owner\": \"Arjun\", \"counterparty\": \"group\", \"action\": \"fix the oauth redirect bug\", \"due_text\": \"EOD\", \"source_span\": \"ill fix the oauth redirect bug by EOD\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1111,
+      "output_tokens": 68,
+      "seconds": 13.217082200000732
+    },
+    "wa_g_010": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1115,
+      "output_tokens": 7,
+      "seconds": 8.690471699999762
+    },
+    "wa_g_011": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1115,
+      "output_tokens": 6,
+      "seconds": 8.433588800000507
+    },
+    "wa_g_012": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1112,
+      "output_tokens": 6,
+      "seconds": 8.732203600000503
+    },
+    "wa_g_013": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Rohan\",\n      \"action\": \"send the onboarding checklist\",\n      \"due_text\": \"kl\",\n      \"source_span\": \"rohan kl onboarding checklist meera ko bhej dega\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1109,
+      "output_tokens": 100,
+      "seconds": 14.780513199999405
+    },
+    "wa_g_014": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1116,
+      "output_tokens": 6,
+      "seconds": 8.627194500000769
+    },
+    "wa_g_015": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1117,
+      "output_tokens": 6,
+      "seconds": 9.12394619999941
+    },
+    "wa_g_016": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 6,
+      "seconds": 11.21981439999945
+    },
+    "wa_g_017": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 7,
+      "seconds": 8.57520730000033
+    },
+    "wa_g_018": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1121,
+      "output_tokens": 7,
+      "seconds": 9.123972900000808
+    },
+    "wa_g_019": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"share the support escalation playbook\",\n      \"due_text\": \"EOD\",\n      \"source_span\": \"main EOD tak support escalation playbook share kr dunga\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1130,
+      "output_tokens": 97,
+      "seconds": 18.26494240000102
+    },
+    "wa_g_020": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1124,
+      "output_tokens": 7,
+      "seconds": 8.603272999998808
+    },
+    "wa_g_021": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 6,
+      "seconds": 10.887773300000845
+    },
+    "wa_g_022": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 7,
+      "seconds": 9.962582900001507
+    },
+    "wa_g_023": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1120,
+      "output_tokens": 7,
+      "seconds": 8.722511200001463
+    },
+    "wa_g_024": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1114,
+      "output_tokens": 6,
+      "seconds": 8.290461600001436
+    },
+    "wa_g_025": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1108,
+      "output_tokens": 11,
+      "seconds": 8.587976200000412
+    },
+    "wa_g_026": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1109,
+      "output_tokens": 6,
+      "seconds": 8.203656200001205
+    },
+    "wa_g_027": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1116,
+      "output_tokens": 7,
+      "seconds": 10.941620300000068
+    },
+    "wa_g_028": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1104,
+      "output_tokens": 6,
+      "seconds": 8.208529800000179
+    },
+    "wa_g_029": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1101,
+      "output_tokens": 7,
+      "seconds": 8.09973010000067
+    },
+    "wa_g_030": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1115,
+      "output_tokens": 6,
+      "seconds": 8.318772399999943
+    },
+    "wa_g_031": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1104,
+      "output_tokens": 7,
+      "seconds": 8.719467000000805
+    },
+    "wa_g_032": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"Yash\",\n      \"action\": \"send the sample invoice\",\n      \"due_text\": \"kl 11am tk\",\n      \"source_span\": \"kl 11am tk sample invoice bhej deta hu\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1117,
+      "output_tokens": 103,
+      "seconds": 15.36925169999995
+    },
+    "wa_g_033": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1118,
+      "output_tokens": 6,
+      "seconds": 9.277979899999991
+    },
+    "wa_g_034": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1114,
+      "output_tokens": 6,
+      "seconds": 8.837886300001628
+    },
+    "wa_g_035": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 7,
+      "seconds": 8.710046799998963
+    },
+    "wa_g_036": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1129,
+      "output_tokens": 11,
+      "seconds": 9.026268600000549
+    },
+    "wa_g_037": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 8.699985600000218
+    },
+    "wa_g_038": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"Yash\",\n      \"action\": \"send the investor metrics sheet draft\",\n      \"due_text\": \"friday\",\n      \"source_span\": \"main friday tk investor metrics sheet draft kr dunga\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1145,
+      "output_tokens": 98,
+      "seconds": 14.825613900000462
+    },
+    "wa_g_039": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1154,
+      "output_tokens": 11,
+      "seconds": 8.990228399999978
+    },
+    "wa_g_040": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1159,
+      "output_tokens": 6,
+      "seconds": 8.953415800000585
+    },
+    "wa_g_041": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1161,
+      "output_tokens": 11,
+      "seconds": 9.16847929999858
+    },
+    "wa_g_042": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1144,
+      "output_tokens": 11,
+      "seconds": 9.097090499999467
+    },
+    "wa_g_043": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.136371399999916
+    },
+    "wa_g_044": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1142,
+      "output_tokens": 7,
+      "seconds": 8.179869300000064
+    },
+    "wa_g_045": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1121,
+      "output_tokens": 7,
+      "seconds": 8.091823400000067
+    },
+    "wa_g_046": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 7,
+      "seconds": 8.04285229999914
+    },
+    "wa_g_047": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1118,
+      "output_tokens": 6,
+      "seconds": 8.038266999999905
+    },
+    "wa_g_048": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1117,
+      "output_tokens": 6,
+      "seconds": 7.8467838000015036
+    },
+    "wa_g_049": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1130,
+      "output_tokens": 11,
+      "seconds": 8.300752299999658
+    },
+    "wa_g_050": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1138,
+      "output_tokens": 6,
+      "seconds": 8.438518699998895
+    },
+    "wa_g_051": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"group\",\n      \"action\": \"optimize the webhook retry worker\",\n      \"due_text\": null,\n      \"source_span\": \"Main webhook retry worker parso tak optimize kar dungi\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1128,
+      "output_tokens": 95,
+      "seconds": 14.00204389999999
+    },
+    "wa_g_052": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1141,
+      "output_tokens": 6,
+      "seconds": 8.034436800000549
+    },
+    "wa_g_053": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1136,
+      "output_tokens": 7,
+      "seconds": 8.167656800000259
+    },
+    "wa_g_054": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 8.088185499998872
+    },
+    "wa_g_055": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 6,
+      "seconds": 8.475516799999241
+    },
+    "wa_g_056": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 6,
+      "seconds": 8.127200799999628
+    },
+    "wa_g_057": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 8.05386499999986
+    },
+    "wa_g_058": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 6,
+      "seconds": 8.200724800000899
+    },
+    "wa_g_059": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1132,
+      "output_tokens": 7,
+      "seconds": 8.101533600000039
+    },
+    "wa_g_060": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 6,
+      "seconds": 8.436557099999845
+    },
+    "wa_g_061": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1134,
+      "output_tokens": 6,
+      "seconds": 8.074233499999536
+    },
+    "wa_g_062": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"export the logs\",\n      \"due_text\": \"aaj shaam tak\",\n      \"source_span\": \"पक्का, आज शाम तक लॉग्स एक्सपोर्ट कर दूँगा\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1134,
+      "output_tokens": 106,
+      "seconds": 14.881719000000885
+    },
+    "wa_g_063": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1140,
+      "output_tokens": 7,
+      "seconds": 8.089570600001025
+    },
+    "wa_g_064": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.44915939999919
+    },
+    "wa_g_065": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1136,
+      "output_tokens": 6,
+      "seconds": 8.002364300000409
+    },
+    "wa_g_066": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.355989600000612
+    },
+    "wa_g_067": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1129,
+      "output_tokens": 7,
+      "seconds": 8.185914700001376
+    },
+    "wa_g_068": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 8.013577099998656
+    },
+    "wa_g_069": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1118,
+      "output_tokens": 7,
+      "seconds": 7.845539899999494
+    },
+    "wa_g_070": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 7,
+      "seconds": 8.391063899998699
+    },
+    "wa_g_071": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.110569500000565
+    },
+    "wa_g_072": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1139,
+      "output_tokens": 7,
+      "seconds": 8.746789999999237
+    },
+    "wa_g_073": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1142,
+      "output_tokens": 11,
+      "seconds": 8.418253199999526
+    },
+    "wa_g_074": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1157,
+      "output_tokens": 11,
+      "seconds": 8.679656799999066
+    },
+    "wa_g_075": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1159,
+      "output_tokens": 7,
+      "seconds": 8.409379199998511
+    },
+    "wa_g_076": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1159,
+      "output_tokens": 6,
+      "seconds": 8.682686699999977
+    },
+    "wa_g_077": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1162,
+      "output_tokens": 7,
+      "seconds": 8.468735900001775
+    },
+    "wa_g_078": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1151,
+      "output_tokens": 7,
+      "seconds": 8.778555499999129
+    },
+    "wa_g_079": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1142,
+      "output_tokens": 6,
+      "seconds": 8.061084599999958
+    },
+    "wa_g_080": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1146,
+      "output_tokens": 7,
+      "seconds": 8.157336700000087
+    },
+    "wa_g_081": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1145,
+      "output_tokens": 7,
+      "seconds": 9.121240399999806
+    },
+    "wa_g_082": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1132,
+      "output_tokens": 7,
+      "seconds": 8.151972999999998
+    },
+    "wa_g_083": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.054219799998464
+    },
+    "wa_g_084": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 8.027708699999494
+    },
+    "wa_g_085": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Priya\",\n      \"action\": \"rotate the staging API key\",\n      \"due_text\": \"aaj\",\n      \"source_span\": \"aur staging api key rotation rehne de aaj\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1132,
+      "output_tokens": 97,
+      "seconds": 14.574007999999594
+    },
+    "wa_g_086": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1138,
+      "output_tokens": 11,
+      "seconds": 9.221587199999703
+    },
+    "wa_g_087": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1135,
+      "output_tokens": 11,
+      "seconds": 8.628239400000894
+    },
+    "wa_g_088": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1129,
+      "output_tokens": 6,
+      "seconds": 8.179176100000404
+    },
+    "wa_g_089": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1143,
+      "output_tokens": 6,
+      "seconds": 8.136149199999636
+    },
+    "wa_g_090": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1137,
+      "output_tokens": 7,
+      "seconds": 8.14403459999994
+    },
+    "wa_g_091": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1138,
+      "output_tokens": 7,
+      "seconds": 8.142696900000374
+    },
+    "wa_g_092": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 8.110956100001204
+    },
+    "wa_g_093": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 7,
+      "seconds": 8.040838599999915
+    },
+    "wa_g_094": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 7,
+      "seconds": 7.92442519999895
+    },
+    "wa_g_095": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1115,
+      "output_tokens": 7,
+      "seconds": 7.9775207999991835
+    },
+    "wa_g_096": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1112,
+      "output_tokens": 7,
+      "seconds": 7.873064700001123
+    },
+    "wa_dm_001": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 852,
+      "output_tokens": 6,
+      "seconds": 4.677367000000231
+    },
+    "wa_dm_002": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 889,
+      "output_tokens": 6,
+      "seconds": 5.087210100000448
+    },
+    "wa_dm_003": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 938,
+      "output_tokens": 11,
+      "seconds": 6.077548900000693
+    },
+    "wa_dm_004": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 980,
+      "output_tokens": 7,
+      "seconds": 6.217155199999979
+    },
+    "wa_dm_005": {
+      "text": "{\"promises\": [{\"owner\": \"Priya\", \"counterparty\": \"Yash\", \"action\": \"fill the security section\", \"due_text\": \"EOD\", \"source_span\": \"security section aaj EOD tak bhar dungi\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1030,
+      "output_tokens": 70,
+      "seconds": 11.150473199999396
+    },
+    "wa_dm_006": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1068,
+      "output_tokens": 6,
+      "seconds": 7.171018500001082
+    },
+    "wa_dm_007": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1114,
+      "output_tokens": 7,
+      "seconds": 7.990441500000088
+    },
+    "wa_dm_008": {
+      "text": "{\"promises\": [{\"owner\": \"Priya\", \"counterparty\": \"Yash\", \"action\": \"test the billing flow\", \"due_text\": \"kal 3pm\", \"source_span\": \"main billing flow kal 3pm se pehle test kar lungi\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1122,
+      "output_tokens": 75,
+      "seconds": 13.076768099999754
+    },
+    "wa_dm_009": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1124,
+      "output_tokens": 6,
+      "seconds": 7.94453429999885
+    },
+    "wa_dm_010": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 7,
+      "seconds": 7.954866099998981
+    },
+    "wa_dm_011": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1121,
+      "output_tokens": 7,
+      "seconds": 7.891927799999394
+    },
+    "wa_dm_012": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1120,
+      "output_tokens": 7,
+      "seconds": 8.10328219999974
+    },
+    "wa_dm_013": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1118,
+      "output_tokens": 7,
+      "seconds": 8.108380800000305
+    },
+    "wa_dm_014": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"group\",\n      \"action\": \"check the vendor payout sheet\",\n      \"due_text\": \"kl subah\",\n      \"source_span\": \"kl subah main vendor payout sheet check kr dunga\",\n      \"kind\": \"tentative\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1117,
+      "output_tokens": 99,
+      "seconds": 14.4820880999996
+    },
+    "wa_dm_015": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1111,
+      "output_tokens": 7,
+      "seconds": 8.458558500000436
+    },
+    "wa_dm_016": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1114,
+      "output_tokens": 7,
+      "seconds": 7.8649626999995235
+    },
+    "wa_dm_017": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1115,
+      "output_tokens": 11,
+      "seconds": 8.21799110000029
+    },
+    "wa_dm_018": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 6,
+      "seconds": 8.33876280000004
+    },
+    "wa_dm_019": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1114,
+      "output_tokens": 7,
+      "seconds": 7.911451600000873
+    },
+    "wa_dm_020": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1127,
+      "output_tokens": 7,
+      "seconds": 8.305886199999804
+    },
+    "wa_dm_021": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 9.045941000000312
+    },
+    "wa_dm_022": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 8.146886700000323
+    },
+    "wa_dm_023": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1141,
+      "output_tokens": 11,
+      "seconds": 8.51735440000084
+    },
+    "wa_dm_024": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"group\",\n      \"action\": \"send the compliance mail\",\n      \"due_text\": \"aaj raat 10pm tk\",\n      \"source_span\": \"main bhi aaj raat 10pm tk compliance mail bhej deta hu\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1147,
+      "output_tokens": 111,
+      "seconds": 16.11441729999933
+    },
+    "wa_dm_025": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"Meera\",\n      \"action\": \"send the custom banner icon pack\",\n      \"due_text\": \"kl bhej dunga\",\n      \"source_span\": \"aur meera ke liye custom banner icon pack kl bhej dunga\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1151,
+      "output_tokens": 108,
+      "seconds": 15.267745199998899
+    },
+    "wa_dm_026": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1161,
+      "output_tokens": 11,
+      "seconds": 8.815117199999804
+    },
+    "wa_dm_027": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1152,
+      "output_tokens": 11,
+      "seconds": 8.870633000000453
+    },
+    "wa_dm_028": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1137,
+      "output_tokens": 7,
+      "seconds": 8.16795590000038
+    },
+    "wa_dm_029": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 7.98705770000015
+    },
+    "wa_dm_030": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 7,
+      "seconds": 8.1933695000007
+    },
+    "wa_dm_031": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1113,
+      "output_tokens": 7,
+      "seconds": 7.832773500000258
+    },
+    "wa_dm_032": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"Yash\",\n      \"action\": \"review the deck\",\n      \"due_text\": \"10 min me\",\n      \"source_span\": \"I'll review the deck 10 min me\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1111,
+      "output_tokens": 97,
+      "seconds": 14.335910899999362
+    },
+    "wa_dm_033": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1120,
+      "output_tokens": 7,
+      "seconds": 7.935437500000262
+    },
+    "wa_dm_034": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 8.003676500000438
+    },
+    "wa_dm_035": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 7,
+      "seconds": 8.052281000000221
+    },
+    "wa_dm_036": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1147,
+      "output_tokens": 6,
+      "seconds": 8.123660299999756
+    },
+    "wa_dm_037": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1152,
+      "output_tokens": 6,
+      "seconds": 8.134801599999264
+    },
+    "wa_dm_038": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1141,
+      "output_tokens": 7,
+      "seconds": 8.740656699999818
+    },
+    "wa_dm_039": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1140,
+      "output_tokens": 11,
+      "seconds": 8.497692099999767
+    },
+    "wa_dm_040": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 6,
+      "seconds": 8.00898849999976
+    },
+    "wa_dm_041": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1137,
+      "output_tokens": 6,
+      "seconds": 8.12252460000127
+    },
+    "wa_dm_042": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1139,
+      "output_tokens": 6,
+      "seconds": 8.098517100001118
+    },
+    "wa_dm_043": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 6,
+      "seconds": 7.918261099999654
+    },
+    "wa_dm_044": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1121,
+      "output_tokens": 7,
+      "seconds": 8.220484499999657
+    },
+    "wa_dm_045": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1150,
+      "output_tokens": 6,
+      "seconds": 8.453953600001114
+    },
+    "wa_dm_046": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1145,
+      "output_tokens": 6,
+      "seconds": 8.077857700000095
+    },
+    "wa_dm_047": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1155,
+      "output_tokens": 7,
+      "seconds": 8.49917860000096
+    },
+    "wa_dm_048": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1140,
+      "output_tokens": 6,
+      "seconds": 8.086996099998942
+    },
+    "wa_dm_049": {
+      "text": "{\"promises\": [{\"owner\": \"Priya\", \"counterparty\": \"Yash\", \"action\": \"send the QA signoff\", \"due_text\": \"Friday 2pm\", \"source_span\": \"I'll send the QA signoff by Friday 2pm\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1152,
+      "output_tokens": 74,
+      "seconds": 12.80515910000031
+    },
+    "wa_dm_050": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1159,
+      "output_tokens": 7,
+      "seconds": 8.268847200000891
+    },
+    "wa_dm_051": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1173,
+      "output_tokens": 11,
+      "seconds": 8.856741600000532
+    },
+    "wa_dm_052": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1157,
+      "output_tokens": 7,
+      "seconds": 8.12626789999922
+    },
+    "wa_dm_053": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"run the onboarding script\",\n      \"due_text\": \"kl subah\",\n      \"source_span\": \"kl subah rohan ke saath onboarding script dry-run krunga\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1164,
+      "output_tokens": 102,
+      "seconds": 14.833870899999965
+    },
+    "wa_dm_054": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1160,
+      "output_tokens": 7,
+      "seconds": 8.299114700001155
+    },
+    "wa_dm_055": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Yash\",\n      \"counterparty\": \"group\",\n      \"action\": \"update the invoice tracker\",\n      \"due_text\": \"end of day tak\",\n      \"source_span\": \"end of day tak main invoice tracker update kr dunga\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1162,
+      "output_tokens": 98,
+      "seconds": 14.503337799998917
+    },
+    "wa_dm_056": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1155,
+      "output_tokens": 7,
+      "seconds": 8.168979599999147
+    },
+    "wa_dm_057": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1155,
+      "output_tokens": 7,
+      "seconds": 9.006885099999636
+    },
+    "wa_dm_058": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1139,
+      "output_tokens": 7,
+      "seconds": 7.951585299999351
+    },
+    "wa_dm_059": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1141,
+      "output_tokens": 6,
+      "seconds": 7.982540299999528
+    },
+    "wa_dm_060": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1124,
+      "output_tokens": 7,
+      "seconds": 8.156763900000442
+    },
+    "wa_dm_061": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 7,
+      "seconds": 7.8312649999988935
+    },
+    "wa_dm_062": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1124,
+      "output_tokens": 7,
+      "seconds": 8.114168300000529
+    },
+    "wa_dm_063": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1125,
+      "output_tokens": 11,
+      "seconds": 8.179361799999242
+    },
+    "wa_dm_064": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1111,
+      "output_tokens": 6,
+      "seconds": 7.573839599999701
+    },
+    "wa_dm_065": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1119,
+      "output_tokens": 7,
+      "seconds": 7.784529699998529
+    },
+    "wa_dm_066": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1116,
+      "output_tokens": 11,
+      "seconds": 8.001862099999926
+    },
+    "em_001": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 905,
+      "output_tokens": 6,
+      "seconds": 5.593546400001287
+    },
+    "em_002": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 972,
+      "output_tokens": 11,
+      "seconds": 6.399636600001031
+    },
+    "em_003": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1041,
+      "output_tokens": 11,
+      "seconds": 7.409449400000085
+    },
+    "em_004": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1115,
+      "output_tokens": 6,
+      "seconds": 7.720694199999343
+    },
+    "em_005": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1208,
+      "output_tokens": 6,
+      "seconds": 8.742774700000155
+    },
+    "em_006": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1265,
+      "output_tokens": 6,
+      "seconds": 9.560884299999088
+    },
+    "em_007": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1334,
+      "output_tokens": 6,
+      "seconds": 10.133886800000255
+    },
+    "em_008": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1311,
+      "output_tokens": 6,
+      "seconds": 9.009182100000544
+    },
+    "em_009": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1310,
+      "output_tokens": 11,
+      "seconds": 9.311322999999902
+    },
+    "em_010": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1309,
+      "output_tokens": 6,
+      "seconds": 8.830567199998768
+    },
+    "em_011": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1298,
+      "output_tokens": 11,
+      "seconds": 10.206922600000325
+    },
+    "em_012": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1264,
+      "output_tokens": 6,
+      "seconds": 8.336291399999027
+    },
+    "em_013": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1282,
+      "output_tokens": 11,
+      "seconds": 8.909926700000142
+    },
+    "em_014": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1274,
+      "output_tokens": 6,
+      "seconds": 8.21484749999945
+    },
+    "em_015": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1278,
+      "output_tokens": 11,
+      "seconds": 8.993386600001031
+    },
+    "em_016": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1285,
+      "output_tokens": 7,
+      "seconds": 8.565124599999763
+    },
+    "em_017": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1285,
+      "output_tokens": 7,
+      "seconds": 8.3665347999995
+    },
+    "em_018": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1277,
+      "output_tokens": 7,
+      "seconds": 8.292008800000986
+    },
+    "em_019": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1283,
+      "output_tokens": 11,
+      "seconds": 8.735812599999917
+    },
+    "em_020": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1277,
+      "output_tokens": 7,
+      "seconds": 8.273503199998231
+    },
+    "em_021": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1287,
+      "output_tokens": 6,
+      "seconds": 8.401829899999939
+    },
+    "em_022": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1265,
+      "output_tokens": 7,
+      "seconds": 8.215672800000902
+    },
+    "em_023": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1255,
+      "output_tokens": 7,
+      "seconds": 8.122584000000643
+    },
+    "em_024": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1256,
+      "output_tokens": 6,
+      "seconds": 7.98944610000035
+    },
+    "em_025": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1258,
+      "output_tokens": 11,
+      "seconds": 8.321388300000763
+    },
+    "em_026": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1265,
+      "output_tokens": 11,
+      "seconds": 8.687777600000118
+    },
+    "em_027": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1278,
+      "output_tokens": 6,
+      "seconds": 8.222679700000299
+    },
+    "em_028": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1287,
+      "output_tokens": 6,
+      "seconds": 8.349050400000124
+    },
+    "em_029": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1303,
+      "output_tokens": 11,
+      "seconds": 9.170976299999893
+    },
+    "em_030": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1299,
+      "output_tokens": 6,
+      "seconds": 8.577985799998714
+    },
+    "em_031": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1301,
+      "output_tokens": 7,
+      "seconds": 8.717347399999198
+    },
+    "em_032": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1301,
+      "output_tokens": 6,
+      "seconds": 9.250219200001084
+    },
+    "em_033": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1297,
+      "output_tokens": 6,
+      "seconds": 8.45656389999931
+    },
+    "em_034": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1304,
+      "output_tokens": 6,
+      "seconds": 8.565993700000035
+    },
+    "em_035": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1282,
+      "output_tokens": 6,
+      "seconds": 8.2286912999989
+    },
+    "em_036": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1262,
+      "output_tokens": 7,
+      "seconds": 8.220333700000992
+    },
+    "call_001": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 854,
+      "output_tokens": 6,
+      "seconds": 3.58455049999975
+    },
+    "call_002": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 889,
+      "output_tokens": 7,
+      "seconds": 3.998404899999514
+    },
+    "call_003": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 926,
+      "output_tokens": 11,
+      "seconds": 4.9234293999998044
+    },
+    "call_004": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 980,
+      "output_tokens": 7,
+      "seconds": 5.111403299999438
+    },
+    "call_005": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1033,
+      "output_tokens": 6,
+      "seconds": 5.631363500000589
+    },
+    "call_006": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1081,
+      "output_tokens": 7,
+      "seconds": 6.514308899999378
+    },
+    "call_007": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 6,
+      "seconds": 6.726506999999401
+    },
+    "call_008": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 6,
+      "seconds": 6.649159299999155
+    },
+    "call_009": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 6,
+      "seconds": 6.877969600000142
+    },
+    "call_010": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1141,
+      "output_tokens": 7,
+      "seconds": 6.998527499999909
+    },
+    "call_011": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 6,
+      "seconds": 6.855431700001645
+    },
+    "call_012": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 6,
+      "seconds": 6.84947959999954
+    },
+    "call_013": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1127,
+      "output_tokens": 7,
+      "seconds": 7.953371300000072
+    },
+    "call_014": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1129,
+      "output_tokens": 7,
+      "seconds": 6.935563400000319
+    },
+    "call_015": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1132,
+      "output_tokens": 6,
+      "seconds": 6.773708200000328
+    },
+    "call_016": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1134,
+      "output_tokens": 7,
+      "seconds": 6.980559999999969
+    },
+    "call_017": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 7,
+      "seconds": 6.840976600000431
+    },
+    "call_018": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1138,
+      "output_tokens": 7,
+      "seconds": 6.873295699999289
+    },
+    "call_019": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1137,
+      "output_tokens": 6,
+      "seconds": 6.793128600000273
+    },
+    "call_020": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1145,
+      "output_tokens": 7,
+      "seconds": 6.967614999999569
+    },
+    "call_021": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1148,
+      "output_tokens": 6,
+      "seconds": 7.467974299999696
+    },
+    "call_022": {
+      "text": "{\"promises\": [{\"owner\": \"Priya\", \"counterparty\": \"group\", \"action\": \"push the rate limiter unit tests\", \"due_text\": \"kal tak\", \"source_span\": \"Aur main rate limiter unit tests kal tak push kar dungi\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1149,
+      "output_tokens": 73,
+      "seconds": 11.683040500000061
+    },
+    "call_023": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1148,
+      "output_tokens": 7,
+      "seconds": 6.998751999999513
+    },
+    "call_024": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1146,
+      "output_tokens": 6,
+      "seconds": 6.8844012999998085
+    },
+    "call_025": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1140,
+      "output_tokens": 6,
+      "seconds": 6.8319940000001225
+    },
+    "call_026": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1140,
+      "output_tokens": 7,
+      "seconds": 7.108685699999114
+    },
+    "call_027": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1134,
+      "output_tokens": 7,
+      "seconds": 6.933072300000276
+    },
+    "call_028": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 6,
+      "seconds": 6.710243800000171
+    },
+    "call_029": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 6,
+      "seconds": 6.834763199998633
+    },
+    "call_030": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1150,
+      "output_tokens": 6,
+      "seconds": 6.9896229000005405
+    },
+    "call_031": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1148,
+      "output_tokens": 7,
+      "seconds": 7.120385299998816
+    },
+    "call_032": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1157,
+      "output_tokens": 7,
+      "seconds": 7.132609399999637
+    },
+    "call_033": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1153,
+      "output_tokens": 7,
+      "seconds": 7.344587600000523
+    },
+    "call_034": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1151,
+      "output_tokens": 6,
+      "seconds": 6.9853939000004175
+    },
+    "call_035": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1150,
+      "output_tokens": 6,
+      "seconds": 7.044584200000827
+    },
+    "call_036": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1145,
+      "output_tokens": 6,
+      "seconds": 6.9356438999984675
+    },
+    "call_037": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 6,
+      "seconds": 6.82969679999951
+    },
+    "call_038": {
+      "text": "{\"promises\": [{\"owner\": \"Rohan\", \"counterparty\": \"Meera\", \"action\": \"send the NDA PDF\", \"due_text\": \"EOD\", \"source_span\": \"main aaj EOD tak updated NDA PDF Meera ko bhej dunga\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1145,
+      "output_tokens": 78,
+      "seconds": 11.816677700000582
+    },
+    "call_039": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1139,
+      "output_tokens": 6,
+      "seconds": 6.782719000000725
+    },
+    "call_040": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1146,
+      "output_tokens": 7,
+      "seconds": 6.954541600000084
+    },
+    "call_041": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1150,
+      "output_tokens": 7,
+      "seconds": 7.0713616000011825
+    },
+    "call_042": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1153,
+      "output_tokens": 7,
+      "seconds": 7.086149899998418
+    },
+    "call_043": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1146,
+      "output_tokens": 6,
+      "seconds": 7.267047100000127
+    },
+    "call_044": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1142,
+      "output_tokens": 6,
+      "seconds": 6.930036600000676
+    },
+    "call_045": {
+      "text": "{\"promises\": [{\"owner\": \"Neha\", \"counterparty\": \"group\", \"action\": \"polish the empty state copy on the dashboard\", \"due_text\": \"tonight\", \"source_span\": \"I will polish the empty state copy on the dashboard tonight\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1128,
+      "output_tokens": 75,
+      "seconds": 11.477134099999603
+    },
+    "call_046": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 7,
+      "seconds": 6.70641009999963
+    },
+    "call_047": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1117,
+      "output_tokens": 6,
+      "seconds": 6.571261400000367
+    },
+    "call_048": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1116,
+      "output_tokens": 7,
+      "seconds": 6.618954499999745
+    },
+    "call_049": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1120,
+      "output_tokens": 7,
+      "seconds": 6.7107730000006995
+    },
+    "call_050": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1119,
+      "output_tokens": 6,
+      "seconds": 6.5618402999989485
+    },
+    "call_051": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1129,
+      "output_tokens": 7,
+      "seconds": 7.28247889999875
+    },
+    "call_052": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1120,
+      "output_tokens": 6,
+      "seconds": 6.726246000000174
+    },
+    "call_053": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 7,
+      "seconds": 6.86322889999974
+    },
+    "call_054": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 7,
+      "seconds": 6.9591614000000845
+    },
+    "call_055": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"set up the Zoom bridge\",\n      \"due_text\": \"Thursday EOD\",\n      \"source_span\": \"Aur main Thursday EOD tak launch day Zoom bridge set up kar deta hu\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1129,
+      "output_tokens": 103,
+      "seconds": 13.248453100000916
+    },
+    "call_056": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1125,
+      "output_tokens": 7,
+      "seconds": 6.704915600001186
+    },
+    "call_057": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 7,
+      "seconds": 6.810166700000991
+    },
+    "call_058": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 7.118248400000084
+    },
+    "call_059": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1150,
+      "output_tokens": 6,
+      "seconds": 7.424017700001059
+    },
+    "call_060": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1143,
+      "output_tokens": 6,
+      "seconds": 6.9178742000003695
+    },
+    "wa_g_097": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 6.901762800000142
+    },
+    "wa_g_098": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1133,
+      "output_tokens": 7,
+      "seconds": 6.854423100001441
+    },
+    "wa_g_099": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1137,
+      "output_tokens": 7,
+      "seconds": 6.921980799999801
+    },
+    "wa_g_100": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1127,
+      "output_tokens": 7,
+      "seconds": 6.80037959999936
+    },
+    "wa_g_101": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1131,
+      "output_tokens": 7,
+      "seconds": 6.799670099999275
+    },
+    "wa_g_102": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 6.83668409999882
+    },
+    "wa_g_103": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 7.108949000001303
+    },
+    "wa_g_104": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 7.427218499999071
+    },
+    "wa_g_105": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1115,
+      "output_tokens": 7,
+      "seconds": 6.6167235000011715
+    },
+    "wa_g_106": {
+      "text": "{\"promises\": [{\"owner\": \"Arjun\", \"counterparty\": \"group\", \"action\": \"push the prod config\", \"due_text\": \"kal shaam tak\", \"source_span\": \"agar Meera sign-off de toh main kal shaam tak prod config push kr dunga\", \"kind\": \"firm\", \"confidence\": 0.95}]}",
+      "input_tokens": 1119,
+      "output_tokens": 79,
+      "seconds": 11.540555399998993
+    },
+    "wa_g_107": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1135,
+      "output_tokens": 7,
+      "seconds": 6.846542400000544
+    },
+    "wa_g_108": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 7,
+      "seconds": 6.793896099999984
+    },
+    "wa_g_109": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1134,
+      "output_tokens": 7,
+      "seconds": 7.043343200000891
+    },
+    "wa_g_110": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1139,
+      "output_tokens": 7,
+      "seconds": 6.917723799999294
+    },
+    "wa_g_111": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1130,
+      "output_tokens": 7,
+      "seconds": 6.818447999999989
+    },
+    "wa_g_112": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1138,
+      "output_tokens": 11,
+      "seconds": 7.969890299998951
+    },
+    "wa_g_113": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1126,
+      "output_tokens": 7,
+      "seconds": 7.124213400000372
+    },
+    "wa_g_114": {
+      "text": "{\n  \"promises\": [\n    {\n      \"owner\": \"Priya\",\n      \"counterparty\": \"group\",\n      \"action\": \"post-mortem doc draft kar dungi\",\n      \"due_text\": null,\n      \"source_span\": \"Main post-mortem doc draft kar dungi\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    },\n    {\n      \"owner\": \"Rohan\",\n      \"counterparty\": \"group\",\n      \"action\": \"client billing summary bhej dega\",\n      \"due_text\": null,\n      \"source_span\": \"Rohan client billing summary bhej dega\",\n      \"kind\": \"firm\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+      "input_tokens": 1129,
+      "output_tokens": 179,
+      "seconds": 18.652662999998938
+    },
+    "wa_dm_067": {
+      "text": "{\n  \"promises\": []\n}",
+      "input_tokens": 1132,
+      "output_tokens": 11,
+      "seconds": 7.221374800001286
+    },
+    "wa_dm_068": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1119,
+      "output_tokens": 7,
+      "seconds": 6.764238800000385
+    },
+    "wa_dm_069": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 7,
+      "seconds": 6.604105000000345
+    },
+    "wa_dm_070": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1122,
+      "output_tokens": 7,
+      "seconds": 6.717578300000241
+    },
+    "wa_dm_071": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1123,
+      "output_tokens": 7,
+      "seconds": 6.816067200001271
+    },
+    "wa_dm_072": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 7,
+      "seconds": 6.743700100001661
+    },
+    "wa_dm_073": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1134,
+      "output_tokens": 6,
+      "seconds": 6.866811099998813
+    },
+    "wa_dm_074": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1128,
+      "output_tokens": 7,
+      "seconds": 7.924538000001121
+    },
+    "wa_dm_075": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1152,
+      "output_tokens": 7,
+      "seconds": 9.160256500001196
+    },
+    "wa_dm_076": {
+      "text": "{\"promises\": []}",
+      "input_tokens": 1152,
+      "output_tokens": 7,
+      "seconds": 7.5278592000013305
+    },
+    "wa_dm_077": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1145,
+      "output_tokens": 7,
+      "seconds": 7.398662300000069
+    },
+    "wa_dm_078": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1158,
+      "output_tokens": 7,
+      "seconds": 10.094033999999738
+    },
+    "em_037": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1272,
+      "output_tokens": 7,
+      "seconds": 9.105461700000888
+    },
+    "em_038": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1284,
+      "output_tokens": 7,
+      "seconds": 10.434237400000711
+    },
+    "em_039": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1278,
+      "output_tokens": 6,
+      "seconds": 9.26547009999922
+    },
+    "em_040": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1276,
+      "output_tokens": 6,
+      "seconds": 8.833160999998654
+    },
+    "em_041": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1268,
+      "output_tokens": 6,
+      "seconds": 8.967973699998765
+    },
+    "em_042": {
+      "text": "{\"promises\":[]}",
+      "input_tokens": 1282,
+      "output_tokens": 7,
+      "seconds": 8.595061500000156
+    }
+  },
+  "close_oracle": {},
+  "close_e2e": {}
+}
