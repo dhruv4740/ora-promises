@@ -91,7 +91,7 @@ class OllamaBackend(Backend):
             # "no promise" ({"promises": []}) or "no closure" ({"pid": null, ...}).
             "format": json_schema or "json",
             # Greedy decoding; other sampling settings stay at each model's Ollama defaults.
-            # num_predict caps a runaway answer (the longest qwen2.5:3b answer was 165 tokens).
+            # num_predict caps a runaway answer (the longest qwen2.5:3b answer was 174 tokens).
             # A thinking run needs room for its reasoning tokens, so it gets a larger context.
             "options": (
                 {"temperature": 0, "num_ctx": 8192, "num_predict": 4096}

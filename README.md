@@ -12,13 +12,13 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
    ```powershell
    python run_eval.py
    ```
-3. For live runs (PowerShell shown; use `export` in bash):
+3. For live runs (needs `ollama serve` running and a Gemini key; a full live run takes several hours on a laptop CPU and rewrites `results/`; PowerShell shown, use `export` in bash):
    ```powershell
    ollama pull qwen2.5:3b
    $env:GEMINI_API_KEY = "your_api_key_here"
    python run_eval.py --no-cache
    ```
-   Optional flags: `--backends ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact` (also accepts `ollama_decide:<model>`, for example `ollama_decide:qwen3.5:2b`), `--limit N`, `--no-cache`. Optional settings: `GEMINI_API_KEYS` (comma separated keys, the next one is used when a key hits the free tier daily cap), `GEMINI_MIN_INTERVAL` (seconds between Gemini calls, default 6), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `OLLAMA_MODEL` (default `qwen2.5:3b`). Without `--no-cache`, only calls missing from `results/cache_<backend>.json` are made.
+   Backends: `ollama` (zero shot), `ollama_fewshot` (8 worked examples), `ollama_decide` (asks for the message category first; tuned on this set), `gemini` (masked), `gemini_noredact` (no masking), and `ollama_decide_close` (adds a category first closer; not in the default list). Optional flags: `--backends ollama,ollama_fewshot,ollama_decide,gemini,gemini_noredact` (also accepts `ollama_decide:<model>`, for example `ollama_decide:qwen3.5:2b`), `--limit N` (the first N messages in file order, which is one source; it rewrites `results/`, so use it only for a quick try), `--no-cache`. Optional settings: `GEMINI_API_KEYS` (comma separated keys, the next one is used when a key hits the free tier daily cap), `GEMINI_MIN_INTERVAL` (seconds between Gemini calls, default 6), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `OLLAMA_MODEL` (default `qwen2.5:3b`). Without `--no-cache`, only calls missing from `results/cache_<backend>.json` are made.
 4. Try one message live:
    ```powershell
    python scripts/try_message.py "kl shaam tak deck bhej dunga" --sender Kabir --to Yash
@@ -35,7 +35,7 @@ This repository extracts commitments from English, Romanized Hinglish, and Devan
 * [REPORT.md](REPORT.md): Two page summary report ([REPORT.pdf](REPORT.pdf) is the same text on A4).
 * `src/`: Pipeline modules ([backends.py](src/backends.py), [schema.py](src/schema.py), [extractors/base.py](src/extractors/base.py), [extractors/llm.py](src/extractors/llm.py), [dates.py](src/dates.py), [closer.py](src/closer.py), [gate.py](src/gate.py), [redact.py](src/redact.py), [evaluate.py](src/evaluate.py), [stats.py](src/stats.py)).
 * `data/`: [messages.jsonl](data/messages.jsonl) (294 messages) and [labels.json](data/labels.json) (94 gold promises, 53 closures, 40 hard negatives).
-* `docs/`: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md) (one page), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md), [WRITEUP_BRIEF.md](docs/WRITEUP_BRIEF.md), and `docs/research/` ([hinglish_chat_research.md](docs/research/hinglish_chat_research.md), [licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md), [local_model_choice.md](docs/research/local_model_choice.md)).
+* `docs/`: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md) (one page), [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md), [DATASET_V2_NOTES.md](docs/DATASET_V2_NOTES.md), [WRITEUP_BRIEF.md](docs/WRITEUP_BRIEF.md) and the other briefs given to the AI tools ([RESEARCH_BRIEF.md](docs/RESEARCH_BRIEF.md), [DATASET_V2_BRIEF.md](docs/DATASET_V2_BRIEF.md), [DATASET_EXTENSION_BRIEF.md](docs/DATASET_EXTENSION_BRIEF.md), [EVAL_UPGRADE_BRIEF.md](docs/EVAL_UPGRADE_BRIEF.md)), [REVIEW_FIXES.md](docs/REVIEW_FIXES.md), and `docs/research/` ([hinglish_chat_research.md](docs/research/hinglish_chat_research.md), [licensing_and_data_terms.md](docs/research/licensing_and_data_terms.md), [local_model_choice.md](docs/research/local_model_choice.md)).
 * `scripts/`:
   * [closing_breakdown.py](scripts/closing_breakdown.py): Closing recall by closure type and by where the closing message is, from committed predictions.
   * [due_breakdown.py](scripts/due_breakdown.py): Break down extraction due accuracy by relative date phrase family from committed predictions.
@@ -78,7 +78,7 @@ Additional breakdowns:
 * Hard case subsets are small: 17 no due date, 12 `tentative`, 17 `delegated`, 10 `cancelled`, 10 `moved`, 10 `someone_should`, 13 `sarcasm`, 13 `request_or_question`, 2 `refusal`, 1 `past_update`, and 1 `hedge_on_assigned_task`.
 * Quantitative percentages in [hinglish_chat_research.md](docs/research/hinglish_chat_research.md) are synthetic design targets, not measured empirical benchmarks.
 * Reported API cost uses the paid list price ($0.30 input, $2.50 output per million tokens for `gemini-3.5-flash-lite`, checked 6 Dec 2026), while the actual evaluation ran on the free tier and cost $0.
-* Local latency was measured on one 16 GB RAM laptop CPU with no GPU. The `qwen2.5:3b` runs predate the 512 output token cap in `src/backends.py`; their longest answer was 165 tokens, so the cap does not change them.
+* Local latency was measured on one 16 GB RAM laptop CPU with no GPU. The longest `qwen2.5:3b` answer in any run was 174 tokens (`ollama_decide`, `em_042`), under the 512 output token cap in `src/backends.py`, so the cap changes none of the local results.
 * The closer returns at most one closure per message, while 2 messages in the dataset close two promises each (`wa_g_107`, `wa_dm_072`).
 * `qwen2.5:3b` has 3.09B parameters (2.77B without embeddings, per its model card), slightly above a strict reading of the brief's 3B limit; `qwen3.5:2b` (1.9B language model plus a 0.33B vision encoder, Apache 2.0) is within it and reaches extraction F1 0.783 with the category first prompt ([local_sweep.md](results/local_sweep.md)). `qwen2.5:3b` is licensed under the Qwen Research License (research and evaluation use only, not commercial shipping).
 * Shortlist recall is 49 / 53 (0.924), missing 4 closures (`call_041`, `wa_dm_051`, `wa_g_073`, `wa_g_084`) where the closing message uses different words and often a different speaker from the original promise.
@@ -88,6 +88,11 @@ Additional breakdowns:
 * The `ollama_decide` prompt (category first) was written after reading errors on this same evaluation set, so its row is tuned on the evaluation set. The untuned rows are the headline numbers.
 * The caches are keyed by message id only. After a prompt change, old answers are reused unless you pass `--no-cache` or use a new spec name.
 * `wa_g_039` is a label ambiguity: [LABELLING_GUIDE.md](docs/LABELLING_GUIDE.md) treats an uncertain `"dekh leta hu"` as `tentative`, while the label marks it as a hedge on P12. It is reported as is, not relabelled.
+* A predicted promise matches a gold one in the same message when its `source_span` or `action` has token Jaccard 0.5 or more. Ext F1 does not check the owner; Strict F1 in [results.md](results/results.md) does (`ollama_decide`: 0.833 against 0.711), and due and kind are scored as accuracies on matched pairs. A `moved` closure counts when its promise and type are right; whether its new deadline is right is reported separately in [closing_breakdown.md](results/closing_breakdown.md).
+* Confidence intervals resample messages, not threads. Messages in one thread share context and closer state, so the intervals are likely too narrow.
+* The keyword gate is a simulation on the cached `gemini` answers (`simulate_privacy_cascade` in [gate.py](src/gate.py)); it is not wired into the extractor, and its keywords were not tested on held out messages. Its F1 (0.929) is above the ungated run (0.885) because messages it does not send cannot be false alarms; recall is unchanged (0.979).
+* [redact.py](src/redact.py) masks emails, phone numbers and amounts written with a currency marker (Rs, INR, USD, EUR, ₹, $). It does not mask URLs, shorthand amounts such as `45k`, or names (only `gemini_pseudo` masks names, and it was not run).
+* The shared extraction prompt asks for a JSON array. Ollama runs enforce an object (`{"promises": [...]}`) through a JSON schema, because plain JSON mode mostly returned `{}`; Gemini runs use plain JSON mode and return the array. Whether aligning the prompt text with the schema helps the local model is untested.
 
 ## Credits
 
